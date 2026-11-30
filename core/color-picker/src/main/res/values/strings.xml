@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Technical hex formats, language neutral. -->
+    <string name="color_picker_hex_hint" translatable="false">#RGB · #RRGGBB</string>
+    <string name="color_picker_hex_hint_alpha" translatable="false">#RGB · #RRGGBB · #ARGB · #AARRGGBB</string>
+</resources>

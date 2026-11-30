@@ -3,6 +3,7 @@
 ### v5.7.1
 
 - Add Material You colors to the Jelly Bean egg
+- Allow typing a hex color into the color picker [#1053](https://github.com/hushenghao/AndroidEasterEggs/issues/1053)
 - Fix the Easter egg colors to follow the app color source
 
 ### v5.7.0 (2026-11-24)

@@ -142,6 +142,15 @@ fun ColorPickerDialog(
                     saturation = Random.nextFloat()
                     value = Random.nextFloat()
                 },
+                onColorChanged = { newColor ->
+                    val hsv = newColor.getHsv()
+                    hue = hsv[0]
+                    saturation = hsv[1]
+                    value = hsv[2]
+                    if (withAlphaPalette) {
+                        alpha = newColor.alpha
+                    }
+                },
             )
 
             Spacer(modifier = Modifier.height(14.dp))

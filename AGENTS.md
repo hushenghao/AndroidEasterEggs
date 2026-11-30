@@ -13,6 +13,9 @@ module, and run the smallest useful verification command.
   (`feat:`, `fix:`, `docs:`, `chore:`, …) followed by a body that explains what
   changed and why, referencing the affected modules or issue numbers when relevant.
   Do not commit with a bare summary line or an empty body.
+- Keep `CHANGELOG.md` and `CHANGELOG_zh.md` in the same order, grouped by change type
+  (features, fixes, then other changes), and append the related issue/PR Markdown link
+  to each entry. See `script/changelogs/README.md` for the full convention.
 
 ## Maintenance
 
@@ -276,7 +279,7 @@ All core modules use `easter.eggs.compose.library` except where noted.
 |-----------------------------------|--------------------------|-----------------------------------------------------|---------|
 | `:core:activity-actions`          | compose.library          | `com.dede.android_eggs.activity_actions`            | Action definitions & launch helpers for Easter egg activities. Depends on ~12 `:eggs:*` modules. |
 | `:core:alterable-adaptive-icon`   | compose.library          | `com.dede.android_eggs.alterable_adaptive_icon`     | Adaptive launcher icon switching with Compose UI preview. |
-| `:core:color-picker`              | compose.library          | `com.dede.android_eggs.color_picker`                | Compose color picker: `ColorPickerDialog`, the square SV palette, linear/vertical gradient sliders, preset swatches, `Checkerboard` and `ColorPickerUtilities`. |
+| `:core:color-picker`              | compose.library          | `com.dede.android_eggs.color_picker`                | Compose color picker: `ColorPickerDialog`, the square SV palette, linear/vertical gradient sliders, preset swatches, inline editable hex input, `Checkerboard` and `ColorPickerUtilities`. |
 | `:core:composable`                | compose.library          | `com.dede.android_eggs.composable`                  | Shared Compose UI utilities and reusable composables. |
 | `:core:custom-tab-browser`        | library (non-Compose)    | `com.dede.android_eggs.browser`                     | AndroidX Custom Tabs browser integration. Keep this module browser-focused; do not add Compose UI here. |
 | `:core:egg-stats`                 | library (non-Compose)    | `com.dede.android_eggs.egg_stats`                   | Easter egg play history in a Room 3 database (`egg_stats.db`). One `egg_play_events` row per launch stores the egg's stable string id (`egg_key`), timestamp and launch source; first opened, last played and play count are aggregated by SQL rather than persisted separately. `egg_key` is the stats identity, equal to `EasterEgg.id` / `AndroidVersion.id` and matching `EasterEgg.equals/hashCode` and `lazyItemKey`; do not switch it back to a public/range api level and do not add a separate eggs table. `Migration(1, 2)` backfills `egg_key` from the v1 `api_level_first` column via `AndroidVersion.byFullApiLevel` so beta installs upgrade without losing data. |

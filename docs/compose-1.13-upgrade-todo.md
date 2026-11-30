@@ -38,6 +38,8 @@
 
 M3 value-based `TextField` 在 1.5.0 **未弃用**；单字段收益小，且会动到 `BottomSearchBarState` 的 Saver 与游标管理。等官方正式弃用 value-based 重载后再迁。
 
+> 2026-11-30：`BasicTextField` 的 value-based 重载已在 1.13 弃用，`:core:color-picker` 新加的 HEX 输入框（`ColorPickerHeader.kt`）已按 state-based `BasicTextField(state = TextFieldState)` 实现（`rememberTextFieldState` + `TextFieldLineLimits.SingleLine` + `KeyboardActionHandler`，文本变更通过 `snapshotFlow` 观察）；`BottomSearchBar` 仍按上述理由暂缓。
+
 ### 4. `FlexBox` 替换 `FlowRow` —— 不做
 
 FlowRow 未弃用（官方只建议**新代码**用 FlexBox）；FlexBox 是 `FlexBoxConfig { columnGap/rowGap }` DSL，与 FlowRow 参数异构，现有 2 处也无 `maxItemsInEachLine` 需求。纯「将来式」迁移，零行为收益。
