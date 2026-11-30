@@ -91,7 +91,7 @@ Auto-injected dependencies (no explicit declaration needed in module build file)
 | buildTools  | 37.0.0 | `build-logic/convention/src/main/kotlin/Versions.kt`   |
 | Java        | 17     | `build-logic/convention/src/main/kotlin/Versions.kt`   |
 | Kotlin      | 2.4.21 | `gradle/libs.versions.toml`                             |
-| AGP         | 9.5.2  | `gradle/libs.versions.toml`                             |
+| AGP         | 9.5.3  | `gradle/libs.versions.toml`                             |
 | Hilt        | 2.60.1 | `gradle/libs.versions.toml`                             |
 | Compose BOM | 2026.11.01 | `gradle/libs.versions.toml`                         |
 | applicationId | `com.dede.android_eggs` | `app/build.gradle.kts`                      |
