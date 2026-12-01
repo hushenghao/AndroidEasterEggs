@@ -19,7 +19,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.drawable.DrawableCompat;
 
-import com.dede.basic.DimenUtils;
 import com.dede.basic.DrawableKt;
 
 
@@ -34,8 +33,6 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
     @Override
     public View create(@NonNull Context context) {
         ImageView imageView = new ImageView(context);
-        int padding = DimenUtils.getDp(30f);
-        imageView.setPadding(padding, padding, padding, padding);
         imageView.setImageDrawable(new BigDialDrawable(context));
         final FrameLayout layout = new FrameLayout(context);
         layout.addView(imageView, FrameLayout.LayoutParams.MATCH_PARENT,
@@ -71,18 +68,23 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
             final Rect bounds = getBounds();
             final int w = bounds.width();
             final int h = bounds.height();
+            if (w <= 0 || h <= 0) {
+                return;
+            }
             final float w2 = w / 2f;
             final float h2 = h / 2f;
-            final float radius = w / 4f;
+            final float dialSpan = Math.min(w, h) * 0.88f;
+            final float radius = dialSpan * 0.25f;
 
             canvas.drawColor(mNightMode ? COLOR_NAVY : COLOR_LIGHTBLUE);
 
             canvas.save();
             canvas.rotate(45, w2, h2);
-            canvas.clipRect(w2, h2 - radius, Math.min(w, h), h2 + radius);
+            final float shadowLen = (float) Math.hypot(w2, h2);
+            canvas.clipRect(w2, h2 - radius, w2 + shadowLen, h2 + radius);
             final int gradientColor = mNightMode ? 0x60000020 : (0x10FFFFFF & COLOR_NAVY);
             mPaint.setShader(
-                    new LinearGradient(w2, h2, Math.min(w, h), h2, gradientColor,
+                    new LinearGradient(w2, h2, w2 + shadowLen, h2, gradientColor,
                             0x00FFFFFF & gradientColor, Shader.TileMode.CLAMP));
             mPaint.setColor(Color.BLACK);
             canvas.drawPaint(mPaint);
@@ -95,20 +97,21 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
             canvas.drawCircle(w2, h2, radius, mPaint);
 
             mPaint.setColor(mNightMode ? COLOR_LIGHTBLUE : COLOR_NAVY);
-            final float cx = w * 0.85f;
+            final float cx = w2 + dialSpan * 0.35f;
+            final float dotRadius = dialSpan * 0.018f;
             for (int i = 0; i < STEPS; i++) {
                 final float f = (float) i / STEPS;
                 canvas.save();
                 final float angle = valueToAngle(f);
                 canvas.rotate(-angle, w2, h2);
-                canvas.drawCircle(cx, h2, 20, mPaint);
+                canvas.drawCircle(cx, h2, dotRadius, mPaint);
                 canvas.restore();
             }
 
-            final int size2 = (int) ((0.5 + 0.5f * mElevenAnim) * w / 14);
+            final int size2 = Math.round((0.5f + 0.5f * mElevenAnim) * dialSpan / 14f);
             final float cx11 = cx + size2 / 4f;
-            mEleven.setBounds((int) cx11 - size2, (int) h2 - size2,
-                    (int) cx11 + size2, (int) h2 + size2);
+            mEleven.setBounds(Math.round(cx11) - size2, Math.round(h2) - size2,
+                    Math.round(cx11) + size2, Math.round(h2) + size2);
             final int alpha = 0xFFFFFF | ((int) clamp(0xFF * 2 * mElevenAnim, 0, 0xFF)
                     << 24);
             DrawableCompat.setTint(mEleven, alpha & COLOR_ORANGE);
@@ -119,10 +122,12 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
             final float angle = valueToAngle(mValue);
 
             // it's easier to draw at far-right and rotate backwards
+            canvas.save();
             canvas.rotate(-angle, w2, h2);
             mPaint.setColor(Color.WHITE);
-            final float dimple = w2 / 12f;
-            canvas.drawCircle(w - radius - dimple * 2, h2, dimple, mPaint);
+            final float dimple = radius / 6f;
+            canvas.drawCircle(w2 + radius - dimple * 2f, h2, dimple, mPaint);
+            canvas.restore();
         }
 
         float clamp(float x, float a, float b) {

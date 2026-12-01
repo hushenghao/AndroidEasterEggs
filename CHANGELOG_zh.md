@@ -5,6 +5,7 @@
 - 为 Jelly Bean 彩蛋添加 Material You 动态配色
 - 颜色选择器支持直接输入 HEX 颜色值 [#1053](https://github.com/hushenghao/AndroidEasterEggs/issues/1053)
 - 修复彩蛋颜色不跟随应用颜色来源的问题
+- 修复快照视图在小尺寸下缩放失真与重叠的问题
 
 ### v5.7.0 (2026-11-24)
 

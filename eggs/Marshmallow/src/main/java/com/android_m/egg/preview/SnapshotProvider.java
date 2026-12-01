@@ -5,7 +5,6 @@ import android.content.res.ColorStateList;
 import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.RippleDrawable;
-import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewOutlineProvider;
@@ -19,18 +18,12 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
     @NonNull
     @Override
     public View create(@NonNull Context context) {
-        FrameLayout mLayout = new FrameLayout(context);
-
-        final DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        final float dp = dm.density;
-        final int size = (int)
-                (Math.min(Math.min(dm.widthPixels, dm.heightPixels), 500 * dp) - 200 * dp);
-
         final View im = new View(context);
         im.setOutlineProvider(new ViewOutlineProvider() {
             @Override
             public void getOutline(View view, Outline outline) {
-                final int pad = (int) (8 * dp);
+                final int minSide = Math.min(view.getWidth(), view.getHeight());
+                final int pad = Math.round(minSide * 0.04f);
                 outline.setOval(pad, pad, view.getWidth() - pad, view.getHeight() - pad);
             }
         });
@@ -40,7 +33,21 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
                 platlogo,
                 null));
 
-        mLayout.addView(im, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
-        return mLayout;
+        FrameLayout layout = new FrameLayout(context) {
+            @Override
+            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                int childSize = Math.round(Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.85f);
+                if (childSize > 0) {
+                    int childSpec = MeasureSpec.makeMeasureSpec(childSize, MeasureSpec.EXACTLY);
+                    im.measure(childSpec, childSpec);
+                }
+            }
+        };
+        layout.addView(im, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER));
+        return layout;
     }
 }

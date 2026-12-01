@@ -8,8 +8,8 @@ import android.graphics.ColorFilter;
 import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewOutlineProvider;
@@ -22,13 +22,6 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
     @NonNull
     @Override
     public View create(@NonNull Context context) {
-        FrameLayout mLayout = new FrameLayout(context);
-
-        final DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        final float dp = dm.density;
-        final int size = (int)
-                (Math.min(Math.min(dm.widthPixels, dm.heightPixels), 500 * dp) - 200 * dp);
-
         final View im = new View(context);
         im.setTranslationZ(20);
         final float hue = (float) Math.random();
@@ -36,7 +29,7 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
         bgPaint.setColor(HSBtoColor(hue, 0.4f, 1f));
         final Paint fgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         fgPaint.setColor(HSBtoColor(hue, 0.5f, 1f));
-        final Drawable M = context.getDrawable(R.drawable.m_platlogo_m);
+        final Drawable mDrawable = context.getDrawable(R.drawable.m_platlogo_m);
         final Drawable platlogo = new Drawable() {
             @Override
             public void setAlpha(int alpha) {
@@ -52,12 +45,20 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
             }
 
             @Override
-            public void draw(Canvas c) {
-                final float r = c.getWidth() / 2f;
+            public void draw(@NonNull Canvas c) {
+                final Rect bounds = getBounds();
+                final int w = bounds.width();
+                final int h = bounds.height();
+                if (w <= 0 || h <= 0) {
+                    return;
+                }
+                final float r = Math.min(w, h) / 2f;
                 c.drawCircle(r, r, r, bgPaint);
-                c.drawArc(0, 0, 2 * r, 2 * r, 135, 180, false, fgPaint);
-                M.setBounds(0, 0, c.getWidth(), c.getHeight());
-                M.draw(c);
+                c.drawArc(0f, 0f, 2f * r, 2f * r, 135f, 180f, false, fgPaint);
+                if (mDrawable != null) {
+                    mDrawable.setBounds(0, 0, w, h);
+                    mDrawable.draw(c);
+                }
             }
         };
         im.setBackground(platlogo);
@@ -68,7 +69,21 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
             }
         });
 
-        mLayout.addView(im, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
-        return mLayout;
+        FrameLayout layout = new FrameLayout(context) {
+            @Override
+            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+                int childSize = Math.round(Math.min(getMeasuredWidth(), getMeasuredHeight()) * 0.85f);
+                if (childSize > 0) {
+                    int childSpec = MeasureSpec.makeMeasureSpec(childSize, MeasureSpec.EXACTLY);
+                    im.measure(childSpec, childSpec);
+                }
+            }
+        };
+        layout.addView(im, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER));
+        return layout;
     }
 }

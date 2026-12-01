@@ -1,87 +1,104 @@
 package com.android_l.egg;
 
-
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.OvalShape;
-import android.util.DisplayMetrics;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
 
 public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
+
+    @NonNull
     @Override
-    public View create(Context context) {
-        FrameLayout mLayout = new FrameLayout(context);
+    public View create(@NonNull Context context) {
+        return new LollipopSnapshotView(context);
+    }
 
-        final DisplayMetrics dm = context.getResources().getDisplayMetrics();
-        final float dp = dm.density;
-        final int size = (int)
-                (Math.min(Math.min(dm.widthPixels, dm.heightPixels), 500 * dp) - 200 * dp);
+    private static class LollipopSnapshotView extends View {
 
-        final View stick = new View(context) {
-            Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            Path mShadow = new Path();
+        private final Paint mShadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path mShadowPath = new Path();
+        private final GradientDrawable mStickDrawable = new GradientDrawable();
+        private final ShapeDrawable mPopBackground = new ShapeDrawable(new OvalShape());
+        private final ShapeDrawable mHighlight = new ShapeDrawable(new OvalShape());
+        @Nullable
+        private final Drawable mPlatlogo;
 
-            @Override
-            public void onAttachedToWindow() {
-                super.onAttachedToWindow();
-                setWillNotDraw(false);
-                setOutlineProvider(new ViewOutlineProvider() {
-                    @Override
-                    public void getOutline(View view, Outline outline) {
-                        outline.setRect(0, getHeight() / 2, getWidth(), getHeight());
-                    }
-                });
+        LollipopSnapshotView(@NonNull Context context) {
+            super(context);
+            mShadowPaint.setColor(0xFFAAAAAA);
+
+            mStickDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+            mStickDrawable.setColors(new int[]{0xFFFFFFFF, 0xFFAAAAAA});
+
+            mPopBackground.getPaint().setColor(FLAVORS[newColorIndex()]);
+            mHighlight.getPaint().setColor(0x10FFFFFF);
+            mPlatlogo = ContextCompat.getDrawable(context, R.drawable.l_platlogo);
+        }
+
+        @Override
+        protected void onDraw(@NonNull Canvas canvas) {
+            super.onDraw(canvas);
+            final int w = getWidth();
+            final int h = getHeight();
+            if (w <= 0 || h <= 0) {
+                return;
             }
 
-            @Override
-            public void onDraw(Canvas c) {
-                final int w = c.getWidth();
-                final int h = c.getHeight() / 2;
-                c.translate(0, h);
-                final GradientDrawable g = new GradientDrawable();
-                g.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
-                g.setGradientCenter(w * 0.75f, 0);
-                g.setColors(new int[]{0xFFFFFFFF, 0xFFAAAAAA});
-                g.setBounds(0, 0, w, h);
-                g.draw(c);
-                mPaint.setColor(0xFFAAAAAA);
-                mShadow.reset();
-                mShadow.moveTo(0, 0);
-                mShadow.lineTo(w, 0);
-                mShadow.lineTo(w, size / 2 + 1.5f * w);
-                mShadow.lineTo(0, size / 2);
-                mShadow.close();
-                c.drawPath(mShadow, mPaint);
+            final float size = Math.min(w, h) * 0.72f;
+            final float cx = w / 2f;
+            final float cy = h / 2f;
+            final float stickW = Math.max(1f, size * 0.14f);
+            final float stickLeft = cx - stickW / 2f;
+            final float stickH = h - cy;
+
+            if (stickH > 0f) {
+                canvas.save();
+                canvas.translate(stickLeft, cy);
+                mStickDrawable.setGradientCenter(stickW * 0.75f, 0f);
+                mStickDrawable.setBounds(0, 0, Math.round(stickW), Math.round(stickH));
+                mStickDrawable.draw(canvas);
+
+                mShadowPath.reset();
+                mShadowPath.moveTo(0f, 0f);
+                mShadowPath.lineTo(stickW, 0f);
+                mShadowPath.lineTo(stickW, size / 2f + 1.5f * stickW);
+                mShadowPath.lineTo(0f, size / 2f);
+                mShadowPath.close();
+                canvas.drawPath(mShadowPath, mShadowPaint);
+                canvas.restore();
             }
-        };
-        mLayout.addView(stick, new FrameLayout.LayoutParams((int) (32 * dp),
-                ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER_HORIZONTAL));
 
-        final ImageView im = new ImageView(context);
-        im.setTranslationZ(20);
-        final Drawable platlogo = context.getDrawable(R.drawable.l_platlogo);
-        im.setImageDrawable(platlogo);
-        im.setBackground(makeRipple());
-        final ShapeDrawable highlight = new ShapeDrawable(new OvalShape());
-        highlight.getPaint().setColor(0x10FFFFFF);
-        highlight.setBounds((int) (size * .15f), (int) (size * .15f),
-                (int) (size * .6f), (int) (size * .6f));
-        im.getOverlay().add(highlight);
+            final int popLeft = Math.round(cx - size / 2f);
+            final int popTop = Math.round(cy - size / 2f);
+            final int popRight = Math.round(cx + size / 2f);
+            final int popBottom = Math.round(cy + size / 2f);
 
-        mLayout.addView(im, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
-        return mLayout;
+            mPopBackground.setBounds(popLeft, popTop, popRight, popBottom);
+            mPopBackground.draw(canvas);
+
+            if (mPlatlogo != null) {
+                mPlatlogo.setBounds(popLeft, popTop, popRight, popBottom);
+                mPlatlogo.draw(canvas);
+            }
+
+            mHighlight.setBounds(
+                    Math.round(popLeft + size * 0.15f),
+                    Math.round(popTop + size * 0.15f),
+                    Math.round(popLeft + size * 0.6f),
+                    Math.round(popTop + size * 0.6f)
+            );
+            mHighlight.draw(canvas);
+        }
     }
 
     final static int[] FLAVORS = {
@@ -95,12 +112,5 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
 
     static int newColorIndex() {
         return 2 * ((int) (Math.random() * FLAVORS.length / 2));
-    }
-
-    Drawable makeRipple() {
-        final int idx = newColorIndex();
-        final ShapeDrawable popbg = new ShapeDrawable(new OvalShape());
-        popbg.getPaint().setColor(FLAVORS[idx]);
-        return popbg;
     }
 }

@@ -15,12 +15,22 @@ class BaseSnapshotProvider(
 ) : SnapshotProvider() {
 
     override fun create(context: Context): View {
-        val layout = FrameLayout(context)
         val image = ImageView(context).apply {
             setImageDrawable(context.requireDrawable(iconRes))
             scaleType = ImageView.ScaleType.CENTER_INSIDE
         }
-        val params = FrameLayout.LayoutParams(150.dp, 150.dp).apply {
+        val maxSize = 150.dp
+        val layout = object : FrameLayout(context) {
+            override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+                val childSize = minOf(maxSize, measuredWidth, measuredHeight)
+                if (childSize > 0) {
+                    val childSpec = MeasureSpec.makeMeasureSpec(childSize, MeasureSpec.EXACTLY)
+                    image.measure(childSpec, childSpec)
+                }
+            }
+        }
+        val params = FrameLayout.LayoutParams(maxSize, maxSize).apply {
             gravity = Gravity.CENTER
         }
         layout.addView(image, params)
