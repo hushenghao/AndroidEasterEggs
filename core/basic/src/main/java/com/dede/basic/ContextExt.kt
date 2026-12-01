@@ -13,9 +13,6 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.widget.Toast
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.appcompat.view.ContextThemeWrapper
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -93,33 +90,6 @@ fun Context.copy(text: String) {
     toast(android.R.string.copy)
 }
 
-
-fun Context.createThemeWrapperContext(): Context {
-    if (this is AppCompatActivity) {
-        return this
-    }
-    // androidx.appcompat.app.AppCompatDelegateImpl.attachBaseContext2
-    val themeWrapper = ContextThemeWrapper(this, applicationInfo.theme)
-    val mode = when (AppCompatDelegate.getDefaultNightMode()) {
-        AppCompatDelegate.MODE_NIGHT_YES -> Configuration.UI_MODE_NIGHT_YES
-        AppCompatDelegate.MODE_NIGHT_NO -> Configuration.UI_MODE_NIGHT_NO
-        else -> {
-            val appConfig = this.applicationContext.resources.configuration
-            appConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        }
-    }
-    val config = Configuration()
-    val locales = ContextCompat.getContextForLanguage(this).getConfigurationLocales()
-    ConfigurationCompat.setLocales(config, locales)
-    config.fontScale = 0f
-    config.uiMode = mode or (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv())
-    themeWrapper.applyOverrideConfiguration(config)
-    return themeWrapper
-}
-
-fun Context.getLayoutDirection(): Int {
-    return resources.configuration.layoutDirection
-}
 
 fun Context.createLocalesContext(locales: LocaleListCompat): Context {
     val config = Configuration(resources.configuration)
