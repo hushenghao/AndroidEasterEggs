@@ -70,6 +70,12 @@ public class AndroidIceCreamSandwichEasterEgg {
                         AndroidVersion.ICE_CREAM_SANDWICH_MR1,
                         "I MR1.\nReleased publicly as Android 4.03 in December 2011."
                 ),
+                // Release date source: AOSP commit 4d10b45343 "New art. FPO, of course." (2011-04-29).
+                // https://android.googlesource.com/platform/frameworks/base/+/4d10b45343
+                timelineEvent(
+                        AndroidVersion.ICE_CREAM_SANDWICH_PREVIEW,
+                        "I Preview.\nPreview art added in April 2011."
+                ),
                 timelineEvent(
                         AndroidVersion.ICE_CREAM_SANDWICH,
                         "I.\nReleased publicly as Android 4.0 in October 2011."

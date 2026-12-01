@@ -276,7 +276,8 @@ private fun TimelineItem(
 class TimelineViewModel @Inject constructor(
     private val repository: EasterEggRepository,
 ) : ViewModel() {
-    val timelines = repository.timelines
+    /** Stable releases only; preview and beta milestones would make the timeline too long. */
+    val timelines = repository.timelines.filter { it.isRelease }
 
     fun findAndroidLogoByVersion(version: AndroidVersion): Int {
         return repository.findAndroidLogoByVersion(version)

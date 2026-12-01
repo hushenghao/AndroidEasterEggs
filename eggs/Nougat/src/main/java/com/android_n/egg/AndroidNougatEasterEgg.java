@@ -113,6 +113,12 @@ public class AndroidNougatEasterEgg {
                         AndroidVersion.N_MR1,
                         "N MR1.\nReleased publicly as Android 7.1 in October 2016."
                 ),
+                // Release date source: Android Developers Blog, "First Preview of Android N: Developer APIs & Tools" (2016-03-09).
+                // https://android-developers.googleblog.com/2016/03/first-preview-of-android-n-developer.html
+                timelineEvent(
+                        AndroidVersion.N_PREVIEW,
+                        "N Preview.\nDeveloper preview released in March 2016."
+                ),
                 timelineEvent(
                         AndroidVersion.N,
                         "N.\nReleased publicly as Android 7.0 in August 2016."

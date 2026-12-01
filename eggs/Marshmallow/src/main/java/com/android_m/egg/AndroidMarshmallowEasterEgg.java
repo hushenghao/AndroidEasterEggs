@@ -66,6 +66,12 @@ public class AndroidMarshmallowEasterEgg {
     @NonNull
     public static List<TimelineEvent> provideTimelineEvents() {
         return List.of(
+                // Release date source: Android Developers Blog, "Android M Developer Preview & Tools" (2015-05-28).
+                // https://android-developers.googleblog.com/2015/05/android-m-developer-preview-tools.html
+                timelineEvent(
+                        AndroidVersion.M_PREVIEW,
+                        "M Preview.\nDeveloper preview released in May 2015."
+                ),
                 timelineEvent(
                         AndroidVersion.M,
                         "M.\nReleased publicly as Android 6.0 in October 2015."

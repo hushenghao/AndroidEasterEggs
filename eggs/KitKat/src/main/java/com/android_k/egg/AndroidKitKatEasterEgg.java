@@ -109,6 +109,12 @@ public class AndroidKitKatEasterEgg {
                         AndroidVersion.KITKAT_WATCH,
                         "K for watches.\nReleased publicly as Android 4.4W in June 2014."
                 ),
+                // Release date source: AOSP commit 06c0e408 "OK, now it's a release." (2013-08-08).
+                // https://android.googlesource.com/platform/frameworks/base/+/06c0e408
+                timelineEvent(
+                        AndroidVersion.KITKAT_PREVIEW,
+                        "K Preview.\nKey Lime Pie preview build in August 2013."
+                ),
                 e2
         );
     }

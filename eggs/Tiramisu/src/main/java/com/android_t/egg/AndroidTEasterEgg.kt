@@ -64,6 +64,13 @@ object AndroidTEasterEgg : EasterEggProvider, ComponentProvider {
     @Singleton
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
+            // Release date source: Android Developers Blog, "The Beta for Android 13 is out now: Android 13 Beta 1" (2022-04-26).
+            // https://android-developers.googleblog.com/2022/04/android-13-beta-1-blog.html
+            TimelineEvent(
+                2022, Month.APRIL,
+                AndroidVersion.T_BETA,
+                "T Beta.\nBeta released in April 2022."
+            ),
             TimelineEvent(
                 2022, Month.SEPTEMBER,
                 AndroidVersion.TIRAMISU,

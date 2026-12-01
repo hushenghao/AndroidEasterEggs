@@ -9,6 +9,11 @@ class TimelineEvent(
     val yearMonth: YearMonth,
     val version: AndroidVersion,
     val event: CharSequence,
+    /**
+     * How this event was released. Defaults to the [version]'s own release type;
+     * pass another value for milestones that are not the version's own release.
+     */
+    val releaseType: ReleaseType = version.releaseType,
 ) {
 
     constructor(
@@ -16,13 +21,17 @@ class TimelineEvent(
         month: Month,
         version: AndroidVersion,
         event: CharSequence,
-    ) : this(YearMonth.of(year, month), version, event)
+        releaseType: ReleaseType = version.releaseType,
+    ) : this(YearMonth.of(year, month), version, event, releaseType)
 
     val year: Int
         get() = yearMonth.year
 
     val month: Month
         get() = yearMonth.month
+
+    val isRelease: Boolean
+        get() = releaseType == ReleaseType.RELEASE
 
     @DrawableRes
     var androidLogo: Int = -1

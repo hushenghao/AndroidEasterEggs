@@ -72,6 +72,12 @@ public class AndroidLollipopEasterEgg {
         );
         e2.setAndroidLogo(R.drawable.l_android_logo_2015_2019);
         return List.of(
+                // Release date source: Android Developers Blog, "Android L Developer Preview and Android Studio Beta" (2014-06-26).
+                // https://android-developers.googleblog.com/2014/06/android-l-developer-preview-and-android.html
+                timelineEvent(
+                        AndroidVersion.LOLLIPOP_PREVIEW,
+                        "L Preview.\nDeveloper preview released in June 2014."
+                ),
                 timelineEvent(
                         AndroidVersion.LOLLIPOP_MR1,
                         "L MR1.\nReleased publicly as Android 5.1 in March 2015."
