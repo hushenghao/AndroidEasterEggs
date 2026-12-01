@@ -61,7 +61,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Date
+import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import com.dede.android_eggs.resources.R as StringsR
@@ -318,11 +318,11 @@ private fun EggStatsItem(row: EggStatsRow) {
             } else {
                 StatsLine(
                     label = stringResource(StringsR.string.egg_stats_first_opened),
-                    value = dateFormat.format(Date(stats.firstOpenedAt)),
+                    value = dateFormat.format(Instant.ofEpochMilli(stats.firstOpenedAt)),
                 )
                 StatsLine(
                     label = stringResource(StringsR.string.egg_stats_last_played),
-                    value = dateFormat.format(Date(stats.lastPlayedAt)),
+                    value = dateFormat.format(Instant.ofEpochMilli(stats.lastPlayedAt)),
                 )
                 StatsLine(
                     label = stringResource(StringsR.string.egg_stats_play_count),

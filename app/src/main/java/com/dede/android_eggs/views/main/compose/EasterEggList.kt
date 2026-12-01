@@ -35,7 +35,7 @@ import com.dede.basic.provider.AndroidVersion
 import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EasterEggGroup
-import java.util.Date
+import java.time.YearMonth
 
 
 private const val HIGHEST_COUNT = 1
@@ -87,7 +87,7 @@ fun EasterEggList(
     easterEggs: List<BaseEasterEgg> = EasterEggHelp.previewEasterEggs(),
     searchText: String = "",
     contentPadding: PaddingValues = PaddingValues(0.dp),
-    releaseDateLookup: (AndroidVersion) -> Date? = { null },
+    releaseDateLookup: (AndroidVersion) -> YearMonth? = { null },
     highestCount: Int = HIGHEST_COUNT,
     searchBarVisible: Boolean = false,
     statsMap: Map<String, EggStatsSummary> = emptyMap(),
@@ -175,7 +175,7 @@ private fun rememberExtraImeBottomPadding(): Dp {
 private fun EasterEggColumnList(
     easterEggs: List<BaseEasterEgg>,
     contentPadding: PaddingValues,
-    releaseDateLookup: (AndroidVersion) -> Date?,
+    releaseDateLookup: (AndroidVersion) -> YearMonth?,
     statsMap: Map<String, EggStatsSummary>,
     highestCount: Int,
 ) {
@@ -228,7 +228,7 @@ private fun EasterEggColumnList(
 private fun EasterEggGrid(
     easterEggs: List<BaseEasterEgg>,
     contentPadding: PaddingValues,
-    releaseDateLookup: (AndroidVersion) -> Date?,
+    releaseDateLookup: (AndroidVersion) -> YearMonth?,
     statsMap: Map<String, EggStatsSummary>,
     highestCount: Int,
 ) {

@@ -22,7 +22,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import java.util.Random
 import javax.inject.Singleton
 
@@ -53,12 +53,12 @@ object AndroidBaklavaEasterEgg : EasterEggProvider, ComponentProvider {
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
             TimelineEvent(
-                2025, Calendar.MAY,
+                2025, Month.MAY,
                 AndroidVersion.BAKLAVA,
                 "Baklava."
             ),
             TimelineEvent(
-                2025, Calendar.DECEMBER,
+                2025, Month.DECEMBER,
                 AndroidVersion.BAKLAVA_1,
                 "Baklava.\nAndroid 16.1",
             )

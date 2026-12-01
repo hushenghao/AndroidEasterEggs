@@ -17,7 +17,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import javax.inject.Singleton
 
 @Module
@@ -25,9 +25,9 @@ import javax.inject.Singleton
 object AndroidNextEasterEgg {
 
     internal const val RELEASE_YEAR = 2026
-    internal const val BETA_RELEASE_MONTH = Calendar.FEBRUARY
-    internal const val PLATFORM_STABILITY_MONTH = Calendar.MAY
-    internal const val RELEASE_MONTH = Calendar.AUGUST
+    internal val BETA_RELEASE_MONTH = Month.FEBRUARY
+    internal val PLATFORM_STABILITY_MONTH = Month.MAY
+    internal val RELEASE_MONTH = Month.AUGUST
 
     private const val TIMELINE_EVENT = "Wow, Android Next."
 

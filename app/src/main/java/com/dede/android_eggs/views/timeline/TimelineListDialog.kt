@@ -66,7 +66,7 @@ import com.dede.basic.requireDrawable
 import com.dede.basic.withBackground
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.Calendar
+import java.time.Month
 import javax.inject.Inject
 
 private const val TIMELINE_HORIZONTAL_BIAS = 0.3f
@@ -195,7 +195,7 @@ private fun TimelineHeader(centerX: Dp = 120.dp) {
 @Composable
 @Preview(showBackground = true)
 private fun TimelineItem(
-    event: TimelineEvent = TimelineEvent(2025, Calendar.SEPTEMBER, AndroidVersion.CINNAMON_BUN, "Demo event name"),
+    event: TimelineEvent = TimelineEvent(2025, Month.SEPTEMBER, AndroidVersion.CINNAMON_BUN, "Demo event name"),
     @DrawableRes logoRes: Int = R.mipmap.ic_launcher_17,
     isNewGroup: Boolean = true,
     centerX: Dp = 120.dp,

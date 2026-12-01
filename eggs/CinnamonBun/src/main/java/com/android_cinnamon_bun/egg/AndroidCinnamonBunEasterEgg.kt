@@ -21,7 +21,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import java.util.Random
 import javax.inject.Singleton
 
@@ -78,19 +78,19 @@ object AndroidCinnamonBunEasterEgg : EasterEggProvider, ComponentProvider {
         return listOf(
             TimelineEvent(
                 year = 2026,
-                month = Calendar.MAY,
+                month = Month.MAY,
                 version = AndroidVersion.CINNAMON_BUN,
                 event = "Cinnamon Bun."
             ),
             TimelineEvent(
                 year = 2026,
-                month = Calendar.AUGUST,
+                month = Month.AUGUST,
                 version = AndroidVersion.CINNAMON_BUN_1,
                 event = "Cinnamon Bun.\nAndroid 17.1",
             ),
             TimelineEvent(
                 year = 2026,
-                month = Calendar.NOVEMBER,
+                month = Month.NOVEMBER,
                 version = AndroidVersion.CINNAMON_BUN_2,
                 event = "Cinnamon Bun.\nAndroid 17.2",
             )

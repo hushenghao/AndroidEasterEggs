@@ -1,22 +1,28 @@
 package com.dede.basic.provider
 
 import androidx.annotation.DrawableRes
-import java.util.Calendar
+import java.time.Month
+import java.time.YearMonth
+import java.util.Locale
 
 class TimelineEvent(
-    /**
-     * Event year
-     * @see Calendar.YEAR
-     */
-    val year: Int,
-    /**
-     * Event month
-     * @see Calendar.MONTH
-     */
-    val month: Int,
+    val yearMonth: YearMonth,
     val version: AndroidVersion,
     val event: CharSequence,
 ) {
+
+    constructor(
+        year: Int,
+        month: Month,
+        version: AndroidVersion,
+        event: CharSequence,
+    ) : this(YearMonth.of(year, month), version, event)
+
+    val year: Int
+        get() = yearMonth.year
+
+    val month: Month
+        get() = yearMonth.month
 
     @DrawableRes
     var androidLogo: Int = -1
@@ -42,20 +48,10 @@ class TimelineEvent(
             } catch (e: NumberFormatException) {
                 throw IllegalArgumentException("Illegal event year, year: $yearStr", e)
             }
-            val month = when (monthStr) {
-                "January" -> Calendar.JANUARY
-                "February" -> Calendar.FEBRUARY
-                "March" -> Calendar.MARCH
-                "April" -> Calendar.APRIL
-                "May" -> Calendar.MAY
-                "June" -> Calendar.JUNE
-                "July" -> Calendar.JULY
-                "August" -> Calendar.AUGUST
-                "September" -> Calendar.SEPTEMBER
-                "October" -> Calendar.OCTOBER
-                "November" -> Calendar.NOVEMBER
-                "December" -> Calendar.DECEMBER
-                else -> throw IllegalArgumentException("Illegal event month: $monthStr")
+            val month = try {
+                Month.valueOf(monthStr.orEmpty().uppercase(Locale.ROOT))
+            } catch (e: IllegalArgumentException) {
+                throw IllegalArgumentException("Illegal event month: $monthStr", e)
             }
             return TimelineEvent(year, month, version, event)
         }

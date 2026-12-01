@@ -56,7 +56,7 @@ import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EasterEggGroup
 import com.dede.basic.utils.AppLocaleDateFormatter
-import java.util.Date
+import java.time.YearMonth
 import com.dede.android_eggs.resources.R as StringsR
 
 @Composable
@@ -64,7 +64,7 @@ import com.dede.android_eggs.resources.R as StringsR
 fun EasterEggHighestItem(
     modifier: Modifier = Modifier,
     base: BaseEasterEgg = EasterEggHelp.previewEasterEggs().first(),
-    releaseDateLookup: (AndroidVersion) -> Date? = { null },
+    releaseDateLookup: (AndroidVersion) -> YearMonth? = { null },
     statsMap: Map<String, EggStatsSummary> = emptyMap(),
     launchSource: EggLaunchSource = EggLaunchSource.LIST,
 ) {
@@ -104,7 +104,7 @@ fun EasterEggHighestItem(
 fun EasterEggSimpleItem(
     modifier: Modifier = Modifier,
     base: BaseEasterEgg = EasterEggHelp.previewEasterEggs().first(),
-    releaseDateLookup: (AndroidVersion) -> Date? = { null },
+    releaseDateLookup: (AndroidVersion) -> YearMonth? = { null },
     statsMap: Map<String, EggStatsSummary> = emptyMap(),
     launchSource: EggLaunchSource = EggLaunchSource.LIST,
 ) {
@@ -175,7 +175,7 @@ private fun rememberEasterEggState(base: BaseEasterEgg): EasterEggState {
 private fun EasterEggItemContent(
     modifier: Modifier = Modifier,
     eggState: EasterEggState,
-    releaseDateLookup: (AndroidVersion) -> Date?,
+    releaseDateLookup: (AndroidVersion) -> YearMonth?,
     playCount: Int,
 ) {
     val context = LocalContext.current
@@ -265,7 +265,7 @@ private fun EasterEggItemContent(
                 ) {
                     Chip(text = apiLevel)
                     val releaseDate = if (LocalInspectionMode.current) {
-                        Date()
+                        YearMonth.now()
                     } else {
                         releaseDateLookup(egg.primaryVersion)
                     }

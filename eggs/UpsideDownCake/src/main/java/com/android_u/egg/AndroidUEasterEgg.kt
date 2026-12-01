@@ -11,7 +11,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import javax.inject.Singleton
 
 @Module
@@ -41,7 +41,7 @@ object AndroidUEasterEgg : EasterEggProvider {
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
             TimelineEvent(
-                2023, Calendar.SEPTEMBER,
+                2023, Month.SEPTEMBER,
                 AndroidVersion.UPSIDE_DOWN_CAKE,
                 "Upside Down Cake."
             )

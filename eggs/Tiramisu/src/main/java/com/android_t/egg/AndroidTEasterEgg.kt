@@ -22,7 +22,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import java.util.Calendar
+import java.time.Month
 import javax.inject.Singleton
 
 @Module
@@ -65,7 +65,7 @@ object AndroidTEasterEgg : EasterEggProvider, ComponentProvider {
     override fun provideTimelineEvents(): List<TimelineEvent> {
         return listOf(
             TimelineEvent(
-                2022, Calendar.SEPTEMBER,
+                2022, Month.SEPTEMBER,
                 AndroidVersion.TIRAMISU,
                 "Tiramisu."
             )

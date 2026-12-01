@@ -5,30 +5,18 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.text.TextLayoutResult
 import com.dede.basic.utils.AppLocaleDateFormatter
-import java.util.Calendar
+import java.time.LocalDate
+import java.time.Month
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-internal fun Calendar.setDateZero(): Calendar {
-    clear(Calendar.HOUR_OF_DAY)
-    clear(Calendar.MINUTE)
-    clear(Calendar.SECOND)
-    clear(Calendar.MILLISECOND)
-    return this
+internal fun getReleaseDate(): LocalDate {
+    return LocalDate.of(AndroidNextEasterEgg.RELEASE_YEAR, AndroidNextEasterEgg.RELEASE_MONTH, 1)
 }
 
-internal fun getReleaseDate(): Calendar {
-    val calendar = Calendar.getInstance()
-    calendar.set(AndroidNextEasterEgg.RELEASE_YEAR, AndroidNextEasterEgg.RELEASE_MONTH, 1)
-    calendar.setDateZero()
-    return calendar
-}
-
-internal fun getLocaleFormatMonth(month: Int): String {
-    val calendar = Calendar.getInstance()
-    calendar.set(Calendar.MONTH, month)
-    return AppLocaleDateFormatter.getInstance("MMMM").format(calendar.time)
+internal fun getLocaleFormatMonth(month: Month): String {
+    return AppLocaleDateFormatter.getInstance("MMMM").format(month)
 }
 
 internal fun TextLayoutResult.getFixedSize(): Size {

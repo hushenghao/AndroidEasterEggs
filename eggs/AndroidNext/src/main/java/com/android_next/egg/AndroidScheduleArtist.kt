@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import java.util.Calendar
+import java.time.Month
 import kotlin.math.max
 
 
@@ -103,7 +103,7 @@ private fun ArtistDrawScope.drawFullPath() {
 private fun ArtistDrawScope.drawPlatformStabilityPath(
     textMeasurer: TextMeasurer,
     labelPlatformStability: String,
-    platformStabilityMonth: Int
+    platformStabilityMonth: Month
 ) {
     val platformStabilityPath = Path().apply {
         var y = rect.top + arcRadius * 2
@@ -191,7 +191,7 @@ private fun ArtistDrawScope.drawPlatformStabilityPath(
 private fun ArtistDrawScope.drawBetaPath(
     textMeasurer: TextMeasurer,
     labelBetaRelease: String,
-    betaReleaseMonth: Int
+    betaReleaseMonth: Month
 ) {
     val betaPath = Path().apply {
         var y = rect.top
@@ -385,8 +385,8 @@ private fun ArtistDrawScope.drawBubbleLabel(
 @Composable
 internal fun AndroidScheduleArtist(
     modifier: Modifier = Modifier,
-    betaReleaseMonth: Int = Calendar.FEBRUARY,
-    platformStabilityMonth: Int = Calendar.MARCH,
+    betaReleaseMonth: Month = Month.FEBRUARY,
+    platformStabilityMonth: Month = Month.MARCH,
 ) {
     val labelBetaRelease = stringResource(R.string.label_timeline_beta_release)
     val labelPlatformStability = stringResource(R.string.label_timeline_platform_stability)

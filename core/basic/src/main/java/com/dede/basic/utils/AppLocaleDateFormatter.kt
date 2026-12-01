@@ -1,15 +1,13 @@
 package com.dede.basic.utils
 
 import androidx.appcompat.app.AppCompatDelegate
-import java.text.DateFormat
-import java.text.FieldPosition
-import java.text.Format
-import java.text.ParsePosition
-import java.util.Date
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAccessor
 import java.util.Locale
 
 
-class AppLocaleDateFormatter private constructor(pattern: String, locale: Locale) : DateFormat() {
+class AppLocaleDateFormatter private constructor(pattern: String, locale: Locale) {
 
     companion object {
         fun getInstance(pattern: String): AppLocaleDateFormatter {
@@ -26,18 +24,10 @@ class AppLocaleDateFormatter private constructor(pattern: String, locale: Locale
         }
     }
 
-    private val format: Format = android.icu.text.SimpleDateFormat(pattern, locale)
+    private val formatter: DateTimeFormatter =
+        DateTimeFormatter.ofPattern(pattern, locale).withZone(ZoneId.systemDefault())
 
-    override fun format(
-        date: Date,
-        toAppendTo: StringBuffer,
-        fieldPosition: FieldPosition
-    ): StringBuffer {
-        return format.format(date, toAppendTo, fieldPosition)
+    fun format(temporal: TemporalAccessor): String {
+        return formatter.format(temporal)
     }
-
-    override fun parse(source: String, pos: ParsePosition): Date? {
-        return format.parseObject(source, pos) as? Date
-    }
-
 }

@@ -8,9 +8,7 @@ import com.dede.basic.provider.ComponentProvider
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.TimelineEvent
 import com.dede.basic.provider.findEggByPublicApiLevel
-import java.util.Calendar
-import java.util.Date
-import java.util.TimeZone
+import java.time.YearMonth
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -57,10 +55,7 @@ class EasterEggRepository @Inject constructor(
         return easterEgg.iconRes
     }
 
-    fun findReleaseDateByVersion(version: AndroidVersion): Date? {
-        val event = timelines.findLast { it.version == version } ?: return null
-        val calendar = Calendar.getInstance(TimeZone.getDefault())
-        calendar.set(event.year, event.month, 1)
-        return calendar.time
+    fun findReleaseDateByVersion(version: AndroidVersion): YearMonth? {
+        return timelines.findLast { it.version == version }?.yearMonth
     }
 }

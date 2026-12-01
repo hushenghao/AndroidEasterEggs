@@ -42,7 +42,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import kotlinx.coroutines.launch
-import java.util.Calendar
+import java.time.LocalDate
 
 object AndroidNextTimelineRoute : OverlayRoute
 
@@ -145,9 +145,9 @@ fun AndroidNextTimelineDialog(
 }
 
 private fun getTimelineMessage(context: Context): String {
-    val nowDate = Calendar.getInstance().setDateZero()
+    val nowDate = LocalDate.now()
     val releaseDate = getReleaseDate()
-    return if (nowDate.after(releaseDate)) {
+    return if (nowDate.isAfter(releaseDate)) {
         context.getString(R.string.summary_android_release_pushed)
     } else {
         context.getString(R.string.summary_android_waiting)

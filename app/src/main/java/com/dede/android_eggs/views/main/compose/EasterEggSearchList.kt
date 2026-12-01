@@ -23,7 +23,7 @@ import com.dede.android_eggs.views.main.util.EasterEggHelp
 import com.dede.basic.provider.AndroidVersion
 import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.EasterEgg
-import java.util.Date
+import java.time.YearMonth
 
 /**
  * The searched egg list, a two-column grid on medium and expanded window widths,
@@ -36,7 +36,7 @@ fun EasterEggSearchList(
     modifier: Modifier = Modifier,
     easterEggs: List<EasterEgg> = EasterEggHelp.previewEasterEggs(),
     contentPadding: PaddingValues = PaddingValues(0.dp),
-    releaseDateLookup: (AndroidVersion) -> Date? = { null },
+    releaseDateLookup: (AndroidVersion) -> YearMonth? = { null },
     statsMap: Map<String, EggStatsSummary> = emptyMap(),
 ) {
     val isCompact = currentWindowWidthPane() == WindowWidthPane.COMPACT
