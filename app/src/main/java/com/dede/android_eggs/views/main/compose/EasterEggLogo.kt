@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -89,7 +90,8 @@ fun EasterEggLogo(
             res = res,
         )
     } else {
-        val drawable = remember(res, context) { context.requireDrawable(res) }
+        val colorScheme = MaterialTheme.colorScheme
+        val drawable = remember(res, context, colorScheme) { context.requireDrawable(res) }
         val withBackground = remember(res) { context.withBackground(res) }
         var modifier = modifier
         if (withBackground) {

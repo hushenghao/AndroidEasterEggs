@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.Color
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefColorState
 import com.dede.android_eggs.settings_state.rememberPrefIntState
-import com.dede.android_eggs.system_colors.isWallpaperColorSupported
+import com.dede.android_eggs.system_colors.wallpaper.isWallpaperColorSupported
 
 object ColorSourcePrefUtil {
 

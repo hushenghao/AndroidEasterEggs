@@ -9,7 +9,7 @@
             android:exported="false"
             tools:node="merge">
             <meta-data
-                android:name="com.dede.android_eggs.system_colors.WallpaperTonalColors$Initializer"
+                android:name="com.dede.android_eggs.system_colors.SystemColorsInitializer"
                 android:value="androidx.startup" />
         </provider>
     </application>

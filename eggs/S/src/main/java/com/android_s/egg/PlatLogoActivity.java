@@ -42,8 +42,8 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-import com.dede.android_eggs.system_colors.ResourcesUtils;
-import com.dede.android_eggs.system_colors.SystemColorDrawables;
+import com.dede.android_eggs.system_colors.SystemColor;
+import com.dede.android_eggs.system_colors.SystemColors;
 import com.dede.basic.SpUtils;
 import com.dede.android_eggs.analog_clock.AnalogClock;
 
@@ -108,7 +108,7 @@ public class PlatLogoActivity extends Activity {
     }
 
     private Drawable createDrawable() {
-        return SystemColorDrawables.create(this, "system_accent3_500", () -> {
+        return SystemColors.createDrawable(this, SystemColor.ACCENT3_500, () -> {
             GradientDrawable bg = new GradientDrawable();
             bg.setShape(GradientDrawable.OVAL);
             return bg;
@@ -324,14 +324,14 @@ public class PlatLogoActivity extends Activity {
 //                android.R.color.system_accent2_500,
 //                android.R.color.system_accent2_600,
 //        };
-        private final String[] mColorIds = {
-                "system_accent1_400",
-                "system_accent1_500",
-                "system_accent1_600",
+        private final SystemColor[] mColorIds = {
+                SystemColor.ACCENT1_400,
+                SystemColor.ACCENT1_500,
+                SystemColor.ACCENT1_600,
 
-                "system_accent2_400",
-                "system_accent2_500",
-                "system_accent2_600"
+                SystemColor.ACCENT2_400,
+                SystemColor.ACCENT2_500,
+                SystemColor.ACCENT2_600
         };
 
         //        private int[] mColors = new int[mColorIds.length];
@@ -349,7 +349,7 @@ public class PlatLogoActivity extends Activity {
         BubblesDrawable() {
             try {
                 for (int i = 0; i < mColorIds.length; i++) {
-                    mColors[i] = ResourcesUtils.getSystemColor(PlatLogoActivity.this, mColorIds[i]);
+                    mColors[i] = SystemColors.getColor(PlatLogoActivity.this, mColorIds[i]);
                 }
             } catch (Exception ignore) {
             }

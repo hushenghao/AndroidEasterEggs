@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
 import com.dede.android_eggs.preferences.AppSettings
+import com.dede.android_eggs.system_colors.overlay.SystemColorResourcesOverlay
+import com.dede.android_eggs.system_colors.wallpaper.WallpaperTonalColors
+import com.dede.android_eggs.system_colors.wallpaper.isWallpaperColorSupported
 import com.materialkolor.hct.Hct
 import com.materialkolor.scheme.SchemeTonalSpot
 
@@ -39,19 +42,6 @@ object SystemTonalColors {
     @Volatile
     private var state = TonalState(key = null, colors = emptyMap())
 
-    /**
-     * Generate the five system tonal palettes from [sourceColor] and override the
-     * `system_<group>_<tone>` colors resolved by [Context.getSystemColor].
-     * Thread-safe, slow on the first call, prefer a background thread.
-     *
-     * [isDark] only changes the primary chroma of the tonal spot spec, pass the
-     * current night mode so the palette matches the active theme.
-     */
-    fun updateSourceColor(sourceColor: Int, isDark: Boolean = false) {
-        val generated = generatePalettes(sourceColor, isDark)
-        state = TonalState(key = null, colors = generated)
-    }
-
     private fun generatePalettes(sourceColor: Int, isDark: Boolean): Map<String, Int> {
         val scheme = SchemeTonalSpot(Hct.fromInt(sourceColor), isDark, 0.0)
         val palettes = mapOf(
@@ -76,6 +66,16 @@ object SystemTonalColors {
     }
 
     /**
+     * Register the API 30+ `ResourcesLoader` lifecycle hook and apply the initial
+     * palette from settings.
+     */
+    @JvmStatic
+    fun initialize(context: Context) {
+        SystemColorResourcesOverlay.registerActivityLifecycle(context)
+        syncWithSettings(context)
+    }
+
+    /**
      * Align the palette with the app's `colorSource` setting, the same source the
      * Compose color scheme uses:
      *
@@ -88,6 +88,7 @@ object SystemTonalColors {
      * Reads the settings on every call but regenerates only when the source, the seed
      * or the night mode changed, so [Context.getSystemColor] can call it directly.
      */
+    @JvmStatic
     @Synchronized
     fun syncWithSettings(context: Context) {
         val source = resolveColorSource(context)
@@ -99,10 +100,12 @@ object SystemTonalColors {
         val isDark = isNightMode(context)
         val key = "$source:$seed:$isDark"
         if (key == state.key) {
+            SystemColorResourcesOverlay.attach(context)
             return
         }
         val nextColors = if (seed == null) emptyMap() else generatePalettes(seed, isDark)
         state = TonalState(key = key, colors = nextColors)
+        SystemColorResourcesOverlay.applyPalette(context, nextColors)
     }
 
     internal fun resolveColorSource(context: Context): Int {

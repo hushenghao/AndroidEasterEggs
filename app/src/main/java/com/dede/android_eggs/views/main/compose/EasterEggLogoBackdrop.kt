@@ -8,11 +8,13 @@ import android.os.Build
 import android.util.LruCache
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -42,18 +44,32 @@ internal fun EasterEggLogoBackdrop(
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val themePrimary = MaterialTheme.colorScheme.primary.toArgb()
     val systemAccentSample = ContextCompat.getColor(
         context,
         SystemColorsR.color.system_accent3_500,
     )
-    val bitmap = remember(res, configuration.uiMode, isRtl, systemAccentSample) {
+    val systemAccent1Sample = ContextCompat.getColor(
+        context,
+        SystemColorsR.color.system_accent1_400,
+    )
+    val bitmap = remember(
+        res,
+        configuration.uiMode,
+        isRtl,
+        themePrimary,
+        systemAccentSample,
+        systemAccent1Sample,
+    ) {
         EasterEggBackdropBitmapCache.getOrCreate(
             context = context,
             key = BackdropCacheKey(
                 res = res,
                 uiMode = configuration.uiMode,
                 isRtl = isRtl,
+                themePrimary = themePrimary,
                 systemAccentSample = systemAccentSample,
+                systemAccent1Sample = systemAccent1Sample,
             ),
         )
     }
@@ -69,7 +85,9 @@ internal data class BackdropCacheKey(
     @DrawableRes val res: Int,
     val uiMode: Int,
     val isRtl: Boolean,
+    val themePrimary: Int,
     val systemAccentSample: Int,
+    val systemAccent1Sample: Int,
 )
 
 internal object EasterEggBackdropBitmapCache {

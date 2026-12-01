@@ -15,6 +15,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
+import com.dede.android_eggs.system_colors.SystemTonalColors
 import com.dede.android_eggs.views.theme.settings.ColorSourcePrefUtil
 import com.dede.android_eggs.settings_state.ProvideAppSettingsState
 import com.dede.android_eggs.views.theme.settings.ThemePrefUtil
@@ -134,7 +136,18 @@ fun EasterEggsTheme(
     updateGlobalColorScheme: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    val colors = rememberEasterEggColorScheme(themeMode, colorSource, seedColor)
+    val rawColors = rememberEasterEggColorScheme(themeMode, colorSource, seedColor)
+    val baseContext = LocalContext.current
+    val isInspectionMode = LocalInspectionMode.current
+    // Sync during composition (not LaunchedEffect) so downstream composables reload XML
+    // drawables against the updated ResourcesLoader palette in the same frame; return
+    // rawColors to satisfy RememberReturnType.
+    val colors = remember(baseContext, rawColors, updateGlobalColorScheme, isInspectionMode) {
+        if (!isInspectionMode && updateGlobalColorScheme) {
+            SystemTonalColors.syncWithSettings(baseContext)
+        }
+        rawColors
+    }
 
     LaunchedEffect(updateGlobalColorScheme, colors) {
         if (updateGlobalColorScheme) {

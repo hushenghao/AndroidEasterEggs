@@ -1,4 +1,4 @@
-package com.dede.android_eggs.system_colors
+package com.dede.android_eggs.system_colors.wallpaper
 
 import android.app.WallpaperManager
 import android.content.Context
@@ -8,7 +8,7 @@ import android.os.Looper
 import android.util.Log
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
-import androidx.startup.Initializer
+import com.dede.android_eggs.system_colors.SystemTonalColors
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
 
@@ -45,7 +45,7 @@ object WallpaperTonalColors {
     @Volatile
     private var seedColor: Int = 0
 
-    /** Called once during app startup by [Initializer], the colors resolve in background. */
+    /** Called once during app startup by [com.dede.android_eggs.system_colors.SystemColorsInitializer], the colors resolve in background. */
     fun initialize(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1
             || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -100,16 +100,5 @@ object WallpaperTonalColors {
             onColorsChanged(which)
         }
         manager.addOnColorsChangedListener(listener, mainHandler)
-    }
-
-    /**
-     * androidx.startup initializer, registered in this module's AndroidManifest.
-     */
-    class Initializer : androidx.startup.Initializer<Unit> {
-        override fun create(context: Context) {
-            initialize(context)
-        }
-
-        override fun dependencies(): List<Class<out androidx.startup.Initializer<*>>> = emptyList()
     }
 }

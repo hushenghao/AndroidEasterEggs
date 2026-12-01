@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.Color
-import com.dede.android_eggs.system_colors.WallpaperTonalColors
-import com.dede.android_eggs.system_colors.isWallpaperColorSupported
+import com.dede.android_eggs.system_colors.wallpaper.WallpaperTonalColors
+import com.dede.android_eggs.system_colors.wallpaper.isWallpaperColorSupported
 
 /**
  * The seed color extracted from the system wallpaper by [WallpaperTonalColors]

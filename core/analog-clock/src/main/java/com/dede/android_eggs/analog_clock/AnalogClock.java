@@ -29,9 +29,8 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 
-import com.dede.android_eggs.analog_clock.R;
-import com.dede.android_eggs.system_colors.ResourcesUtils;
-import com.dede.basic.DrawableKt;
+import com.dede.android_eggs.system_colors.SystemColor;
+import com.dede.android_eggs.system_colors.SystemColors;
 
 import java.time.Clock;
 import java.time.Duration;
@@ -84,26 +83,22 @@ public class AnalogClock extends View {
     public AnalogClock(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
 
-        //final Resources r = context.getResources();
         final TypedArray a = context.obtainStyledAttributes(
                 attrs, R.styleable.AnalogClock, defStyleAttr, defStyleRes);
 
         mDial = a.getDrawable(R.styleable.AnalogClock_dial);
         if (mDial == null) {
-            mDial = DrawableKt.requireDrawable(context, R.drawable.clock_dial);
-            setDrawableTint(mDial, "system_neutral1_200");
+            mDial = SystemColors.loadTintedDrawable(context, R.drawable.clock_dial, SystemColor.NEUTRAL1_200);
         }
 
         mHourHand = a.getDrawable(R.styleable.AnalogClock_hand_hour);
         if (mHourHand == null) {
-            mHourHand = DrawableKt.requireDrawable(context, R.drawable.clock_hand_hour);
-            setDrawableTint(mHourHand, "system_accent1_700");
+            mHourHand = SystemColors.loadTintedDrawable(context, R.drawable.clock_hand_hour, SystemColor.ACCENT1_700);
         }
 
         mMinuteHand = a.getDrawable(R.styleable.AnalogClock_hand_minute);
         if (mMinuteHand == null) {
-            mMinuteHand = DrawableKt.requireDrawable(context, R.drawable.clock_hand_minute);
-            setDrawableTint(mMinuteHand, "system_accent2_500");
+            mMinuteHand = SystemColors.loadTintedDrawable(context, R.drawable.clock_hand_minute, SystemColor.ACCENT2_500);
         }
         a.recycle();
 
@@ -111,15 +106,6 @@ public class AnalogClock extends View {
 
         mDialWidth = mDial.getIntrinsicWidth();
         mDialHeight = mDial.getIntrinsicHeight();
-    }
-
-    private void setDrawableTint(Drawable drawable, String tintColor) {
-        if (drawable == null) return;
-        try {
-            int systemColor = ResourcesUtils.getSystemColor(getContext(), tintColor);
-            drawable.setTint(systemColor);
-        } catch (Exception ignore) {
-        }
     }
 
     @Override

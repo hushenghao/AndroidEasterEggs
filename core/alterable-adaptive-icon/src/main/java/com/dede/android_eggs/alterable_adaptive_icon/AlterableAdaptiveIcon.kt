@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -126,7 +127,8 @@ fun AlterableAdaptiveIcon(
     foregroundTransformState: AdaptiveIconForegroundTransformState = rememberAdaptiveIconForegroundTransformState(),
 ) {
     val context = LocalContext.current
-    val childDrawables = remember(res, context.theme) {
+    val colorScheme = MaterialTheme.colorScheme
+    val childDrawables = remember(res, context.theme, colorScheme) {
         buildChildDrawableArray(context, res)
     }
     val isAdaptiveIcon = childDrawables.size >= 2

@@ -6,8 +6,8 @@ import android.graphics.ColorMatrixColorFilter;
 import android.widget.ImageView;
 
 import com.dede.android_eggs.preferences.AppSettings;
-import com.dede.android_eggs.system_colors.ResourcesUtils;
 import com.dede.android_eggs.system_colors.SystemColor;
+import com.dede.android_eggs.system_colors.SystemColors;
 
 import java.util.Random;
 
@@ -57,7 +57,7 @@ final class DynamicBeanColors {
 
     static int pickColor(Context context) {
         SystemColor source = DYNAMIC_COLORS[RANDOM.nextInt(DYNAMIC_COLORS.length)];
-        return ResourcesUtils.getSystemColor(context, source);
+        return SystemColors.getColor(context, source);
     }
 
     static void applyTo(ImageView view) {
