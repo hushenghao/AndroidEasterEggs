@@ -101,6 +101,16 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
             return egg != null
         }
 
+        private fun handleIdPath(eggIntent: EggIntent, uri: Uri): Boolean {
+            // egg://easter_egg/id/android_t_beta
+            val eggId = uri.pathSegments.getOrNull(1) ?: return false
+            val egg = eggIntent.repository.pureEasterEggs.find { it.id == eggId }
+            if (egg != null) {
+                EggActionHelp.launchEgg(eggIntent.context, egg, EggLaunchSource.DEEP_LINK)
+            }
+            return egg != null
+        }
+
         private fun handleCatEditorPath(uri: Uri): Boolean {
             // egg://easter_egg/cat_editor/12345
             val seed = uri.pathSegments.getOrNull(1)?.toLongOrNull()
@@ -116,6 +126,7 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
             Log.i(TAG, "handleScheme: $uri")
             return when (uri.pathSegments.firstOrNull()) {
                 PATH_API_LEVEL -> handleApiPath(eggIntent, uri)
+                PATH_EGG_ID -> handleIdPath(eggIntent, uri)
                 PATH_CAT_EDITOR -> handleCatEditorPath(uri)
                 PATH_ROCKET_LAUNCHER -> {
                     launchRocketLauncher(eggIntent.context)
@@ -143,6 +154,7 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
         private const val SCHEME = "egg"
         private const val HOST = "easter_egg"
         private const val PATH_API_LEVEL = "api"
+        private const val PATH_EGG_ID = "id"
         private const val PATH_ROCKET_LAUNCHER = "rocket_launcher"
         private const val PATH_CAT_EDITOR = "cat_editor"
 
@@ -153,6 +165,25 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
                 .authority(HOST)
                 .appendPath(PATH_API_LEVEL)
                 .appendPath(apiLevel.toString())
+                .build()
+        }
+
+        /** egg://easter_egg/id/android_t_beta */
+        internal fun createEggUriById(eggId: String): Uri {
+            return Uri.Builder()
+                .scheme(SCHEME)
+                .authority(HOST)
+                .appendPath(PATH_EGG_ID)
+                .appendPath(eggId)
+                .build()
+        }
+
+        /** egg://easter_egg/rocket_launcher */
+        internal fun createRocketLauncherUri(): Uri {
+            return Uri.Builder()
+                .scheme(SCHEME)
+                .authority(HOST)
+                .appendPath(PATH_ROCKET_LAUNCHER)
                 .build()
         }
 

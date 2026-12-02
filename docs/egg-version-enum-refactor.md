@@ -200,8 +200,8 @@ additionalVersions = listOf(AndroidVersion.HONEYCOMB_MR1, AndroidVersion.HONEYCO
 - [ ] `SnapshotPref`、`ComponentManagerPref`、`EggStatsDialog`
 - [ ] `EasterEggShortcutsHelp` 的 ID、rank、extra 改用 `egg.id`
 - [ ] `EggActionHelp`、`IntentHandler`、`EggActivityAction`
-- [ ] `EasterEggAppFunctionService`：对外仍用公开 API level，内部通过枚举查找
-- [ ] 深链 `egg://easter_egg/api/<level>` 对外不变，内部用统一查找函数
+- [ ] `EasterEggAppFunctionService`：保留公开 API level，并新增稳定 id（eggId）用于精确选择预览/Beta；内部通过枚举查找
+- [ ] 深链 `egg://easter_egg/api/<level>` 对外不变；新增 `egg://easter_egg/id/<id>`，内部用统一查找函数
 
 ### P4：蛋模块迁移
 
@@ -286,12 +286,12 @@ egg_play_events(
 
 ### 深链 / AppFunctions / 小部件
 
-- 对外仍使用公开 API level（`egg://easter_egg/api/34`）
+- 对外保留公开 API level（`egg://easter_egg/api/34`），并新增稳定 id 深链（`egg://easter_egg/id/<id>`）
 - 内部用 `findEggByPublicApiLevel(level)`：
   - 遍历 `egg.versions` 中 `apiLevel == level` 的条目
   - 同 level 多个彩蛋时稳定版优先（33 → Android 13，而不是 T Beta）
   - 再按 `sortOrder` 取最新
-- AppFunctions 的 `apiLevel` 入参与返回值保持公开 API 不变
+- AppFunctions 的 `apiLevel` 入参保留兼容；`eggId` 优先用于精确选择预览/Beta；`EasterEggInfo` 已删除 `apiLevel` / `versionName`，只返回 `apiLevels` / `versionNames` 完整范围（两列表不按位置对应）
 
 ### Java provider 构造器
 

@@ -268,6 +268,10 @@ three exceptions:
   - `SettingsScreen.kt` — settings screen entry.
   - `compose/prefs/` — one preference composable per setting (`AppIconPref.kt`, `IconShapePref.kt`, `DataBackupPref.kt`, …).
   - `backup/` — `DataBackupManager.kt`, `DefaultSettings.kt`.
+- `app/src/main/java/com/dede/android_eggs/appfunctions/` — AppFunctions service
+  (`EasterEggAppFunctionService.kt`), serializable request/response types, and the id/API-level
+  egg lookup.
+- `app/src/main/res/xml/app_metadata.xml` — app-level instructions for AppFunctions agents.
 - `app/src/main/res/` — app resources, launcher icons (`mipmap-*`).
 - `app/proguard-rules.pro` — release ProGuard/R8 rules.
 - `app/src/main/generated/baselineProfiles/` — the committed Baseline and Startup Profile
@@ -478,7 +482,7 @@ that drives the app from the outside through UiAutomator and never sees its code
 |-------|---------|
 | `BaselineProfileGenerator` | Journeys recorded into the Baseline and Startup Profile: cold start (with the first-launch dialog), home scroll, search, the settings drawer and a few eggs |
 | `StartupBenchmarks` | Cold start without precompilation vs. with the Baseline Profile; run it on a physical device |
-| `SmokeTest` | Minified `benchmarkRelease` build: home, search and settings work, and every `egg://easter_egg/api/<level>` deep link resumes the expected egg Activity without a crash |
+| `SmokeTest` | Minified `benchmarkRelease` build: home, search and settings work, every `egg://easter_egg/api/<level>` deep link resumes the expected egg Activity without a crash, and on API 36+ the six AppFunctions (list/search/launch/icon/cat/rocket launcher) remain registered and executable |
 
 ```sh
 # Generate the profile on the managed device (pixel6Api33, downloads an AOSP image once)
@@ -690,6 +694,10 @@ Use these first for common tasks:
   - `app/src/main/java/com/dede/android_eggs/views/main/`
   - `app/src/main/java/com/dede/android_eggs/views/main/EasterEggsNavHost.kt`
   - `core/navigation/`
+- **AppFunctions / AI agent entry points**:
+  - `app/src/main/java/com/dede/android_eggs/appfunctions/`
+  - `app/src/main/res/xml/app_metadata.xml`
+  - `app/src/main/AndroidManifest.xml` — service registration and AppFunctions properties
 - **Shared Compose UI**:
   - `core/composable/`
   - `core/theme/`
