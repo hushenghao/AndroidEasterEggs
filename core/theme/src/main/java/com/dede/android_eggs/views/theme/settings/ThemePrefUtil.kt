@@ -19,17 +19,13 @@ object ThemePrefUtil {
 
     const val ACTION_NIGHT_MODE_CHANGED = "action_night_mode_changed"
 
-    fun getThemeModeValue(context: Context): Int {
-        return AppSettings.nightMode.get(context)
-    }
-
     @Composable
     fun rememberThemeModeState(): MutableIntState {
         return rememberPrefIntState(AppSettings.nightMode)
     }
 
     fun apply(context: Context) {
-        var mode = getThemeModeValue(context)
+        var mode = AppSettings.nightMode.get(context)
         if (mode == AMOLED) {
             mode = DARK
         }

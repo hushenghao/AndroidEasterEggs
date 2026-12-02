@@ -87,7 +87,7 @@ fun buildDarkThemeLoadingIndicator(activity: Activity): View {
             themeMode = ThemePrefUtil.DARK,
             colorSource = colorSource,
             seedColor = seedColor,
-            updateGlobalColorScheme = false,
+            syncSystemColors = false,
         ) {
             LoadingIndicator(
                 modifier = Modifier.size(92.dp),

@@ -7,6 +7,7 @@ import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
+import androidx.annotation.ColorInt
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import com.dede.android_eggs.system_colors.overlay.SystemColorResourcesOverlay
@@ -31,6 +32,16 @@ object SystemColors {
         SystemTonalColors.syncWithSettings(context)
         return SystemTonalColors.getColor(color.resName)
             ?: ContextCompat.getColor(context, color.resId)
+    }
+
+    /**
+     * Resolve the Material 3 `surfaceContainer` color matching the active app color source
+     * and night mode for non-Compose callers (such as the Custom Tabs toolbar).
+     */
+    @JvmStatic
+    @ColorInt
+    fun getSurfaceContainerColor(context: Context): Int {
+        return SystemTonalColors.getSurfaceContainerColor(context)
     }
 
     /**

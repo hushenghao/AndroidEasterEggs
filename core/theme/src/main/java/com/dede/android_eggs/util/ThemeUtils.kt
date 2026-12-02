@@ -3,10 +3,8 @@ package com.dede.android_eggs.util
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
-import androidx.annotation.ColorInt
-import androidx.compose.ui.graphics.toArgb
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.views.theme.settings.ThemePrefUtil
-import com.dede.android_eggs.views.theme.currentColorScheme
 
 object ThemeUtils {
 
@@ -16,14 +14,9 @@ object ThemeUtils {
     }
 
     fun isDarkMode(context: Context): Boolean {
-        val themeMode = ThemePrefUtil.getThemeModeValue(context)
+        val themeMode = AppSettings.nightMode.get(context)
         return themeMode == ThemePrefUtil.DARK ||
                 themeMode == ThemePrefUtil.AMOLED ||
                 (themeMode == ThemePrefUtil.FOLLOW_SYSTEM && isSystemNightMode(context.resources))
-    }
-
-    @ColorInt
-    fun getThemedSurfaceColor(): Int {
-        return currentColorScheme.surface.toArgb()
     }
 }

@@ -7,9 +7,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -108,9 +106,6 @@ fun ColorScheme.toAmoled(): ColorScheme {
     )
 }
 
-internal var currentColorScheme: ColorScheme = lightColorScheme()
-    private set
-
 @Composable
 fun EasterEggsTheme(
     content: @Composable () -> Unit
@@ -133,7 +128,7 @@ fun EasterEggsTheme(
     themeMode: Int,
     colorSource: Int,
     seedColor: Color,
-    updateGlobalColorScheme: Boolean = true,
+    syncSystemColors: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val rawColors = rememberEasterEggColorScheme(themeMode, colorSource, seedColor)
@@ -142,18 +137,13 @@ fun EasterEggsTheme(
     // Sync during composition (not LaunchedEffect) so downstream composables reload XML
     // drawables against the updated ResourcesLoader palette in the same frame; return
     // rawColors to satisfy RememberReturnType.
-    val colors = remember(baseContext, rawColors, updateGlobalColorScheme, isInspectionMode) {
-        if (!isInspectionMode && updateGlobalColorScheme) {
+    val colors = remember(baseContext, rawColors, syncSystemColors, isInspectionMode) {
+        if (!isInspectionMode && syncSystemColors) {
             SystemTonalColors.syncWithSettings(baseContext)
         }
         rawColors
     }
 
-    LaunchedEffect(updateGlobalColorScheme, colors) {
-        if (updateGlobalColorScheme) {
-            currentColorScheme = colors.copy()
-        }
-    }
     ProvideAppSettingsState {
         MaterialTheme(
             colorScheme = colors,

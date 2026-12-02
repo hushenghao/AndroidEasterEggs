@@ -3,6 +3,8 @@ package com.dede.android_eggs.system_colors
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
+import androidx.annotation.ColorInt
+import androidx.core.content.ContextCompat
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.system_colors.overlay.SystemColorResourcesOverlay
 import com.dede.android_eggs.system_colors.wallpaper.WallpaperTonalColors
@@ -34,15 +36,21 @@ object SystemTonalColors {
         100.0, 99.0, 95.0, 90.0, 80.0, 70.0, 60.0, 49.6, 40.0, 30.0, 20.0, 10.0, 0.0,
     )
 
+    private data class GeneratedPalette(
+        val colors: Map<String, Int>,
+        @param:ColorInt val surfaceContainer: Int,
+    )
+
     private data class TonalState(
         val key: String?,
         val colors: Map<String, Int>,
+        @param:ColorInt val surfaceContainer: Int? = null,
     )
 
     @Volatile
-    private var state = TonalState(key = null, colors = emptyMap())
+    private var state = TonalState(key = null, colors = emptyMap(), surfaceContainer = null)
 
-    private fun generatePalettes(sourceColor: Int, isDark: Boolean): Map<String, Int> {
+    private fun generatePalettes(sourceColor: Int, isDark: Boolean): GeneratedPalette {
         val scheme = SchemeTonalSpot(Hct.fromInt(sourceColor), isDark, 0.0)
         val palettes = mapOf(
             "accent1" to scheme.primaryPalette,
@@ -57,12 +65,12 @@ object SystemTonalColors {
                 generated["system_${group}_${SHADES[i]}"] = palette.getHct(SHADE_TONES[i]).toInt()
             }
         }
-        return generated
+        return GeneratedPalette(colors = generated, surfaceContainer = scheme.surfaceContainer)
     }
 
     /** Drop the override, so the framework colors or the static palette apply again. */
     fun clear() {
-        state = TonalState(key = null, colors = emptyMap())
+        state = TonalState(key = null, colors = emptyMap(), surfaceContainer = null)
     }
 
     /**
@@ -103,9 +111,31 @@ object SystemTonalColors {
             SystemColorResourcesOverlay.attach(context)
             return
         }
-        val nextColors = if (seed == null) emptyMap() else generatePalettes(seed, isDark)
-        state = TonalState(key = key, colors = nextColors)
+        val nextPalette = if (seed == null) null else generatePalettes(seed, isDark)
+        val nextColors = nextPalette?.colors ?: emptyMap()
+        state = TonalState(key = key, colors = nextColors, surfaceContainer = nextPalette?.surfaceContainer)
         SystemColorResourcesOverlay.applyPalette(context, nextColors)
+    }
+
+    /**
+     * Resolve the Material 3 `surfaceContainer` color for non-Compose callers.
+     *
+     * Returns the cached [SchemeTonalSpot.surfaceContainer] for seed-backed sources
+     * (custom, brand default, or API 27-30 wallpaper). When no cached seed is available
+     * (API 31+ dynamic source, or before API 27-30 wallpaper extraction finishes),
+     * derives it via [SchemeTonalSpot] from [SystemColor.ACCENT1_500], which forwards
+     * to `android.R.color.system_accent1_500` on API 31+ and falls back to the static
+     * brand color on older APIs.
+     */
+    @ColorInt
+    internal fun getSurfaceContainerColor(context: Context): Int {
+        syncWithSettings(context)
+        val cachedSurfaceContainer = state.surfaceContainer
+        if (cachedSurfaceContainer != null) {
+            return cachedSurfaceContainer
+        }
+        val seed = ContextCompat.getColor(context, SystemColor.ACCENT1_500.resId)
+        return SchemeTonalSpot(Hct.fromInt(seed), isNightMode(context), 0.0).surfaceContainer
     }
 
     internal fun resolveColorSource(context: Context): Int {

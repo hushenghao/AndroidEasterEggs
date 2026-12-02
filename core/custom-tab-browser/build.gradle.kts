@@ -7,7 +7,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:theme"))
+    implementation(project(":core:system-colors"))
 
     implementation(libs.androidx.core)
     implementation(libs.androidx.browser)
