@@ -13,10 +13,10 @@ activity = "1.13.0"
 room = "3.0.3"
 sqlite = "2.7.1"
 about-libraries = "15.3.0"
-ktor = "3.6.1"
+ktor = "3.6.2"
 nav3 = "1.2.2"
 haze-blur = "2.1.0"
-material-kolor = "6.0.0"
+material-kolor = "6.1.0"
 appfunctions = "1.0.0"
 desugar-jdk-libs = "2.1.5"
 
@@ -117,7 +117,7 @@ guava = { module = "com.google.guava:guava", version = "33.8.0-jre" }
 kotlinpoet = { module = "com.squareup:kotlinpoet", version = "2.4.0" }
 xmlpull = { module = "xmlpull:xmlpull", version = "1.1.3.1" }
 xpp3 = { module = "xpp3:xpp3", version = "1.1.4c" }
-android-tools-sdk-common = "com.android.tools:sdk-common:32.5.1"
+android-tools-sdk-common = "com.android.tools:sdk-common:32.5.3"
 
 # Dependencies of the included build-logic
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
