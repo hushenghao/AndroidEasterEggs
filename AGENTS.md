@@ -145,9 +145,11 @@ Lint configuration:
   desugaring (declared for every module in `AbsConfigurablePlugin`) makes lint accept
   desugared APIs such as `java.time` against `NewApi`.
 - Modules using `easter.eggs.library` or `easter.eggs.compose.library` have a lint baseline
-  path configured, but only some of them have committed the file (24 of 39 as of
-  2026-11-17; most `:eggs:*`, `:core:theme`, `:feature:cat-editor`,
-  `:feature:neko-controls-widget`, `:feature:crash`). Running `:module:lintDebug` on a module
+  path configured, but only some of them have committed the file (27 of 42 as of
+  2026-12-02). The modules without one are the 11 `:core:*` modules other than
+  `:core:activity-actions`, `:core:egg-stats`, `:core:shortcut` and `:core:theme`, plus
+  `:eggs:AndroidNext`, `:eggs:CinnamonBun`, `:feature:analog-clock-widget` and
+  `:feature:libraries-info`. Running `:module:lintDebug` on a module
   **without** the file makes AGP create a baseline and fail once — that is pre-existing state,
   not a regression. A baseline that pins real, intentionally-deferred issues should be
   committed; an empty one may be committed as an anchor so `lintDebug` stops failing once
@@ -284,7 +286,7 @@ All core modules use `easter.eggs.compose.library` except where noted.
 | `:core:color-picker`              | compose.library          | `com.dede.android_eggs.color_picker`                | Compose color picker: `ColorPickerDialog`, the square SV palette, linear/vertical gradient sliders, preset swatches, inline editable hex input, `Checkerboard` and `ColorPickerUtilities`. |
 | `:core:composable`                | compose.library          | `com.dede.android_eggs.composable`                  | Shared Compose UI utilities, reusable composables, and `egg_stage` (`EggLogoStage`, `EggRevealEffect`, `EggBackgroundMode`, `EggImageCropMode`) shared by `:eggs:Base` and `:feature:my-eggs`. |
 | `:core:custom-tab-browser`        | library (non-Compose)    | `com.dede.android_eggs.browser`                     | AndroidX Custom Tabs browser integration. Keep this module browser-focused; do not add Compose UI here. |
-| `:core:egg-stats`                 | library (non-Compose)    | `com.dede.android_eggs.egg_stats`                   | Easter egg play history in a Room 3 database (`egg_stats.db`). One `egg_play_events` row per launch stores the egg's stable string id (`egg_key`), timestamp and launch source; first opened, last played and play count are aggregated by SQL rather than persisted separately. `egg_key` is the stats identity, equal to `EasterEgg.id` / `AndroidVersion.id` and matching `EasterEgg.equals/hashCode` and `lazyItemKey`; do not switch it back to a public/range api level and do not add a separate eggs table. `Migration(1, 2)` backfills `egg_key` from the v1 `api_level_first` column via `AndroidVersion.byFullApiLevel` so beta installs upgrade without losing data. |
+| `:core:egg-stats`                 | library (non-Compose)    | `com.dede.android_eggs.egg_stats`                   | Easter egg play history in a Room 3 database (`egg_stats.db`). One `egg_play_events` row per launch stores the egg's stable string id (`egg_key`), timestamp and launch source; first opened, last played and play count are aggregated by SQL rather than persisted separately. `egg_key` is the stats identity, equal to `EasterEgg.id` / `AndroidVersion.id` and matching `EasterEgg.equals/hashCode` and `lazyItemKey`; do not switch it back to a public/range api level and do not add a separate eggs table. `Migration(1, 2)` backfills `egg_key` from the v1 `api_level_first` column by matching `AndroidVersion.fullApiLevel` (unmapped rows keep a `legacy_<first>_<last>` key) so beta installs upgrade without losing data. |
 | `:core:icon-shape`                | compose.library          | `com.dede.android_eggs.icon_shape`                  | Launcher-icon masking shapes: `ShapeSpec` / `shapeSpecs`, the system icon mask (`SystemIconMaskUtil`) and path/polygon shape helpers. Reads `AppSettings.iconShape` via `:core:settings-state`, so icon renderers depend on this instead of on the settings UI kit. |
 | `:core:icons`                     | compose.library          | `com.dede.android_eggs.ui.composes.icons`           | Compose Material icon assets and wrappers. Output target of `:script:compose-material-icons-generator` — keep hand-written or business code out of it. |
 | `:core:local-provider`            | compose.library          | `com.dede.android_eggs.local_provider`              | CompositionLocal providers and URI handling (when Compose-dependent). |
@@ -426,29 +428,29 @@ Prefer minimal changes when editing AOSP-derived code.
 
 ### Module Reference Table
 
-| Module                   | Android Version  | API   | Egg Name         | Plugin            | Resource Prefix   | Build File Type |
-|--------------------------|-----------------|-------|------------------|-------------------|-------------------|-----------------|
-| `:eggs:Gingerbread`      | 2.3             | 9–10  | —                | library           | `g_`              | Groovy `.gradle` |
-| `:eggs:Honeycomb`        | 3.0–3.2         | 11–13 | —                | library           | `h_`              | Groovy `.gradle` |
-| `:eggs:IceCreamSandwich` | 4.0             | 14–15 | Nyandroid        | library           | `i_`              | Groovy `.gradle` |
-| `:eggs:JellyBean`        | 4.1–4.3         | 16–18 | BeanBag          | library           | `j_`              | Groovy `.gradle` |
-| `:eggs:KitKat`           | 4.4–4.4W        | 19–20 | Dessert Case     | library           | `k_`              | Groovy `.gradle` |
-| `:eggs:Lollipop`         | 5.0–5.1         | 21–22 | L Land           | library           | `l_`              | Groovy `.gradle` |
-| `:eggs:Marshmallow`      | 6.0             | 23    | Marshmallow Land | library           | `m_`              | Groovy `.gradle` |
-| `:eggs:Nougat`           | 7.0–7.1         | 24–25 | Neko             | library           | `n_`              | Groovy `.gradle` |
-| `:eggs:Oreo`             | 8.0–8.1         | 26–27 | Octopus          | library           | `o_`              | Groovy `.gradle` |
-| `:eggs:Pie`              | 9               | 28    | PAINT.APK        | library           | `p_`              | Groovy `.gradle` |
-| `:eggs:Q`                | 10              | 29    | Icon Quiz        | library           | `q_`              | Groovy `.gradle` |
-| `:eggs:R`                | 11              | 30    | Cat Controls     | library           | `r_`              | Groovy `.gradle` |
-| `:eggs:S`                | 12–12L          | 31–32 | Paint Chips      | library           | `s_`              | Groovy `.gradle` |
-| `:eggs:Tiramisu`         | 13              | 33    | Paint Chips      | library           | `t_`              | Groovy `.gradle` |
-| `:eggs:UpsideDownCake`   | 14              | 34    | Landroid         | compose.library   | `u_`              | Kotlin `.gradle.kts` |
-| `:eggs:VanillaIceCream`  | 15              | 35    | Landroid         | compose.library   | `v_`              | Kotlin `.gradle.kts` |
-| `:eggs:Baklava`          | 16              | 36    | Landroid         | compose.library   | `baklava_`        | Kotlin `.gradle.kts` |
-| `:eggs:CinnamonBun`      | (next)          | —     | —                | compose.library   | `cinnamon_bun_`   | Kotlin `.gradle.kts` |
-| `:eggs:AndroidNext`      | (future)        | —     | —                | compose.library   | —                 | Kotlin `.gradle.kts` |
-| `:eggs:Base`             | —               | —     | Shared base code | compose.library   | `b_`              | Kotlin `.gradle.kts` |
-| `:eggs:RocketLauncher`   | —               | —     | Legacy launcher  | library           | —                 | Kotlin `.gradle.kts` |
+| Module                   | Android Version  | API     | Egg Name         | Plugin            | Resource Prefix   | Build File Type     |
+|--------------------------|-----------------|---------|------------------|-------------------|-------------------|---------------------|
+| `:eggs:Gingerbread`      | 2.3             | 9–10    | —                | library           | `g_`              | Groovy `.gradle`    |
+| `:eggs:Honeycomb`        | 3.0–3.2         | 11–13   | —                | library           | `h_`              | Groovy `.gradle`    |
+| `:eggs:IceCreamSandwich` | 4.0             | 14–15   | Nyandroid        | library           | `i_`              | Groovy `.gradle`    |
+| `:eggs:JellyBean`        | 4.1–4.3         | 16–18   | BeanBag          | library           | `j_`              | Groovy `.gradle`    |
+| `:eggs:KitKat`           | 4.4–4.4W        | 19–20   | Dessert Case     | library           | `k_`              | Groovy `.gradle`    |
+| `:eggs:Lollipop`         | 5.0–5.1         | 21–22   | L Land           | library           | `l_`              | Groovy `.gradle`    |
+| `:eggs:Marshmallow`      | 6.0             | 23      | Marshmallow Land | library           | `m_`              | Groovy `.gradle`    |
+| `:eggs:Nougat`           | 7.0–7.1         | 24–25   | Neko             | library           | `n_`              | Groovy `.gradle`    |
+| `:eggs:Oreo`             | 8.0–8.1         | 26–27   | Octopus          | library           | `o_`              | Groovy `.gradle`    |
+| `:eggs:Pie`              | 9               | 28      | PAINT.APK        | library           | `p_`              | Groovy `.gradle`    |
+| `:eggs:Q`                | 10              | 29      | Icon Quiz        | library           | `q_`              | Groovy `.gradle`    |
+| `:eggs:R`                | 11              | 30      | Cat Controls     | library           | `r_`              | Groovy `.gradle`    |
+| `:eggs:S`                | 12–12L          | 31–32   | Paint Chips      | library           | `s_`              | Groovy `.gradle`    |
+| `:eggs:Tiramisu`         | 13              | 33      | Paint Chips      | library           | `t_`              | Groovy `.gradle`    |
+| `:eggs:UpsideDownCake`   | 14              | 34      | Landroid         | compose.library   | `u_`              | Kotlin `.gradle.kts` |
+| `:eggs:VanillaIceCream`  | 15              | 35      | Landroid         | compose.library   | `v_`              | Kotlin `.gradle.kts` |
+| `:eggs:Baklava`          | 16–16.1         | 36–36.1 | Landroid         | compose.library   | `baklava_`        | Kotlin `.gradle.kts` |
+| `:eggs:CinnamonBun`      | 17–17.2         | 37–37.2 | Cinnamon Bun     | compose.library   | `cinnamon_bun_`   | Kotlin `.gradle.kts` |
+| `:eggs:AndroidNext`      | (future)        | —       | —                | compose.library   | —                 | Kotlin `.gradle.kts` |
+| `:eggs:Base`             | 1.0–2.2         | 1–8     | Shared base code | compose.library   | `b_`              | Kotlin `.gradle.kts` |
+| `:eggs:RocketLauncher`   | —               | —       | Legacy launcher  | library           | —                 | Kotlin `.gradle.kts` |
 
 ### Key Notes
 
@@ -615,8 +617,10 @@ Follow this checklist when adding a new Android version Easter egg:
    - Modern: `build.gradle.kts` with `id("easter.eggs.compose.library")`
    - Legacy: `build.gradle` with `apply plugin: "easter.eggs.library"`
 4. **Set namespace and resource prefix**:
-   - Namespace: `com.android_<letter>.egg` (one-letter prefix for platform versions)
-   - Resource prefix: single letter + underscore (e.g. `v_` for VanillaIceCream)
+   - Namespace: `com.android_<letter>.egg` for single-letter versions (e.g. `com.android_v.egg`);
+     newer eggs use the version name (`com.android_baklava.egg`, `com.android_cinnamon_bun.egg`)
+   - Resource prefix: single letter + underscore for older eggs (e.g. `v_` for VanillaIceCream),
+     version name + underscore for newer ones (`baklava_`, `cinnamon_bun_`)
 5. **Register in `settings.gradle.kts`**: add `":eggs:<NewVersion>"`
 6. **Add to `app/build.gradle.kts`**: add `implementation(project(":eggs:<NewVersion>"))`
 7. **Create `lint-baseline.xml`** in the module root (if using a plugin with baseline enabled)
@@ -662,7 +666,8 @@ Follow this checklist when adding a new Android version Easter egg:
 - **Instrumentation tests**: `app/src/androidTest/` using `AndroidJUnitRunner`.
 - **Baseline Profile, benchmark and smoke tests**: `:baselineprofile` (see its section above);
   they need a connected or a managed device.
-- **No `src/test/` unit tests** exist in any module.
+- **Unit tests**: only `:core:system-colors` has a `src/test/` source set
+  (`ColorResourcesTableCreatorTest`); no other module has unit tests.
 - **Room schemas** exported from `feature/cat-editor/schemas/` for migration verification.
 - Test dependencies are in the `android-test` bundle in `libs.versions.toml`.
 
