@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import com.wolt.blurhashkt.BlurHashDecoder
+import com.vanniktech.blurhash.BlurHash
 
 
 @Composable
@@ -14,7 +14,7 @@ fun rememberBlurHashImageBitmap(
     height: Int = 32
 ): ImageBitmap {
     return remember(hash, width, height) {
-        checkNotNull(BlurHashDecoder.decode(hash, width, height)) {
+        checkNotNull(BlurHash.decode(hash, width, height)) {
             "BlurHash decode error! hash: ".format(hash)
         }.asImageBitmap()
     }

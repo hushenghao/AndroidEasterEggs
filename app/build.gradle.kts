@@ -126,7 +126,7 @@ dependencies {
 
     implementation(libs.dionsegijn.konfetti)
     implementation(libs.squareup.okio)
-    implementation(libs.blurhash.android)
+    implementation(libs.blurhash)
     implementation(libs.squircle.shape)
     implementation(libs.haze.blur)
     implementation(libs.material.kolor.utilities)

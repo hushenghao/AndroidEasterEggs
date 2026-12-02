@@ -100,7 +100,7 @@ material-kolor-material3 = { module = "com.materialkolor:material-kolor-material
 material-kolor-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "material-kolor" }
 shreyaspatil-capturable = "dev.shreyaspatil:capturable:3.0.1"
 dionsegijn-konfetti = "nl.dionsegijn:konfetti-compose:2.2.0"
-blurhash-android = "io.github.hushenghao:blurhash-android:1.0.1"
+blurhash = "com.vanniktech:blurhash:0.3.0"
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
 squircle-shape = "com.stoyanvuchev:squircle-shape:5.4.0"
 haze-blur = { module = "dev.chrisbanes.haze:haze-blur-materials", version.ref = "haze-blur" }
