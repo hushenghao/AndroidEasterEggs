@@ -25,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.composable.appbar.HazeScaffold
 import com.dede.android_eggs.util.isVivo
+import com.dede.android_eggs.my_eggs.ui.MyEggsPref
 import com.dede.android_eggs.views.settings.compose.basic.SettingDivider
 import com.dede.android_eggs.views.settings.compose.groups.AboutGroup
 import com.dede.android_eggs.views.settings.compose.groups.ContactMeGroup
@@ -129,6 +130,8 @@ fun SettingsContent(
 
         // General
         CatEditorPref()
+
+        MyEggsPref()
 
         RocketLauncherPref()
 

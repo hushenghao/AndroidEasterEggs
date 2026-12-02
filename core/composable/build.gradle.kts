@@ -20,4 +20,5 @@ dependencies {
     implementation(libs.androidx.compose.activity)
 
     implementation(libs.haze.blur)
+    implementation(libs.dionsegijn.konfetti)
 }

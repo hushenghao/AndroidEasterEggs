@@ -19,6 +19,7 @@ interface EasterEggsDestination {
     // @formatter:off
     @Serializable data object EasterEggs : NavKey
     @Serializable data class CatEditor(val seed: Long? = null) : NavKey
+    @Serializable data class MyEggEditor(val eggId: String? = null) : NavKey
     @Serializable data object LibrariesInfo : NavKey
     // @formatter:on
 }

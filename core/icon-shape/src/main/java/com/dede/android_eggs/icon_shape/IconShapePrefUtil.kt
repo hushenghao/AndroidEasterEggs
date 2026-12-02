@@ -63,10 +63,6 @@ object IconShapePrefUtil {
         return shapeSpecs.getOrElse(index) { circleShapeSpec }.toShape()
     }
 
-    fun providerPolygonItems(): Array<RoundedPolygon> {
-        return shapeSpecs.filterIsInstance<ShapeSpec.Polygon>().map { it.polygon }.toTypedArray()
-    }
-
     private val cornerRound30 = CornerRounding(0.3f)
 
     private fun scallop(numVertices: Int): RoundedPolygon {

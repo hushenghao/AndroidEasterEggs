@@ -5,19 +5,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.dede.android_eggs.composable.egg_stage.EggLogoStage
+import com.dede.android_eggs.composable.egg_stage.EggRevealEffect
 import com.dede.android_eggs.views.theme.EasterEggsTheme
 import com.dede.basic.requireDrawable
 import com.dede.basic.toast
@@ -52,12 +47,15 @@ abstract class PlatLogoActivity : ComponentActivity() {
                 ) {
                     val desc = "Android $versionName: $nickname"
                     val context = LocalContext.current
-                    PlatLogoScreen(
+                    EggLogoStage(
+                        painter = rememberDrawablePainter(context.requireDrawable(iconRes)),
+                        contentDescription = desc,
                         modifier = Modifier
                             .padding(it)
                             .fillMaxSize(),
-                        iconRes = iconRes,
-                        contentDescription = desc,
+                        effect = EggRevealEffect.TOAST,
+                        backgroundColor = Color.Transparent,
+                        cropShape = null,
                         onClick = {
                             context.toast(desc)
                         },
@@ -107,34 +105,5 @@ abstract class PlatLogoActivity : ComponentActivity() {
         override val iconRes: Int = R.drawable.b_android_classic
         override val nicknameRes: Int = R.string.b_nickname_android_base
         override val versionName: String = "1.0"
-    }
-}
-
-@Composable
-private fun PlatLogoScreen(
-    modifier: Modifier = Modifier,
-    iconRes: Int,
-    contentDescription: String? = null,
-    onClick: () -> Unit,
-) {
-    BoxWithConstraints(
-        modifier = modifier,
-        contentAlignment = Alignment.Center,
-    ) {
-        val imageSize = remember(maxWidth, maxHeight) {
-            minOf(maxWidth, maxHeight) * 0.6f
-        }
-        val context = LocalContext.current
-        Image(
-            painter = rememberDrawablePainter(context.requireDrawable(iconRes)),
-            contentDescription = contentDescription,
-            modifier = Modifier
-                .size(imageSize)
-                .clickable(
-                    onClick = onClick,
-                    indication = null,
-                    interactionSource = null
-                ),
-        )
     }
 }

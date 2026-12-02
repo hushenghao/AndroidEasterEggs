@@ -190,6 +190,7 @@ Prefer the smallest module-specific compile/test command that covers the change.
 ### Resources
 
 - Resource files: **UTF-8**, XML well-formed.
+- Prefer Compose Material `Icons` (or `:core:icons` `ImageVector` assets) for UI icons; avoid adding new XML vector drawables unless required by non-Compose Views, RemoteViews, or AOSP-derived eggs.
 - Egg modules use **resource prefixes** to avoid cross-module collisions
   (see Easter Egg Modules table below).
 - Widget XML (RemoteViews) must use concrete resource values, not Compose theme
@@ -281,7 +282,7 @@ All core modules use `easter.eggs.compose.library` except where noted.
 | `:core:activity-actions`          | compose.library          | `com.dede.android_eggs.activity_actions`            | Action definitions & launch helpers for Easter egg activities. Depends on ~12 `:eggs:*` modules. |
 | `:core:alterable-adaptive-icon`   | compose.library          | `com.dede.android_eggs.alterable_adaptive_icon`     | Adaptive launcher icon switching with Compose UI preview. |
 | `:core:color-picker`              | compose.library          | `com.dede.android_eggs.color_picker`                | Compose color picker: `ColorPickerDialog`, the square SV palette, linear/vertical gradient sliders, preset swatches, inline editable hex input, `Checkerboard` and `ColorPickerUtilities`. |
-| `:core:composable`                | compose.library          | `com.dede.android_eggs.composable`                  | Shared Compose UI utilities and reusable composables. |
+| `:core:composable`                | compose.library          | `com.dede.android_eggs.composable`                  | Shared Compose UI utilities, reusable composables, and `egg_stage` (`EggLogoStage`, `EggRevealEffect`, `EggBackgroundMode`, `EggImageCropMode`) shared by `:eggs:Base` and `:feature:my-eggs`. |
 | `:core:custom-tab-browser`        | library (non-Compose)    | `com.dede.android_eggs.browser`                     | AndroidX Custom Tabs browser integration. Keep this module browser-focused; do not add Compose UI here. |
 | `:core:egg-stats`                 | library (non-Compose)    | `com.dede.android_eggs.egg_stats`                   | Easter egg play history in a Room 3 database (`egg_stats.db`). One `egg_play_events` row per launch stores the egg's stable string id (`egg_key`), timestamp and launch source; first opened, last played and play count are aggregated by SQL rather than persisted separately. `egg_key` is the stats identity, equal to `EasterEgg.id` / `AndroidVersion.id` and matching `EasterEgg.equals/hashCode` and `lazyItemKey`; do not switch it back to a public/range api level and do not add a separate eggs table. `Migration(1, 2)` backfills `egg_key` from the v1 `api_level_first` column via `AndroidVersion.byFullApiLevel` so beta installs upgrade without losing data. |
 | `:core:icon-shape`                | compose.library          | `com.dede.android_eggs.icon_shape`                  | Launcher-icon masking shapes: `ShapeSpec` / `shapeSpecs`, the system icon mask (`SystemIconMaskUtil`) and path/polygon shape helpers. Reads `AppSettings.iconShape` via `:core:settings-state`, so icon renderers depend on this instead of on the settings UI kit. |
@@ -335,6 +336,7 @@ All feature modules use `easter.eggs.compose.library`.
 | `:feature:cat-editor`          | `com.dede.android_eggs.cat_editor`                | Room, Navigation3, Capturable | Neko cat editor UI with local Room database. Schemas exported to `feature/cat-editor/schemas/`. |
 | `:feature:crash`               | `com.dede.android_eggs.crash`                     | Curtains, Startup        | Crash test / display feature. Initialized at app startup. |
 | `:feature:libraries-info`      | `com.dede.android_eggs.libraries_info`            | AboutLibraries compose-m3 | Open source libraries information UI, external link handling. |
+| `:feature:my-eggs`             | `com.dede.android_eggs.my_eggs`                   | DataStore, ExifInterface, Navigation3 | User-created custom Easter egg editor, settings-drawer card list (`MyEggsPref` via `MyEggCard`), and wallpaper-themed `PlatLogoActivity` playback. |
 | `:feature:neko-controls-widget` | `com.dede.android_eggs.neko_controls_widget`     | DataStore, Material       | Neko controls app widget with RemoteViews layouts and night-mode theming. |
 
 ### Key Paths for Common Tasks

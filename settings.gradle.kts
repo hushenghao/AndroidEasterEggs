@@ -63,6 +63,7 @@ include(
     ":feature:neko-controls-widget",
     ":feature:crash",
     ":feature:libraries-info",
+    ":feature:my-eggs",
 
     ":jvm-basic",
 

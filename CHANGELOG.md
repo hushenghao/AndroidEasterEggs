@@ -4,6 +4,7 @@
 
 - Add Material You colors to the Jelly Bean egg
 - Allow typing a hex color into the color picker [#1053](https://github.com/hushenghao/AndroidEasterEggs/issues/1053)
+- Add custom Easter egg maker with gallery/preset icons, tap effects, and background styles [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
 - Fix the Easter egg colors to follow the app color source
 - Fix the missing release dates of the preview and Beta Easter eggs
 - Fix snapshot view distortion and overlap at small sizes

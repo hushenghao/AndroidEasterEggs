@@ -160,6 +160,7 @@ dependencies {
     implementation(project(":feature:neko-controls-widget"))
     implementation(project(":feature:crash"))
     implementation(project(":feature:libraries-info"))
+    implementation(project(":feature:my-eggs"))
 
     implementation(project(":eggs:RocketLauncher"))
     implementation(project(":eggs:CinnamonBun"))

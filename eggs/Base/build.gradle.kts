@@ -8,6 +8,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:composable"))
     implementation(project(":core:theme"))
     implementation(libs.androidx.core)
 
