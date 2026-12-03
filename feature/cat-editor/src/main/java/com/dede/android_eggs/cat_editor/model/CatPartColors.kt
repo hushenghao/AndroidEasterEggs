@@ -165,6 +165,11 @@ internal object CatPartColors {
             arr[INDEX_OF_BELLY] = bellyColor
         }
 
+        // The AOSP Cat tints its (never drawn) back part from the same belly palette.
+        // The value itself is unused, but the random draw must be consumed to keep the
+        // seed -> appearance mapping identical to the Neko eggs.
+        chooseP(nsr, P_BELLY_COLORS)
+
         val faceColor = Color(chooseP(nsr, P_BELLY_COLORS))
         // D.faceSpot
         arr[INDEX_OF_FACE_SPOT] = faceColor

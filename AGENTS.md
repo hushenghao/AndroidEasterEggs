@@ -339,7 +339,7 @@ All feature modules use `easter.eggs.compose.library`.
 | Module                        | Namespace                                          | Key Dependencies         | Purpose |
 |-------------------------------|---------------------------------------------------|--------------------------|---------|
 | `:feature:analog-clock-widget` | `com.dede.android_eggs.views.widget`              | DataStore                | Analog clock app widget, widget configuration activity, XML metadata, preview resources. |
-| `:feature:cat-editor`          | `com.dede.android_eggs.cat_editor`                | Room, Navigation3, Capturable | Neko cat editor UI with local Room database. Schemas exported to `feature/cat-editor/schemas/`. |
+| `:feature:cat-editor`          | `com.dede.android_eggs.cat_editor`                | Room, Navigation3, Capturable | Neko cat editor UI with local Room database. Seed→appearance generation must stay aligned with the AOSP Neko `Cat` implementations; the contract lives in `feature/cat-editor/README.md`. Schemas exported to `feature/cat-editor/schemas/`. |
 | `:feature:crash`               | `com.dede.android_eggs.crash`                     | Curtains, Startup        | Crash test / display feature. Initialized at app startup. |
 | `:feature:libraries-info`      | `com.dede.android_eggs.libraries_info`            | AboutLibraries compose-m3 | Open source libraries information UI, external link handling. |
 | `:feature:my-eggs`             | `com.dede.android_eggs.my_eggs`                   | DataStore, ExifInterface, Navigation3 | User-created custom Easter egg editor, settings-drawer card list (`MyEggsPref` via `MyEggCard`), and wallpaper-themed `PlatLogoActivity` playback. |
@@ -360,6 +360,8 @@ All feature modules use `easter.eggs.compose.library`.
 - Cat editor:
   - `feature/cat-editor/src/main/java/`
   - `feature/cat-editor/schemas/` — Room schema exports for migration testing.
+  - `feature/cat-editor/README.md` — seed→appearance parity contract with the Neko
+    egg `Cat` implementations (`CatPartColors` RNG order and color tables).
 
 ## Base Utility Modules (`:core:basic`, `:jvm-basic`)
 
@@ -712,8 +714,15 @@ Use these first for common tasks:
   - `feature/neko-controls-widget/`
 - **Cat editor / Neko cats**:
   - `feature/cat-editor/`
+  - `feature/cat-editor/README.md` — seed→appearance parity contract with the egg `Cat` classes
   - `eggs/Nougat/` (original Neko implementation)
   - `eggs/R/` (Cat Controls)
+  - `eggs/S/` (Cat Controls)
+  - `eggs/Tiramisu/` (Cat Controls)
+  - `feature/neko-controls-widget/` (Neko-themed widget, static cat icon)
+  - `core/basic/src/main/java/com/dede/basic/utils/CatRandom.kt` — seed generation for the eggs
+  - `core/basic/src/main/java/com/dede/basic/utils/ShareCatUtils.kt` — save/share rendered cat bitmaps
+  - `app/src/main/java/com/dede/android_eggs/appfunctions/` — `generateRandomCat` seed entry point
 - **Easter egg code by Android version**:
   - `eggs/<VersionName>/` — see Easter Egg Modules table for version mapping
 - **Settings keys (persisted preferences)**:
@@ -758,6 +767,10 @@ Use these first for common tasks:
 - Keep non-Compose browser logic in `core/custom-tab-browser`.
 - For AOSP-derived Easter egg code, preserve package structure and behavior
   unless the task explicitly asks for modernization.
+- Keep `feature/cat-editor`'s seed→appearance generation RNG-aligned with the
+  four Neko egg `Cat` implementations, including draws for parts that are never
+  rendered; see `feature/cat-editor/README.md` before changing color tables or
+  random consumption.
 - When adding or changing XML-driven widget metadata, keep XML as the source of
   truth if the existing flow reads from XML.
 - When adding a new library dependency, add it to `gradle/libs.versions.toml`
