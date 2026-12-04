@@ -42,8 +42,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.color_picker.ColorPickerDialog
-import com.dede.android_eggs.color_picker.ColorPickerUtilities
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
@@ -103,8 +101,6 @@ fun ColorSourcePref() {
 
     var showColorPicker by remember { mutableStateOf(false) }
 
-    val context = LocalContext.current
-
     ExpandOptionsPref(
         leadingIcon = Icons.Rounded.Palette,
         title = stringResource(StringsR.string.pref_title_color_source),
@@ -132,11 +128,9 @@ fun ColorSourcePref() {
         }
     }
 
-    ColorPickerDialog(
+    ThemeSeedColorDialog(
         visible = showColorPicker,
         initialColor = currentSeedColor,
-        withAlphaPalette = false,
-        isColorStrawEnabled = ColorPickerUtilities.isEyeDropperSupported(context),
         onColorSelected = { color ->
             updateSeed(color)
         },
@@ -214,7 +208,7 @@ private fun ColorSourceCard(
 
 @Preview(heightDp = 56, widthDp = 56)
 @Composable
-private fun ThemeColorPreview(
+internal fun ThemeColorPreview(
     modifier: Modifier = Modifier,
     scheme: ColorScheme = colorScheme,
     isDark: Boolean = isSystemInDarkTheme(),

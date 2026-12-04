@@ -107,6 +107,7 @@ fun EasterEggSimpleItem(
     releaseDateLookup: (AndroidVersion) -> YearMonth? = { null },
     statsMap: Map<String, EggStatsSummary> = emptyMap(),
     launchSource: EggLaunchSource = EggLaunchSource.LIST,
+    interactive: Boolean = true,
 ) {
     val context = LocalContext.current
     val easterEggState = rememberEasterEggState(base)
@@ -117,13 +118,16 @@ fun EasterEggSimpleItem(
         modifier = modifier
             .fillMaxWidth(),
         onClick = {
-            EggActionHelp.launchEgg(context, egg, launchSource)
+            if (interactive) {
+                EggActionHelp.launchEgg(context, egg, launchSource)
+            }
         },
     ) {
         EasterEggItemContent(
             eggState = easterEggState,
             releaseDateLookup = releaseDateLookup,
             playCount = statsMap[egg.id]?.playCount ?: 0,
+            interactive = interactive,
         )
     }
 }
@@ -177,6 +181,7 @@ private fun EasterEggItemContent(
     eggState: EasterEggState,
     releaseDateLookup: (AndroidVersion) -> YearMonth?,
     playCount: Int,
+    interactive: Boolean = true,
 ) {
     val context = LocalContext.current
     val egg = eggState.getEasterEgg()
@@ -288,7 +293,9 @@ private fun EasterEggItemContent(
                 if (isSupportShortcut) {
                     IconButton(
                         onClick = {
-                            EasterEggShortcutsHelp.pinShortcut(context, egg)
+                            if (interactive) {
+                                EasterEggShortcutsHelp.pinShortcut(context, egg)
+                            }
                         },
                         shape = IconShapePrefUtil.getIconShape(),
                     ) {
