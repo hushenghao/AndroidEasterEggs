@@ -112,23 +112,34 @@ fun EasterEggSimpleItem(
     val context = LocalContext.current
     val easterEggState = rememberEasterEggState(base)
     val egg = easterEggState.getEasterEgg()
-    Card(
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceColorAtElevation(2.dp)),
-        shape = shapes.extraLarge,
-        modifier = modifier
-            .fillMaxWidth(),
-        onClick = {
-            if (interactive) {
-                EggActionHelp.launchEgg(context, egg, launchSource)
-            }
-        },
-    ) {
+    val cardColors = CardDefaults.cardColors(containerColor = colorScheme.surfaceColorAtElevation(2.dp))
+    val cardContent: @Composable () -> Unit = {
         EasterEggItemContent(
             eggState = easterEggState,
             releaseDateLookup = releaseDateLookup,
             playCount = statsMap[egg.id]?.playCount ?: 0,
             interactive = interactive,
         )
+    }
+    if (interactive) {
+        Card(
+            colors = cardColors,
+            shape = shapes.extraLarge,
+            modifier = modifier.fillMaxWidth(),
+            onClick = {
+                EggActionHelp.launchEgg(context, egg, launchSource)
+            },
+        ) {
+            cardContent()
+        }
+    } else {
+        Card(
+            colors = cardColors,
+            shape = shapes.extraLarge,
+            modifier = modifier.fillMaxWidth(),
+        ) {
+            cardContent()
+        }
     }
 }
 
@@ -229,8 +240,14 @@ private fun EasterEggItemContent(
                         modifier = Modifier
                             .padding(top = 6.dp)
                             .clip(shapes.extraSmall)
-                            .withEasterEggGroupSelector(eggState.base) {
-                                eggState.selectedEgg(it)
+                            .let {
+                                if (interactive) {
+                                    it.withEasterEggGroupSelector(eggState.base) { index ->
+                                        eggState.selectedEgg(index)
+                                    }
+                                } else {
+                                    it
+                                }
                             },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -252,7 +269,7 @@ private fun EasterEggItemContent(
                         }
                     }
                 }
-                EasterEggLogo(egg = egg, sensor = true)
+                EasterEggLogo(egg = egg, sensor = interactive)
             }
 
             Row(
@@ -291,18 +308,28 @@ private fun EasterEggItemContent(
                     EasterEggShortcutsHelp.isSupportShortcut(egg)
                 }
                 if (isSupportShortcut) {
-                    IconButton(
-                        onClick = {
-                            if (interactive) {
+                    if (interactive) {
+                        IconButton(
+                            onClick = {
                                 EasterEggShortcutsHelp.pinShortcut(context, egg)
-                            }
-                        },
-                        shape = IconShapePrefUtil.getIconShape(),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.BookmarkAddOutline,
-                            contentDescription = stringResource(id = StringsR.string.label_add_shortcut)
-                        )
+                            },
+                            shape = IconShapePrefUtil.getIconShape(),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.BookmarkAddOutline,
+                                contentDescription = stringResource(id = StringsR.string.label_add_shortcut)
+                            )
+                        }
+                    } else {
+                        Box(
+                            modifier = Modifier.size(48.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.BookmarkAddOutline,
+                                contentDescription = stringResource(id = StringsR.string.label_add_shortcut)
+                            )
+                        }
                     }
                 }
             }

@@ -96,6 +96,7 @@ fun SettingPref(
     desc: String? = null,
     trailingContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit = {},
+    interactive: Boolean = true,
     shape: Shape = MaterialTheme.shapes.medium,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
@@ -122,6 +123,7 @@ fun SettingPref(
         },
         trailingContent = trailingContent,
         onClick = onClick,
+        interactive = interactive,
         shape = shape,
         content = content
     )
@@ -136,6 +138,7 @@ fun SettingPref(
     desc: @Composable () -> Unit = {},
     trailingContent: (@Composable () -> Unit)? = null,
     onClick: () -> Unit = {},
+    interactive: Boolean = true,
     shape: Shape = MaterialTheme.shapes.medium,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
@@ -157,7 +160,13 @@ fun SettingPref(
                 // clip before clickable bounds the ripple to the card shape;
                 // the expanded content() below stays outside the click target
                 .clip(shape)
-                .clickable(onClick = onClick),
+                .let {
+                    if (interactive) {
+                        it.clickable(onClick = onClick)
+                    } else {
+                        it
+                    }
+                },
         ) {
             if (leadingIcon != null) {
                 leadingIcon()

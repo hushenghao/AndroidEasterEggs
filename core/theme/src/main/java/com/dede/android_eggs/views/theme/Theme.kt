@@ -11,7 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import com.dede.android_eggs.system_colors.SystemTonalColors
@@ -23,21 +22,39 @@ import com.materialkolor.material3.dynamicColorScheme
 private const val TAG = "Theme"
 
 @Composable
-fun rememberEasterEggColorScheme(
-    themeMode: Int,
-    colorSource: Int,
-    seedColor: Color,
-): ColorScheme {
-    val isDark = when (themeMode) {
+fun isDarkThemeMode(themeMode: Int): Boolean {
+    return when (themeMode) {
         ThemePrefUtil.FOLLOW_SYSTEM -> isSystemInDarkTheme()
         ThemePrefUtil.AMOLED,
         ThemePrefUtil.DARK -> true
         ThemePrefUtil.LIGHT -> false
         else -> {
-            Log.w(TAG, "rememberEasterEggColorScheme: Unknown theme mode $themeMode")
+            Log.w(TAG, "isDarkThemeMode: Unknown theme mode $themeMode")
             false
         }
     }
+}
+
+fun customEasterEggColorScheme(
+    seedColor: Color,
+    isDark: Boolean,
+    isAmoled: Boolean = false,
+): ColorScheme {
+    val colorScheme = dynamicColorScheme(seedColor = seedColor, isDark = isDark)
+    return if (isAmoled) {
+        colorScheme.toAmoled()
+    } else {
+        colorScheme
+    }
+}
+
+@Composable
+fun rememberEasterEggColorScheme(
+    themeMode: Int,
+    colorSource: Int,
+    seedColor: Color,
+): ColorScheme {
+    val isDark = isDarkThemeMode(themeMode)
     val context: Context = LocalContext.current
     val wallpaperSeedColor = if (
         colorSource == ColorSourcePrefUtil.SOURCE_DYNAMIC &&
@@ -47,37 +64,57 @@ fun rememberEasterEggColorScheme(
         // feeds both this theme and the egg system colors, see WallpaperTonalColors.
         rememberWallpaperSeedColor(defaultColor = defaultSeedColor)
     } else defaultSeedColor
-    return remember(themeMode, colorSource, seedColor, wallpaperSeedColor) {
-        val colorScheme = when (colorSource) {
+    return remember(themeMode, isDark, colorSource, seedColor, wallpaperSeedColor) {
+        val isAmoled = themeMode == ThemePrefUtil.AMOLED
+        when (colorSource) {
             ColorSourcePrefUtil.SOURCE_DEFAULT -> {
-                dynamicColorScheme(seedColor = defaultSeedColor, isDark = isDark)
+                customEasterEggColorScheme(
+                    seedColor = defaultSeedColor,
+                    isDark = isDark,
+                    isAmoled = isAmoled,
+                )
             }
             ColorSourcePrefUtil.SOURCE_CUSTOM -> {
-                dynamicColorScheme(seedColor = seedColor, isDark = isDark)
+                customEasterEggColorScheme(
+                    seedColor = seedColor,
+                    isDark = isDark,
+                    isAmoled = isAmoled,
+                )
             }
             ColorSourcePrefUtil.SOURCE_DYNAMIC -> {
                 if (ColorSourcePrefUtil.isDynamicColorSupported()) {
-                    if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+                    val colorScheme = if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+                    if (isAmoled) colorScheme.toAmoled() else colorScheme
                 } else {
-                    dynamicColorScheme(seedColor = wallpaperSeedColor, isDark = isDark)
+                    customEasterEggColorScheme(
+                        seedColor = wallpaperSeedColor,
+                        isDark = isDark,
+                        isAmoled = isAmoled,
+                    )
                 }
             }
             else -> {
                 Log.w(TAG, "rememberEasterEggColorScheme: Unknown color source $colorSource")
-                dynamicColorScheme(seedColor = defaultSeedColor, isDark = isDark)
+                customEasterEggColorScheme(
+                    seedColor = defaultSeedColor,
+                    isDark = isDark,
+                    isAmoled = isAmoled,
+                )
             }
-        }
-        if (themeMode == ThemePrefUtil.AMOLED) {
-            colorScheme.toAmoled()
-        } else {
-            colorScheme
         }
     }
 }
 
 fun ColorScheme.toAmoled(): ColorScheme {
-    fun Color.darken(fraction: Float = 0.5f): Color =
-        Color(toArgb().blend(Color.Black.toArgb(), fraction))
+    fun Color.darken(fraction: Float = 0.5f): Color {
+        val inverseRatio = 1f - fraction
+        return copy(
+            alpha = alpha * inverseRatio + fraction,
+            red = red * inverseRatio,
+            green = green * inverseRatio,
+            blue = blue * inverseRatio,
+        )
+    }
     return copy(
         primary = primary.darken(0.3f),
         onPrimary = onPrimary.darken(0.3f),

@@ -22,8 +22,8 @@ import com.android_v.egg.AndroidVEasterEgg
 import com.dede.basic.provider.BaseEasterEgg
 
 /**
- * Explicit factories for eggs used by Compose previews. AndroidNext is an optional app dependency
- * and is intentionally not listed here.
+ * Explicit factories for eggs used by Compose previews and the theme seed color dialog preview.
+ * AndroidNext is an optional app dependency and is intentionally not listed here.
  */
 internal object EasterEggPreviewFactoryRegistry {
 
@@ -53,6 +53,10 @@ internal object EasterEggPreviewFactoryRegistry {
         { AndroidBaseEasterEgg.providePetitFourEgg() },
         { AndroidBaseEasterEgg.provideBaseEgg() },
     )
+
+    fun createFirstBaseEasterEgg(): BaseEasterEgg {
+        return factories.first()()
+    }
 
     fun createBaseEasterEggs(): List<BaseEasterEgg> {
         return factories.map { it() }
