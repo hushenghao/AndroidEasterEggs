@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.maxLengthTrim
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.selectAll
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -58,7 +60,14 @@ import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.basic.copy
 
 private const val MAX_HEX_DIGITS = 8
-private val HEX_COLOR_LENGTHS = setOf(3, 4, 6, 8)
+private val HEX_COLOR_LENGTHS = setOf(3, 4, 6, MAX_HEX_DIGITS)
+
+/**
+ * Caps user input at the longest color code: [MAX_HEX_DIGITS] digits plus an optional leading
+ * "#". Overflow from a paste is trimmed instead of rejected, and programmatic text updates
+ * (mirroring the palette color) bypass this transformation.
+ */
+private val HEX_INPUT_TRANSFORMATION = InputTransformation.maxLengthTrim(MAX_HEX_DIGITS + 1)
 
 /**
  * Current color preview with the editable hex text and the shuffle / copy actions.
@@ -221,6 +230,7 @@ private fun HexColorField(
                         isEditing = false
                     }
                 },
+            inputTransformation = HEX_INPUT_TRANSFORMATION,
             textStyle = MaterialTheme.typography.titleLarge.copy(
                 fontFamily = FontFamily.Monospace,
                 color = if (isError) {
