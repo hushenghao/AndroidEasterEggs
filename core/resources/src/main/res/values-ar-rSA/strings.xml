@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">الشبكة</string>
     <string name="cat_editor_action_mirror">قلب أفقي</string>
     <string name="cat_editor_action_reset_view">إعادة تعيين العرض</string>
+    <string name="cat_gallery">معرض القطط</string>
+    <string name="cat_gallery_search_hint">ابحث بالاسم أو البذرة…</string>
+    <string name="cat_gallery_filter_all">الكل</string>
+    <string name="cat_gallery_empty_title">لم يتم جمع أي قطط بعد</string>
+    <string name="cat_gallery_no_results">لا توجد قطط مطابقة</string>
     <string name="rocket_launcher_easter_egg_icons">Easterly eggs</string>
     <string name="rocket_launcher_all_app_icons">جميع أيقونات التطبيق</string>
     <string name="rocket_launcher_all_icons">جميع الأيقونات</string>

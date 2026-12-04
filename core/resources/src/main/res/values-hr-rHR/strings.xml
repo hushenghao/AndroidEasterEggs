@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Mreža</string>
     <string name="cat_editor_action_mirror">Zrcali vodoravno</string>
     <string name="cat_editor_action_reset_view">Ponovno postavi prikaz</string>
+    <string name="cat_gallery">Galerija mačaka</string>
+    <string name="cat_gallery_search_hint">Pretraži po imenu ili seedu…</string>
+    <string name="cat_gallery_filter_all">Sve</string>
+    <string name="cat_gallery_empty_title">Još nema prikupljenih mačaka</string>
+    <string name="cat_gallery_no_results">Nema podudarajućih mačaka</string>
     <string name="rocket_launcher_easter_egg_icons">Easter eggs ikone</string>
     <string name="rocket_launcher_all_app_icons">Aplikacije</string>
     <string name="rocket_launcher_all_icons">Sve ikone</string>

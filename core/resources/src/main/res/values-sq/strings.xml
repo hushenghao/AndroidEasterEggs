@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Rrjeta</string>
     <string name="cat_editor_action_mirror">Kthe horizontalisht</string>
     <string name="cat_editor_action_reset_view">Rivendos pamjen</string>
+    <string name="cat_gallery">Galeria e maceve</string>
+    <string name="cat_gallery_search_hint">Kërko sipas emrit ose seed…</string>
+    <string name="cat_gallery_filter_all">Të gjitha</string>
+    <string name="cat_gallery_empty_title">Ende nuk ka mace të mbledhura</string>
+    <string name="cat_gallery_no_results">Nuk u gjet asnjë mace</string>
     <string name="rocket_launcher_easter_egg_icons">Vezët e Pashkëve</string>
     <string name="rocket_launcher_all_app_icons">Aplikacionet</string>
     <string name="rocket_launcher_all_icons">Vezët e Pashkëve dhe aplikacionet</string>

@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.colorScheme
@@ -15,7 +15,6 @@ import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.neverEqualPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,9 +34,9 @@ import com.dede.android_eggs.cat_editor.editor.CatEditorController
 import com.dede.android_eggs.cat_editor.editor.CatEditorRecords
 import com.dede.android_eggs.cat_editor.editor.CatEditorRecords.Companion.rememberCatEditorRecords
 import com.dede.android_eggs.cat_editor.editor.rememberCatEditorController
+import com.dede.android_eggs.cat_editor.gallery.CatGalleryResult
 import com.dede.android_eggs.cat_editor.model.CatParts
 import com.dede.android_eggs.cat_editor.ui.CatEditorFloatingToolbar
-import com.dede.android_eggs.cat_editor.ui.CatRememberBottomSheet
 import com.dede.android_eggs.cat_editor.ui.CatSeedInputDialog
 import com.dede.android_eggs.cat_editor.ui.CatSvgCodeDialog
 import com.dede.android_eggs.cat_editor.ui.ZoomHapticFeedback
@@ -51,6 +50,7 @@ import com.dede.android_eggs.color_picker.ColorPickerUtilities
 import com.dede.android_eggs.composable.appbar.HazeScaffold
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
+import com.dede.android_eggs.navigation.ResultEffect
 import com.dede.basic.copy
 import com.dede.basic.trimZeroAndDot
 import dagger.Module
@@ -59,9 +59,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
-import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 import com.dede.android_eggs.resources.R as StringR
 
 @Module
@@ -72,7 +72,10 @@ object CatEditorScreen : EasterEggsDestination, EasterEggsDestination.Provider {
     @Composable
     override fun Content(route: NavKey) {
         val editorRoute = route as? EasterEggsDestination.CatEditor
-        CatEditorScreen(editorRoute?.seed)
+        CatEditorScreen(
+            initialSeed = editorRoute?.seed,
+            initialFavoriteId = editorRoute?.favoriteId,
+        )
     }
 
     @IntoSet
@@ -89,10 +92,6 @@ internal class CatEditorViewModel @Inject constructor(
         catRepository.remember(seed, colors)
     }
 
-    suspend fun forgetById(id: Long) {
-        catRepository.forgetById(id)
-    }
-
     suspend fun forget(seed: Long, colors: List<Color>? = null) {
         catRepository.forget(seed, colors)
     }
@@ -101,14 +100,15 @@ internal class CatEditorViewModel @Inject constructor(
         return catRepository.isFavorite(seed, colors)
     }
 
-    suspend fun getAllCats(): List<Cat> {
-        return catRepository.getAllCats()
+    suspend fun getCatById(id: Long): Cat? {
+        return catRepository.getCatById(id)
     }
 }
 
 @Composable
 internal fun CatEditorScreen(
     initialSeed: Long? = null,
+    initialFavoriteId: Long? = null,
     viewModel: CatEditorViewModel = hiltViewModel(),
 ) {
     val captureController = rememberCaptureControllerDelegate()
@@ -138,29 +138,10 @@ internal fun CatEditorScreen(
 
     var inputSeedDialogVisible by remember { mutableStateOf(false) }
 
-    var rememberCatsDialogVisible by rememberSaveable { mutableStateOf(false) }
-    var rememberedCats by remember { mutableStateOf<List<Cat>>(emptyList(), neverEqualPolicy()) }
     var isRememberCat by remember { mutableStateOf(false) }
     var isRememberCatProcessing by remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
-
-    LaunchedEffect(rememberCatsDialogVisible) {
-        if (rememberCatsDialogVisible) {
-            rememberedCats = viewModel.getAllCats()
-        }
-    }
-
-    LaunchedEffect(catSeed, catEditorController.colorListVersion, rememberCatsDialogVisible) {
-        if (rememberCatsDialogVisible) {
-            return@LaunchedEffect
-        }
-        isRememberCatProcessing = true
-        launch {
-            isRememberCat = viewModel.isFavorite(catSeed, catEditorController.colorList)
-            isRememberCatProcessing = false
-        }
-    }
 
     fun updateCatSeed(seed: Long, colors: List<Color>? = null) {
         catSeed = seed
@@ -170,6 +151,41 @@ internal fun CatEditorScreen(
         } else {
             catEditorController.updateColors(colors)
             catEditorRecords.addRecord(CatEditorRecords.colors(colors, catSeed))
+        }
+    }
+
+    var favoriteApplied by rememberSaveable(initialFavoriteId) { mutableStateOf(false) }
+    LaunchedEffect(initialFavoriteId) {
+        if (initialFavoriteId != null && !favoriteApplied) {
+            favoriteApplied = true
+            val favoriteCat = viewModel.getCatById(initialFavoriteId)
+            if (favoriteCat != null) {
+                catSeed = favoriteCat.seed
+                catEditorController.updateColors(favoriteCat.colors)
+            }
+        }
+    }
+
+    ResultEffect<CatGalleryResult>(CatGalleryResult.RESULT_KEY) { result ->
+        val favoriteId = result.favoriteId
+        if (favoriteId != null) {
+            val favoriteCat = viewModel.getCatById(favoriteId)
+            if (favoriteCat != null) {
+                updateCatSeed(favoriteCat.seed, favoriteCat.colors)
+            } else {
+                updateCatSeed(result.seed)
+            }
+        } else {
+            updateCatSeed(result.seed)
+        }
+    }
+
+    LaunchedEffect(catSeed, catEditorController.colorListVersion) {
+        isRememberCatProcessing = true
+        try {
+            isRememberCat = viewModel.isFavorite(catSeed, catEditorController.colorList)
+        } finally {
+            isRememberCatProcessing = false
         }
     }
 
@@ -184,10 +200,14 @@ internal fun CatEditorScreen(
         subtitle = stringResource(R.string.label_cat_seed, catSeed),
         onBackClick = navigator::goBack,
         actions = {
-            IconButton(onClick = { rememberCatsDialogVisible = true }) {
+            IconButton(
+                onClick = {
+                    navigator.navigate(EasterEggsDestination.CatGallery(pickMode = true))
+                },
+            ) {
                 Icon(
-                    imageVector = Icons.Rounded.FavoriteBorder,
-                    contentDescription = null,
+                    imageVector = Icons.Rounded.Pets,
+                    contentDescription = stringResource(StringR.string.cat_gallery),
                     tint = colorScheme.onSurface
                 )
             }
@@ -333,19 +353,4 @@ internal fun CatEditorScreen(
             )
         }
     }
-
-    CatRememberBottomSheet(
-        visible = rememberCatsDialogVisible,
-        cats = rememberedCats,
-        onCatSelected = { cat ->
-            updateCatSeed(cat.seed, cat.colors)
-        },
-        onCatDelete = { cat ->
-            scope.launch {
-                viewModel.forgetById(cat.id)
-                rememberedCats = rememberedCats.filter { it.id != cat.id }
-            }
-        },
-        onDismiss = { rememberCatsDialogVisible = false }
-    )
 }

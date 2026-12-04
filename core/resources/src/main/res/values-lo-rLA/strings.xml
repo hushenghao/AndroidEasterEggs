@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">ຕາຂ່າຍ</string>
     <string name="cat_editor_action_mirror">ພິກຕາມແນວນອນ</string>
     <string name="cat_editor_action_reset_view">ຣີເຊັດມຸມມອງ</string>
+    <string name="cat_gallery">ຄັງຮູບແມວ</string>
+    <string name="cat_gallery_search_hint">ຄົ້ນຫາຕາມຊື່ ຫຼື seed…</string>
+    <string name="cat_gallery_filter_all">ທັງໝົດ</string>
+    <string name="cat_gallery_empty_title">ຍັງບໍ່ມີແມວທີ່ເກັບກຳໄວ້ເທື່ອ</string>
+    <string name="cat_gallery_no_results">ບໍ່ພົບແມວທີ່ກົງກັນ</string>
     <string name="rocket_launcher_easter_egg_icons">ໄຂ່ອີສເຕີ</string>
     <string name="rocket_launcher_all_app_icons">ແອັບ</string>
     <string name="rocket_launcher_all_icons">ໄຂ່ອີສເຕີ ແລະ ແອັບ</string>

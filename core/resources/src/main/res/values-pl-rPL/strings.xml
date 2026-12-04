@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Siatka</string>
     <string name="cat_editor_action_mirror">Odbij w poziomie</string>
     <string name="cat_editor_action_reset_view">Resetuj widok</string>
+    <string name="cat_gallery">Galeria kotów</string>
+    <string name="cat_gallery_search_hint">Szukaj po nazwie lub seedzie…</string>
+    <string name="cat_gallery_filter_all">Wszystkie</string>
+    <string name="cat_gallery_empty_title">Nie zebrano jeszcze żadnych kotów</string>
+    <string name="cat_gallery_no_results">Brak pasujących kotów</string>
     <string name="rocket_launcher_easter_egg_icons">Easter Eggi</string>
     <string name="rocket_launcher_all_app_icons">Aplikacje</string>
     <string name="rocket_launcher_all_icons">Wszystkie</string>

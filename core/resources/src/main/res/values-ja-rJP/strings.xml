@@ -98,6 +98,11 @@
     <string name="cat_editor_action_grid">グリッド</string>
     <string name="cat_editor_action_mirror">左右反転</string>
     <string name="cat_editor_action_reset_view">表示をリセット</string>
+    <string name="cat_gallery">ネコギャラリー</string>
+    <string name="cat_gallery_search_hint">名前またはシードで検索…</string>
+    <string name="cat_gallery_filter_all">すべて</string>
+    <string name="cat_gallery_empty_title">まだネコを集めていません</string>
+    <string name="cat_gallery_no_results">一致するネコが見つかりません</string>
     <string name="rocket_launcher_easter_egg_icons">Easter eggs</string>
     <string name="rocket_launcher_all_app_icons">アプリ</string>
     <string name="rocket_launcher_all_icons">Easter eggsとアプリ</string>

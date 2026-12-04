@@ -78,7 +78,7 @@ internal object CatPartColors {
         return (r + g + b) < 0x80
     }
 
-    private const val INDEX_OF_BODY = 24
+    internal const val INDEX_OF_BODY = 24
     private const val INDEX_OF_HEAD = 5
     private const val INDEX_OF_LEG1 = 16
     private const val INDEX_OF_LEG2 = 18

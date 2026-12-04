@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Сітка</string>
     <string name="cat_editor_action_mirror">Віддзеркалити горизонтально</string>
     <string name="cat_editor_action_reset_view">Скинути вигляд</string>
+    <string name="cat_gallery">Галерея котів</string>
+    <string name="cat_gallery_search_hint">Пошук за іменем або seed…</string>
+    <string name="cat_gallery_filter_all">Усі</string>
+    <string name="cat_gallery_empty_title">Ще немає зібраних котів</string>
+    <string name="cat_gallery_no_results">Відповідних котів не знайдено</string>
     <string name="rocket_launcher_easter_egg_icons">Значки Великодніх Яєць</string>
     <string name="rocket_launcher_all_app_icons">Всі значки програм</string>
     <string name="rocket_launcher_all_icons">Всі значки</string>

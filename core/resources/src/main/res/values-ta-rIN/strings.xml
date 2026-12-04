@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">கட்டம்</string>
     <string name="cat_editor_action_mirror">கிடைமட்டமாகத் திருப்பு</string>
     <string name="cat_editor_action_reset_view">பார்வையை மீட்டமை</string>
+    <string name="cat_gallery">பூனை காட்சியகம்</string>
+    <string name="cat_gallery_search_hint">பெயர் அல்லது seed மூலம் தேடு…</string>
+    <string name="cat_gallery_filter_all">அனைத்தும்</string>
+    <string name="cat_gallery_empty_title">இன்னும் பூனைகள் சேகரிக்கப்படவில்லை</string>
+    <string name="cat_gallery_no_results">பொருந்தும் பூனைகள் இல்லை</string>
     <string name="rocket_launcher_easter_egg_icons">ஈஸ்டர் முட்டை சின்னங்கள்</string>
     <string name="rocket_launcher_all_app_icons">அனைத்து பயன்பாட்டு ஐகான்கள்</string>
     <string name="rocket_launcher_all_icons">அனைத்து ஐகான்கள்</string>

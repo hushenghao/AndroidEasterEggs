@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Grade</string>
     <string name="cat_editor_action_mirror">Inverter horizontalmente</string>
     <string name="cat_editor_action_reset_view">Redefinir visualização</string>
+    <string name="cat_gallery">Galeria de gatos</string>
+    <string name="cat_gallery_search_hint">Pesquisar por nome ou seed…</string>
+    <string name="cat_gallery_filter_all">Todos</string>
+    <string name="cat_gallery_empty_title">Nenhum gato coletado ainda</string>
+    <string name="cat_gallery_no_results">Nenhum gato correspondente</string>
     <string name="rocket_launcher_easter_egg_icons">Easter eggs</string>
     <string name="rocket_launcher_all_app_icons">Aplicativos</string>
     <string name="rocket_launcher_all_icons">Easter eggs e aplicativos</string>

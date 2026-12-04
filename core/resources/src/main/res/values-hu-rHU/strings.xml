@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Rács</string>
     <string name="cat_editor_action_mirror">Vízszintes tükrözés</string>
     <string name="cat_editor_action_reset_view">Nézet visszaállítása</string>
+    <string name="cat_gallery">Macskagaléria</string>
+    <string name="cat_gallery_search_hint">Keresés név vagy seed alapján…</string>
+    <string name="cat_gallery_filter_all">Mind</string>
+    <string name="cat_gallery_empty_title">Még nincsenek összegyűjtött macskák</string>
+    <string name="cat_gallery_no_results">Nincs találat</string>
     <string name="rocket_launcher_easter_egg_icons">Húsvéti tojások</string>
     <string name="rocket_launcher_all_app_icons">Alkalmazások</string>
     <string name="rocket_launcher_all_icons">Húsvéti tojások és alkalmazások</string>

@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">ဂရစ်</string>
     <string name="cat_editor_action_mirror">အလျားလိုက် လှန်</string>
     <string name="cat_editor_action_reset_view">မြင်ကွင်း ပြန်လည်သတ်မှတ်</string>
+    <string name="cat_gallery">ကြောင်ပြခန်း</string>
+    <string name="cat_gallery_search_hint">အမည် သို့မဟုတ် seed ဖြင့် ရှာရန်…</string>
+    <string name="cat_gallery_filter_all">အားလုံး</string>
+    <string name="cat_gallery_empty_title">ကြောင်များ မစုဆောင်းရသေးပါ</string>
+    <string name="cat_gallery_no_results">ကိုက်ညီသော ကြောင်မရှိပါ</string>
     <string name="rocket_launcher_easter_egg_icons">အီစတာဥများ</string>
     <string name="rocket_launcher_all_app_icons">အက်ပ်များ</string>
     <string name="rocket_launcher_all_icons">အီစတာဥများနှင့် အက်ပ်များ</string>

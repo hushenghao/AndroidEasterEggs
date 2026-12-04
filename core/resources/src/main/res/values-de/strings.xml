@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Raster</string>
     <string name="cat_editor_action_mirror">Horizontal spiegeln</string>
     <string name="cat_editor_action_reset_view">Ansicht zurücksetzen</string>
+    <string name="cat_gallery">Katzengalerie</string>
+    <string name="cat_gallery_search_hint">Nach Name oder Seed suchen…</string>
+    <string name="cat_gallery_filter_all">Alle</string>
+    <string name="cat_gallery_empty_title">Noch keine Katzen gesammelt</string>
+    <string name="cat_gallery_no_results">Keine passenden Katzen</string>
     <string name="rocket_launcher_easter_egg_icons">Easter Eggs</string>
     <string name="rocket_launcher_all_app_icons">Apps</string>
     <string name="rocket_launcher_all_icons">Easter Eggs und Apps</string>

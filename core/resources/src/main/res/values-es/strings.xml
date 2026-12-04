@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Cuadrícula</string>
     <string name="cat_editor_action_mirror">Voltear horizontalmente</string>
     <string name="cat_editor_action_reset_view">Restablecer vista</string>
+    <string name="cat_gallery">Galería de gatos</string>
+    <string name="cat_gallery_search_hint">Buscar por nombre o seed…</string>
+    <string name="cat_gallery_filter_all">Todos</string>
+    <string name="cat_gallery_empty_title">Aún no hay gatos coleccionados</string>
+    <string name="cat_gallery_no_results">No hay gatos que coincidan</string>
     <string name="rocket_launcher_easter_egg_icons">Huevos de Pascua</string>
     <string name="rocket_launcher_all_app_icons">Aplicaciones</string>
     <string name="rocket_launcher_all_icons">Ester Egos y Aplicaciones</string>

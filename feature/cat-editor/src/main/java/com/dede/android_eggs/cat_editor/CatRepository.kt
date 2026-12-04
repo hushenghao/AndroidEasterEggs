@@ -31,6 +31,7 @@ import dagger.hilt.components.SingletonComponent
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 /**
@@ -89,6 +90,16 @@ internal class CatRepository @Inject constructor(
     suspend fun getAllCats(): List<Cat> {
         return withContext(Dispatchers.IO) {
             db.catDao().getAllCats()
+        }
+    }
+
+    fun observeAllCats(): Flow<List<Cat>> {
+        return db.catDao().observeAllCats()
+    }
+
+    suspend fun getCatById(id: Long): Cat? {
+        return withContext(Dispatchers.IO) {
+            db.catDao().getCatById(id)
         }
     }
 }
@@ -156,6 +167,12 @@ internal interface CatDao {
 
     @Query("SELECT * FROM remember_cats ORDER BY id DESC")
     suspend fun getAllCats(): List<Cat>
+
+    @Query("SELECT * FROM remember_cats ORDER BY id DESC")
+    fun observeAllCats(): Flow<List<Cat>>
+
+    @Query("SELECT * FROM remember_cats WHERE id = :id LIMIT 1")
+    suspend fun getCatById(id: Long): Cat?
 }
 
 @ColumnTypeConverters

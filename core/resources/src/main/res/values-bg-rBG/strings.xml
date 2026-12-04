@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Мрежа</string>
     <string name="cat_editor_action_mirror">Хоризонтално обръщане</string>
     <string name="cat_editor_action_reset_view">Нулиране на изгледа</string>
+    <string name="cat_gallery">Галерия с котки</string>
+    <string name="cat_gallery_search_hint">Търсене по име или seed…</string>
+    <string name="cat_gallery_filter_all">Всички</string>
+    <string name="cat_gallery_empty_title">Все още няма събрани котки</string>
+    <string name="cat_gallery_no_results">Няма съвпадащи котки</string>
     <string name="rocket_launcher_easter_egg_icons">Easter Egg-ове</string>
     <string name="rocket_launcher_all_app_icons">Приложения</string>
     <string name="rocket_launcher_all_icons">Easter egg-ове и приложения</string>

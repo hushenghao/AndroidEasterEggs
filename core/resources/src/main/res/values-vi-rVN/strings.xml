@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Lưới</string>
     <string name="cat_editor_action_mirror">Lật ngang</string>
     <string name="cat_editor_action_reset_view">Đặt lại chế độ xem</string>
+    <string name="cat_gallery">Bộ sưu tập mèo</string>
+    <string name="cat_gallery_search_hint">Tìm theo tên hoặc seed…</string>
+    <string name="cat_gallery_filter_all">Tất cả</string>
+    <string name="cat_gallery_empty_title">Chưa sưu tầm chú mèo nào</string>
+    <string name="cat_gallery_no_results">Không tìm thấy mèo phù hợp</string>
     <string name="rocket_launcher_easter_egg_icons">Trứng Phục sinh</string>
     <string name="rocket_launcher_all_app_icons">Ứng dụng</string>
     <string name="rocket_launcher_all_icons">Trứng Phục sinh và các ứng dụng</string>

@@ -27,11 +27,13 @@ import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.EasterEggsDestination.EasterEggs
 import com.dede.android_eggs.navigation.LocalNavigator
 import com.dede.android_eggs.navigation.LocalOverlayManager
+import com.dede.android_eggs.navigation.LocalResultStore
 import com.dede.android_eggs.navigation.Navigator.Companion.rememberNavigator
 import com.dede.android_eggs.navigation.OverlayContentProvider
 import com.dede.android_eggs.navigation.OverlayManager
 import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.android_eggs.navigation.rememberNavigationState
+import com.dede.android_eggs.navigation.rememberResultStore
 import com.dede.android_eggs.navigation.toEntries
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefValue
@@ -73,6 +75,7 @@ fun EasterEggsNavHost(
 ) {
     val navigationState = rememberNavigationState(startRoute = EasterEggs)
     val navigator = rememberNavigator(navigationState)
+    val resultStore = rememberResultStore()
     val konfettiController = rememberKonfettiController()
     val uriHandler = rememberCustomTabsUriHandler()
     // Sources everything the window draws, so a full screen overlay can blur the whole screen
@@ -86,6 +89,7 @@ fun EasterEggsNavHost(
     CompositionLocalProvider(
         LocalUriHandler provides uriHandler,
         LocalNavigator provides navigator,
+        LocalResultStore provides resultStore,
         LocalOverlayManager provides overlayManager,
         LocalKonfettiState provides konfettiController,
         LocalOverlayHazeState provides overlayHazeState,

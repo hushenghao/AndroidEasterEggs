@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">شبکه</string>
     <string name="cat_editor_action_mirror">قرینه افقی</string>
     <string name="cat_editor_action_reset_view">بازنشانی نما</string>
+    <string name="cat_gallery">گالری گربه‌ها</string>
+    <string name="cat_gallery_search_hint">جستجو بر اساس نام یا سید…</string>
+    <string name="cat_gallery_filter_all">همه</string>
+    <string name="cat_gallery_empty_title">هنوز گربه‌ای جمع‌آوری نشده است</string>
+    <string name="cat_gallery_no_results">گربه منطبقی یافت نشد</string>
     <string name="rocket_launcher_easter_egg_icons">تخم‌مرغ‌های عید پاک</string>
     <string name="rocket_launcher_all_app_icons">برنامه‌ها</string>
     <string name="rocket_launcher_all_icons">تخم‌مرغ‌های عید پاک و برنامه‌ها</string>

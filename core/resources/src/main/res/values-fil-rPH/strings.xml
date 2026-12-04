@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Grid</string>
     <string name="cat_editor_action_mirror">I-flip nang pahalang</string>
     <string name="cat_editor_action_reset_view">I-reset ang view</string>
+    <string name="cat_gallery">Gallery ng pusa</string>
+    <string name="cat_gallery_search_hint">Maghanap ayon sa pangalan o seed…</string>
+    <string name="cat_gallery_filter_all">Lahat</string>
+    <string name="cat_gallery_empty_title">Wala pang nakokolektang pusa</string>
+    <string name="cat_gallery_no_results">Walang katugmang pusa</string>
     <string name="rocket_launcher_easter_egg_icons">Mga Easter egg</string>
     <string name="rocket_launcher_all_app_icons">Mga app</string>
     <string name="rocket_launcher_all_icons">Mga Easter egg at app</string>

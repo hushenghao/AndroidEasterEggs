@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">ตาราง</string>
     <string name="cat_editor_action_mirror">พลิกแนวนอน</string>
     <string name="cat_editor_action_reset_view">รีเซ็ตมุมมอง</string>
+    <string name="cat_gallery">แกลเลอรีแมว</string>
+    <string name="cat_gallery_search_hint">ค้นหาตามชื่อหรือ seed…</string>
+    <string name="cat_gallery_filter_all">ทั้งหมด</string>
+    <string name="cat_gallery_empty_title">ยังไม่มีแมวที่สะสมไว้</string>
+    <string name="cat_gallery_no_results">ไม่พบแมวที่ตรงกัน</string>
     <string name="rocket_launcher_easter_egg_icons">ไข่อีสเตอร์</string>
     <string name="rocket_launcher_all_app_icons">แอป</string>
     <string name="rocket_launcher_all_icons">ไข่อีสเตอร์และแอป</string>

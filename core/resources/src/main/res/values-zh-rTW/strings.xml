@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">輔助格線</string>
     <string name="cat_editor_action_mirror">水平翻轉</string>
     <string name="cat_editor_action_reset_view">重設檢視</string>
+    <string name="cat_gallery">貓咪圖鑑</string>
+    <string name="cat_gallery_search_hint">依名稱或 seed 搜尋…</string>
+    <string name="cat_gallery_filter_all">全部</string>
+    <string name="cat_gallery_empty_title">尚未收集任何貓咪</string>
+    <string name="cat_gallery_no_results">找不到符合的貓咪</string>
     <string name="rocket_launcher_easter_egg_icons">Easter Egg 圖示</string>
     <string name="rocket_launcher_all_app_icons">應用程式</string>
     <string name="rocket_launcher_all_icons">彩蛋和應用程式</string>

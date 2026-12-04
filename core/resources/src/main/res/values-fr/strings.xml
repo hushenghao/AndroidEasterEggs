@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Grille</string>
     <string name="cat_editor_action_mirror">Retourner horizontalement</string>
     <string name="cat_editor_action_reset_view">Réinitialiser la vue</string>
+    <string name="cat_gallery">Galerie de chats</string>
+    <string name="cat_gallery_search_hint">Rechercher par nom ou seed…</string>
+    <string name="cat_gallery_filter_all">Tous</string>
+    <string name="cat_gallery_empty_title">Aucun chat collecté pour l\'instant</string>
+    <string name="cat_gallery_no_results">Aucun chat correspondant</string>
     <string name="rocket_launcher_easter_egg_icons">Œufs de Pâques</string>
     <string name="rocket_launcher_all_app_icons">Applications</string>
     <string name="rocket_launcher_all_icons">Œufs de Pâques et applications</string>

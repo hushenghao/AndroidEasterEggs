@@ -107,6 +107,12 @@
     <string name="cat_editor_action_mirror">Flip horizontally</string>
     <string name="cat_editor_action_reset_view">Reset view</string>
 
+    <string name="cat_gallery">Cat gallery</string>
+    <string name="cat_gallery_search_hint">Search by name or seed…</string>
+    <string name="cat_gallery_filter_all">All</string>
+    <string name="cat_gallery_empty_title">No cats collected yet</string>
+    <string name="cat_gallery_no_results">No matching cats</string>
+
     <string name="rocket_launcher_easter_egg_icons">Easter eggs</string>
     <string name="rocket_launcher_all_app_icons">Apps</string>
     <string name="rocket_launcher_all_icons">Easter eggs and apps</string>

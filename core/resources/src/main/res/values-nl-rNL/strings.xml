@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Raster</string>
     <string name="cat_editor_action_mirror">Horizontaal spiegelen</string>
     <string name="cat_editor_action_reset_view">Weergave resetten</string>
+    <string name="cat_gallery">Kattengalerij</string>
+    <string name="cat_gallery_search_hint">Zoeken op naam of seed…</string>
+    <string name="cat_gallery_filter_all">Alle</string>
+    <string name="cat_gallery_empty_title">Nog geen katten verzameld</string>
+    <string name="cat_gallery_no_results">Geen overeenkomende katten</string>
     <string name="rocket_launcher_easter_egg_icons">Easter eggs</string>
     <string name="rocket_launcher_all_app_icons">Apps</string>
     <string name="rocket_launcher_all_icons">Easter eggs en apps</string>

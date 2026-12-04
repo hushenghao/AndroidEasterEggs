@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.toAndroidRectF
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.toRegion
+import com.dede.basic.utils.CatRandom
 import java.util.Objects
 import kotlin.math.roundToInt
 
@@ -22,8 +23,9 @@ object Utilities {
 
     private const val TAG = "Utilities"
 
+    // Use the same seed generator as the Neko eggs so random seeds are produced identically.
     fun randomSeed(): Long {
-        return System.currentTimeMillis()
+        return CatRandom.nextSeed()
     }
 
     fun string2Seed(string: String): Long {

@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Rutnät</string>
     <string name="cat_editor_action_mirror">Vänd horisontellt</string>
     <string name="cat_editor_action_reset_view">Återställ vy</string>
+    <string name="cat_gallery">Kattgalleri</string>
+    <string name="cat_gallery_search_hint">Sök efter namn eller seed…</string>
+    <string name="cat_gallery_filter_all">Alla</string>
+    <string name="cat_gallery_empty_title">Inga katter insamlade ännu</string>
+    <string name="cat_gallery_no_results">Inga matchande katter</string>
     <string name="rocket_launcher_easter_egg_icons">Påskägg</string>
     <string name="rocket_launcher_all_app_icons">Appar</string>
     <string name="rocket_launcher_all_icons">Påskägg och appar</string>

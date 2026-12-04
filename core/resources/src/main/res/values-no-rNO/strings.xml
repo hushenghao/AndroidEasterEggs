@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Rutenett</string>
     <string name="cat_editor_action_mirror">Vend horisontalt</string>
     <string name="cat_editor_action_reset_view">Tilbakestill visning</string>
+    <string name="cat_gallery">Kattegalleri</string>
+    <string name="cat_gallery_search_hint">Søk etter navn eller seed…</string>
+    <string name="cat_gallery_filter_all">Alle</string>
+    <string name="cat_gallery_empty_title">Ingen katter samlet ennå</string>
+    <string name="cat_gallery_no_results">Ingen matchende katter</string>
     <string name="rocket_launcher_easter_egg_icons">Påskeegg</string>
     <string name="rocket_launcher_all_app_icons">Apper</string>
     <string name="rocket_launcher_all_icons">Påskeegg og apper</string>

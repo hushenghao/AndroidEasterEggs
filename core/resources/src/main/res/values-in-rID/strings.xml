@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Kisi</string>
     <string name="cat_editor_action_mirror">Balik secara horizontal</string>
     <string name="cat_editor_action_reset_view">Atur ulang tampilan</string>
+    <string name="cat_gallery">Galeri kucing</string>
+    <string name="cat_gallery_search_hint">Cari berdasarkan nama atau seed…</string>
+    <string name="cat_gallery_filter_all">Semua</string>
+    <string name="cat_gallery_empty_title">Belum ada kucing yang dikumpulkan</string>
+    <string name="cat_gallery_no_results">Tidak ada kucing yang cocok</string>
     <string name="rocket_launcher_easter_egg_icons">Telur Paskah</string>
     <string name="rocket_launcher_all_app_icons">Aplikasi</string>
     <string name="rocket_launcher_all_icons">Easter eggs dan aplikasi</string>

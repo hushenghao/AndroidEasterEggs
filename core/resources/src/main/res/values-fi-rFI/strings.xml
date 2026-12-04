@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Ruudukko</string>
     <string name="cat_editor_action_mirror">Käännä vaakasuunnassa</string>
     <string name="cat_editor_action_reset_view">Palauta näkymä</string>
+    <string name="cat_gallery">Kissagalleria</string>
+    <string name="cat_gallery_search_hint">Hae nimellä tai seedillä…</string>
+    <string name="cat_gallery_filter_all">Kaikki</string>
+    <string name="cat_gallery_empty_title">Ei vielä kerättyjä kissoja</string>
+    <string name="cat_gallery_no_results">Ei vastaavia kissoja</string>
     <string name="rocket_launcher_easter_egg_icons">Pääsiäismunia</string>
     <string name="rocket_launcher_all_app_icons">Sovellukset</string>
     <string name="rocket_launcher_all_icons">Pääsiäismunat ja sovellukset</string>

@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Griglia</string>
     <string name="cat_editor_action_mirror">Capovolgi orizzontalmente</string>
     <string name="cat_editor_action_reset_view">Reimposta vista</string>
+    <string name="cat_gallery">Galleria dei gatti</string>
+    <string name="cat_gallery_search_hint">Cerca per nome o seed…</string>
+    <string name="cat_gallery_filter_all">Tutti</string>
+    <string name="cat_gallery_empty_title">Nessun gatto ancora raccolto</string>
+    <string name="cat_gallery_no_results">Nessun gatto corrispondente</string>
     <string name="rocket_launcher_easter_egg_icons">Easter egg</string>
     <string name="rocket_launcher_all_app_icons">App</string>
     <string name="rocket_launcher_all_icons">Easter egg e app</string>

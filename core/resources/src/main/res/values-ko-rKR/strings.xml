@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">격자</string>
     <string name="cat_editor_action_mirror">좌우 반전</string>
     <string name="cat_editor_action_reset_view">보기 초기화</string>
+    <string name="cat_gallery">고양이 갤러리</string>
+    <string name="cat_gallery_search_hint">이름 또는 시드로 검색…</string>
+    <string name="cat_gallery_filter_all">전체</string>
+    <string name="cat_gallery_empty_title">아직 수집한 고양이가 없습니다</string>
+    <string name="cat_gallery_no_results">일치하는 고양이가 없습니다</string>
     <string name="rocket_launcher_easter_egg_icons">이스터에그</string>
     <string name="rocket_launcher_all_app_icons">앱</string>
     <string name="rocket_launcher_all_icons">이스터에그와 앱</string>

@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Mřížka</string>
     <string name="cat_editor_action_mirror">Překlopit vodorovně</string>
     <string name="cat_editor_action_reset_view">Obnovit zobrazení</string>
+    <string name="cat_gallery">Galerie koček</string>
+    <string name="cat_gallery_search_hint">Hledat podle jména nebo seedu…</string>
+    <string name="cat_gallery_filter_all">Vše</string>
+    <string name="cat_gallery_empty_title">Zatím žádné nasbírané kočky</string>
+    <string name="cat_gallery_no_results">Žádné odpovídající kočky</string>
     <string name="rocket_launcher_easter_egg_icons">Easter eggy</string>
     <string name="rocket_launcher_all_app_icons">Aplikace</string>
     <string name="rocket_launcher_all_icons">Easter Eggy a aplikace</string>

@@ -15,6 +15,7 @@ Seed-generated cats (the parity contract below applies to all of them):
 | Cat Controls device controls, gallery, notifications, shortcuts | `eggs/S` | Android 12-12L, `s_` resources |
 | Cat Controls device controls, gallery, notifications, shortcuts | `eggs/Tiramisu` | Android 13, `t_` resources |
 | Cat editor | `feature/cat-editor` | Compose renderer, editable color list |
+| Cat gallery | `feature/cat-editor` | Unified search/filter gallery combining editor favorites (`remember_cats`, supports delete) and all four read-only `*_mPrefs` files, reusing `CatPainter` |
 | `generateRandomCat` App Function | `app` | Produces a seed and opens the Cat Editor; renders nothing itself |
 
 Other Neko-themed surfaces that do **not** generate a cat from a seed and are
@@ -101,10 +102,12 @@ sits inside the body.
 
 ### Seed sources
 
-Both sides only agree on the mapping from a given seed, not on how new random
-seeds are produced. Eggs use `CatRandom.nextSeed()`; the editor uses
-`Utilities.randomSeed()` (`System.currentTimeMillis()`) when creating a random
-cat and `Utilities.string2Seed()` for text input.
+Random seeds use the same generator on both sides: the eggs call
+`CatRandom.nextSeed()` directly and the editor's `Utilities.randomSeed()`
+delegates to it, so a random cat here is drawn from the same seed distribution
+as a random egg cat. Text input still uses `Utilities.string2Seed()` (numeric
+strings are parsed as the seed, other text is hashed), which has no egg
+counterpart.
 
 ### Seed stability across editor versions
 

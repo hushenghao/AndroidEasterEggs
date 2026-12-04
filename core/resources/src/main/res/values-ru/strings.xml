@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Сетка</string>
     <string name="cat_editor_action_mirror">Отразить по горизонтали</string>
     <string name="cat_editor_action_reset_view">Сбросить вид</string>
+    <string name="cat_gallery">Галерея котов</string>
+    <string name="cat_gallery_search_hint">Поиск по имени или seed…</string>
+    <string name="cat_gallery_filter_all">Все</string>
+    <string name="cat_gallery_empty_title">Коты ещё не собраны</string>
+    <string name="cat_gallery_no_results">Подходящие коты не найдены</string>
     <string name="rocket_launcher_easter_egg_icons">Пасхальные яйца</string>
     <string name="rocket_launcher_all_app_icons">Приложения</string>
     <string name="rocket_launcher_all_icons">Пасхальные яйца и приложения</string>

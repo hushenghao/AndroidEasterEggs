@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">গ্রিড</string>
     <string name="cat_editor_action_mirror">অনুভূমিকভাবে ফ্লিপ করুন</string>
     <string name="cat_editor_action_reset_view">ভিউ রিসেট করুন</string>
+    <string name="cat_gallery">বিড়ালের গ্যালারি</string>
+    <string name="cat_gallery_search_hint">নাম বা সিড দিয়ে খুঁজুন…</string>
+    <string name="cat_gallery_filter_all">সব</string>
+    <string name="cat_gallery_empty_title">এখনও কোনো বিড়াল সংগ্রহ করা হয়নি</string>
+    <string name="cat_gallery_no_results">কোনো মিল পাওয়া যায়নি</string>
     <string name="rocket_launcher_easter_egg_icons">ইস্টার এগ আইকনসমূহ</string>
     <string name="rocket_launcher_all_app_icons">সকল অ্যাপ আইকন</string>
     <string name="rocket_launcher_all_icons">সমস্ত আইকন</string>

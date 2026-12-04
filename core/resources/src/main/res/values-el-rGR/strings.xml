@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Πλέγμα</string>
     <string name="cat_editor_action_mirror">Οριζόντια αναστροφή</string>
     <string name="cat_editor_action_reset_view">Επαναφορά προβολής</string>
+    <string name="cat_gallery">Συλλογή γατών</string>
+    <string name="cat_gallery_search_hint">Αναζήτηση με όνομα ή seed…</string>
+    <string name="cat_gallery_filter_all">Όλες</string>
+    <string name="cat_gallery_empty_title">Δεν έχουν συλλεχθεί γάτες ακόμα</string>
+    <string name="cat_gallery_no_results">Δεν βρέθηκαν γάτες</string>
     <string name="rocket_launcher_easter_egg_icons">Εικονίδια των Πασχαλινών Αυγών</string>
     <string name="rocket_launcher_all_app_icons">Όλα τα εικονίδια των εφαρμογών</string>
     <string name="rocket_launcher_all_icons">Όλα τα εικονίδια</string>

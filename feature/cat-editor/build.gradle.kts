@@ -40,4 +40,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.shreyaspatil.capturable)
+
+    testImplementation(libs.junit)
 }

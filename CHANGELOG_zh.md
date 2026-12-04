@@ -5,6 +5,7 @@
 - 为 Jelly Bean 彩蛋添加 Material You 动态配色
 - 颜色选择器支持直接输入 HEX 颜色值 [#1053](https://github.com/hushenghao/AndroidEasterEggs/issues/1053)
 - 添加自定义彩蛋功能，支持相册与预设图标、点击动效及背景样式 [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
+- 在猫咪编辑器中新增猫咪图鉴，支持搜索与筛选各版本 Neko 彩蛋与收藏猫咪 [#1057](https://github.com/hushenghao/AndroidEasterEggs/issues/1057)
 - 修复彩蛋颜色不跟随应用颜色来源的问题
 - 修复预览版与 Beta 版彩蛋缺失发布日期的问题
 - 修复快照视图在小尺寸下缩放失真与重叠的问题

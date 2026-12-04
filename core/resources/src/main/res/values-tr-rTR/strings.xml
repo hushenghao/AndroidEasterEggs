@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Izgara</string>
     <string name="cat_editor_action_mirror">Yatay çevir</string>
     <string name="cat_editor_action_reset_view">Görünümü sıfırla</string>
+    <string name="cat_gallery">Kedi galerisi</string>
+    <string name="cat_gallery_search_hint">Ada veya seed\'e göre ara…</string>
+    <string name="cat_gallery_filter_all">Tümü</string>
+    <string name="cat_gallery_empty_title">Henüz kedi toplanmadı</string>
+    <string name="cat_gallery_no_results">Eşleşen kedi yok</string>
     <string name="rocket_launcher_easter_egg_icons">Paskalya Yumurtası ikonları</string>
     <string name="rocket_launcher_all_app_icons">Tüm uygulama ikonları</string>
     <string name="rocket_launcher_all_icons">Tüm ikonlar</string>

@@ -96,6 +96,11 @@
     <string name="cat_editor_action_grid">Grilă</string>
     <string name="cat_editor_action_mirror">Oglindește orizontal</string>
     <string name="cat_editor_action_reset_view">Resetează vizualizarea</string>
+    <string name="cat_gallery">Galerie de pisici</string>
+    <string name="cat_gallery_search_hint">Caută după nume sau seed…</string>
+    <string name="cat_gallery_filter_all">Toate</string>
+    <string name="cat_gallery_empty_title">Nicio pisică colectată încă</string>
+    <string name="cat_gallery_no_results">Nicio pisică potrivită</string>
     <string name="rocket_launcher_easter_egg_icons">Easter egg-uri</string>
     <string name="rocket_launcher_all_app_icons">Aplicații</string>
     <string name="rocket_launcher_all_icons">Easter egg-uri și aplicații</string>
