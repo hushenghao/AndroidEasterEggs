@@ -69,6 +69,7 @@ fun EasterEggHighestItem(
     launchSource: EggLaunchSource = EggLaunchSource.LIST,
 ) {
     val context = LocalContext.current
+    val privacyGuard = rememberPrivacyPolicyGuard()
     val easterEggState = rememberEasterEggState(base)
     val egg = easterEggState.getEasterEgg()
     Card(
@@ -80,7 +81,7 @@ fun EasterEggHighestItem(
         modifier = modifier
             .fillMaxWidth(),
         onClick = {
-            EggActionHelp.launchEgg(context, egg, launchSource)
+            EggActionHelp.launchEgg(context, egg, launchSource, privacyGuard)
         }
     ) {
         val snapshot = remember(egg) {
@@ -113,6 +114,7 @@ fun EasterEggSimpleItem(
     interactive: Boolean = true,
 ) {
     val context = LocalContext.current
+    val privacyGuard = rememberPrivacyPolicyGuard()
     val easterEggState = rememberEasterEggState(base)
     val egg = easterEggState.getEasterEgg()
     val cardColors = CardDefaults.cardColors(
@@ -133,7 +135,7 @@ fun EasterEggSimpleItem(
             shape = shapes.extraLarge,
             modifier = modifier.fillMaxWidth(),
             onClick = {
-                EggActionHelp.launchEgg(context, egg, launchSource)
+                EggActionHelp.launchEgg(context, egg, launchSource, privacyGuard)
             },
         ) {
             cardContent()

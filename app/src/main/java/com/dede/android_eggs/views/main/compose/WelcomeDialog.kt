@@ -34,9 +34,16 @@ fun isAgreedPrivacyPolicy(context: Context): Boolean {
     return AppSettings.isPrivacyPolicyAgreed(context)
 }
 
+/**
+ * Displays the welcome and privacy policy dialog. [showKonfetti] should only be `true` for the
+ * normal app startup consent flow; feature-triggered prompts keep it `false`.
+ */
 @Preview
 @Composable
-fun WelcomeDialog(onDismiss: () -> Unit = {}) {
+fun WelcomeDialog(
+    showKonfetti: Boolean = false,
+    onDismiss: () -> Unit = {},
+) {
     val context = LocalContext.current
     var privacyPolicyAgreed by rememberPrefBoolState(AppSettings.privacyPolicyAgreed)
     val uriHandler = LocalUriHandler.current
@@ -79,7 +86,9 @@ fun WelcomeDialog(onDismiss: () -> Unit = {}) {
             TextButton(onClick = {
                 privacyPolicyAgreed = true
                 WallpaperTonalColors.initialize(context)
-                konfettiController.trigger()
+                if (showKonfetti) {
+                    konfettiController.trigger()
+                }
                 onDismiss()
             }) {
                 Text(text = stringResource(StringsR.string.action_agree))

@@ -175,7 +175,7 @@ fun rememberPermissionRequester(
                     return@PermissionRequester
                 }
                 scope.launch {
-                    overlayManager.awaitDialog(OverlayRoute.WelcomeDialog)
+                    overlayManager.awaitDialog(OverlayRoute.WelcomeDialog())
                     if (AppSettings.isPrivacyPolicyAgreed(context)) {
                         proceedWithPermissionCheck(onGranted)
                     } else {

@@ -6,10 +6,13 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import androidx.activity.ComponentActivity
 import com.dede.android_eggs.data.EasterEggRepository
 import com.dede.android_eggs.egg_stats.EggLaunchSource
 import com.dede.android_eggs.navigation.DeepLink
 import com.dede.android_eggs.navigation.EasterEggsDestination
+import com.dede.android_eggs.navigation.OverlayManager
+import com.dede.android_eggs.views.main.compose.PrivacyPolicyGuard
 import com.dede.android_eggs.views.settings.compose.prefs.launchRocketLauncher
 import dagger.hilt.android.qualifiers.ActivityContext
 import java.time.LocalTime
@@ -22,6 +25,9 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
     @Inject
     lateinit var repository: EasterEggRepository
 
+    @Inject
+    lateinit var overlayManager: OverlayManager
+
     private val eggHandlers: Array<EggHandler> = arrayOf(
         FromWidgetHandler(),
         UriHandler(),
@@ -30,7 +36,12 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
     fun handleIntent(intent: Intent?): Boolean {
         if (intent == null) return false
 
-        val eggIntent = EggIntent(context, repository, intent)
+        val privacyGuard = if (context is ComponentActivity) {
+            PrivacyPolicyGuard.from(context, overlayManager)
+        } else {
+            null
+        }
+        val eggIntent = EggIntent(context, repository, privacyGuard, intent)
         for (callback in eggHandlers) {
             if (callback.handleEggIntent(eggIntent)) {
                 return true
@@ -76,7 +87,12 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
                 val apiLevel = hourApiLevelArray[hour]
                 val egg = eggIntent.repository.findEggByPublicApiLevel(apiLevel)
                 if (egg != null) {
-                    EggActionHelp.launchEgg(eggIntent.context, egg, EggLaunchSource.WIDGET)
+                    EggActionHelp.launchEgg(
+                        eggIntent.context,
+                        egg,
+                        EggLaunchSource.WIDGET,
+                        eggIntent.privacyGuard,
+                    )
                 }
                 return egg != null
             }
@@ -96,7 +112,12 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
             val level = levelStr.toIntOrNull() ?: return false
             val egg = eggIntent.repository.findEggByPublicApiLevel(level)
             if (egg != null) {
-                EggActionHelp.launchEgg(eggIntent.context, egg, EggLaunchSource.DEEP_LINK)
+                EggActionHelp.launchEgg(
+                    eggIntent.context,
+                    egg,
+                    EggLaunchSource.DEEP_LINK,
+                    eggIntent.privacyGuard,
+                )
             }
             return egg != null
         }
@@ -106,7 +127,12 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
             val eggId = uri.pathSegments.getOrNull(1) ?: return false
             val egg = eggIntent.repository.pureEasterEggs.find { it.id == eggId }
             if (egg != null) {
-                EggActionHelp.launchEgg(eggIntent.context, egg, EggLaunchSource.DEEP_LINK)
+                EggActionHelp.launchEgg(
+                    eggIntent.context,
+                    egg,
+                    EggLaunchSource.DEEP_LINK,
+                    eggIntent.privacyGuard,
+                )
             }
             return egg != null
         }
@@ -140,6 +166,7 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
     private class EggIntent(
         val context: Context,
         val repository: EasterEggRepository,
+        val privacyGuard: PrivacyPolicyGuard?,
         intent: Intent,
     ) {
         val uri: Uri? = intent.data

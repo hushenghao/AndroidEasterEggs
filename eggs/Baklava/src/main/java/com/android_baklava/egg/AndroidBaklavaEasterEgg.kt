@@ -14,6 +14,7 @@ import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.ComponentProvider
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EasterEggProvider
+import com.dede.basic.provider.EggPrivacySpec
 import com.dede.basic.provider.SnapshotProvider
 import com.dede.basic.provider.TimelineEvent
 import com.dede.basic.requireDrawable
@@ -43,6 +44,15 @@ object AndroidBaklavaEasterEgg : EasterEggProvider, ComponentProvider {
         ) {
             override fun provideSnapshotProvider(): SnapshotProvider {
                 return SP()
+            }
+
+            override fun providePrivacySpec(): EggPrivacySpec {
+                return EggPrivacySpec(
+                    consentPolicy = EggPrivacySpec.ConsentPolicy.NONE,
+                    runtimePermissions = listOf(
+                        EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS,
+                    ),
+                )
             }
         }
     }

@@ -18,6 +18,7 @@ import com.dede.basic.provider.ComponentProvider;
 import com.dede.basic.provider.ComponentProvider.Component;
 import com.dede.basic.provider.EasterEgg;
 import com.dede.basic.provider.EasterEggGroup;
+import com.dede.basic.provider.EggPrivacySpec;
 import com.dede.basic.provider.SnapshotProvider;
 import com.dede.basic.provider.TimelineEvent;
 
@@ -52,6 +53,18 @@ public class AndroidNougatEasterEgg {
                     @Override
                     public SnapshotProvider provideSnapshotProvider() {
                         return new com.android_n.egg.SnapshotProvider();
+                    }
+
+                    @NonNull
+                    @Override
+                    public EggPrivacySpec providePrivacySpec() {
+                        return new EggPrivacySpec(
+                                EggPrivacySpec.ConsentPolicy.NONE,
+                                List.of(
+                                        EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS,
+                                        EggPrivacySpec.PermissionSpec.WRITE_EXTERNAL_STORAGE_LEGACY
+                                )
+                        );
                     }
                 },
                 new EasterEgg(

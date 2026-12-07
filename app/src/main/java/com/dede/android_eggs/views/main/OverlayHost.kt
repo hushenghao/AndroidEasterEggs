@@ -18,9 +18,12 @@ fun OverlayHost(
 ) {
     val route by overlayManager.currentRoute.collectAsStateWithLifecycle()
 
-    when (route) {
-        OverlayRoute.WelcomeDialog -> {
-            WelcomeDialog(onDismiss = overlayManager::dismiss)
+    when (val currentRoute = route) {
+        is OverlayRoute.WelcomeDialog -> {
+            WelcomeDialog(
+                showKonfetti = currentRoute.showKonfetti,
+                onDismiss = overlayManager::dismiss,
+            )
         }
 
         OverlayRoute.AnimatorAlertDialog -> {
@@ -36,8 +39,8 @@ fun OverlayHost(
         }
 
         else -> {
-            if (route != null) {
-                contentProviders.firstOrNull { provider -> provider.route == route }
+            if (currentRoute != null) {
+                contentProviders.firstOrNull { provider -> provider.route == currentRoute }
                     ?.Content(onDismiss = overlayManager::dismiss)
             }
         }

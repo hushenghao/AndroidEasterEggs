@@ -8,4 +8,5 @@ android {
 
 dependencies {
     implementation(libs.androidx.annotation)
+    testImplementation(libs.junit)
 }

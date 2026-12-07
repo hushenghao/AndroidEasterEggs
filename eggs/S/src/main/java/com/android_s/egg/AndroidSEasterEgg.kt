@@ -14,6 +14,7 @@ import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.ComponentProvider
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EasterEggProvider
+import com.dede.basic.provider.EggPrivacySpec
 import com.dede.basic.provider.TimelineEvent
 import dagger.Module
 import dagger.Provides
@@ -40,6 +41,16 @@ object AndroidSEasterEgg : EasterEggProvider, ComponentProvider {
         ) {
             override fun provideSnapshotProvider(): SnapshotProvider {
                 return SnapshotProvider()
+            }
+
+            override fun providePrivacySpec(): EggPrivacySpec {
+                return EggPrivacySpec(
+                    consentPolicy = EggPrivacySpec.ConsentPolicy.NONE,
+                    runtimePermissions = listOf(
+                        EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS,
+                        EggPrivacySpec.PermissionSpec.WRITE_EXTERNAL_STORAGE_LEGACY,
+                    ),
+                )
             }
         }
     }

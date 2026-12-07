@@ -9,7 +9,7 @@ import com.dede.android_eggs.navigation.Navigator
 import com.dede.android_eggs.navigation.OverlayManager
 import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.android_eggs.views.main.compose.AnimatorAlertPrefs
-import com.dede.android_eggs.views.main.compose.isAgreedPrivacyPolicy
+import com.dede.android_eggs.views.main.compose.rememberPrivacyPolicyGuard
 import com.dede.basic.Utils
 
 @Composable
@@ -18,6 +18,7 @@ fun LaunchOverlayFlow(
     navigator: Navigator,
 ) {
     val context = LocalContext.current
+    val privacyGuard = rememberPrivacyPolicyGuard()
 
     // A deep link delivered via onNewIntent (app already alive) stores a pending nav key,
     // so consume it on every resume instead of only once on first composition.
@@ -27,9 +28,8 @@ fun LaunchOverlayFlow(
     }
 
     LaunchedEffect(Unit) {
-        if (!isAgreedPrivacyPolicy(context)) {
-            overlayManager.awaitDialog(OverlayRoute.WelcomeDialog)
-        }
+        // Normal startup enables confetti and shares any in-flight dialog with cold-start intents.
+        privacyGuard.awaitAgreed(showKonfetti = true)
         if (!Utils.areAnimatorEnabled(context)
             && !AnimatorAlertPrefs.isDontShowAgain(context)
         ) {

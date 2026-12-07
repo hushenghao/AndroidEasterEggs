@@ -88,6 +88,14 @@ open class EasterEgg @JvmOverloads constructor(
         return null
     }
 
+    /**
+     * Returns the privacy contract for this egg. Defaults to [EggPrivacySpec.NONE]; override for
+     * eggs that require consent handling or declare runtime permissions.
+     */
+    open fun providePrivacySpec(): EggPrivacySpec {
+        return EggPrivacySpec.NONE
+    }
+
     final override fun hashCode(): Int {
         return id.hashCode()
     }

@@ -7,7 +7,7 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.Multibinds
 
 interface OverlayRoute {
-    data object WelcomeDialog : OverlayRoute
+    data class WelcomeDialog(val showKonfetti: Boolean = false) : OverlayRoute
     data object AnimatorAlertDialog : OverlayRoute
     data object SnapshotPreview : InWindowOverlay
     data object TimelineDialog : OverlayRoute

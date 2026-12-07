@@ -9,12 +9,17 @@ import android.os.Build
 import android.widget.Toast
 import androidx.core.content.getSystemService
 import com.dede.android_eggs.R
+import com.dede.android_eggs.activity_actions.RequestPermissionActivity
 import com.dede.android_eggs.egg_stats.EggLaunchSource
 import com.dede.android_eggs.egg_stats.EggStatsRepository
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.util.applyIf
+import com.dede.android_eggs.views.main.compose.PrivacyPolicyGuard
 import com.dede.android_eggs.views.settings.compose.prefs.RetainInRecentsPrefUtil
 import com.dede.basic.Utils
+import com.dede.basic.checkSelfPermissions
 import com.dede.basic.provider.EasterEgg
+import com.dede.basic.provider.EggPrivacySpec
 import com.dede.basic.toast
 import com.dede.basic.uiHandler
 import java.lang.ref.WeakReference
@@ -74,10 +79,55 @@ object EggActionHelp {
         }
     }
 
+    /**
+     * Launches [egg] after applying its [EggPrivacySpec.consentPolicy]:
+     * - [EggPrivacySpec.ConsentPolicy.NONE]: launches directly.
+     * - [EggPrivacySpec.ConsentPolicy.PROMPT]: shows the welcome dialog if needed, then launches regardless.
+     * - [EggPrivacySpec.ConsentPolicy.REQUIRED]: requires consent via [privacyGuard] (or fails closed
+     *   when no UI guard is available and consent has not been granted).
+     */
     fun launchEgg(
         context: Context,
         egg: EasterEgg,
         source: EggLaunchSource = EggLaunchSource.OTHER,
+        privacyGuard: PrivacyPolicyGuard? = null,
+    ) {
+        val privacySpec = egg.providePrivacySpec()
+        when (privacySpec.consentPolicy) {
+            EggPrivacySpec.ConsentPolicy.NONE -> {
+                launchEggInternal(context, egg, source, privacySpec)
+            }
+
+            EggPrivacySpec.ConsentPolicy.PROMPT -> {
+                if (privacyGuard != null) {
+                    privacyGuard.promptIfNeeded {
+                        launchEggInternal(context, egg, source, privacySpec)
+                    }
+                    return
+                }
+                launchEggInternal(context, egg, source, privacySpec)
+            }
+
+            EggPrivacySpec.ConsentPolicy.REQUIRED -> {
+                if (privacyGuard != null) {
+                    privacyGuard.requireAgreed {
+                        launchEggInternal(context, egg, source, privacySpec)
+                    }
+                    return
+                }
+                if (!AppSettings.isPrivacyPolicyAgreed(context)) {
+                    return
+                }
+                launchEggInternal(context, egg, source, privacySpec)
+            }
+        }
+    }
+
+    private fun launchEggInternal(
+        context: Context,
+        egg: EasterEgg,
+        source: EggLaunchSource,
+        privacySpec: EggPrivacySpec,
     ) {
         val targetClass = egg.actionClass
         if (targetClass == null) {
@@ -85,6 +135,7 @@ object EggActionHelp {
                 NoEggAction.invoke(context)
             } else {
                 EggStatsRepository.from(context).recordPlayAsync(egg.id, source)
+                requestLaunchPermissionsIfNeeded(context, privacySpec)
             }
             return
         }
@@ -109,6 +160,26 @@ object EggActionHelp {
         context.startActivity(intent)
         // The full api level range is the play history identity, see EggPlayEvent.
         EggStatsRepository.from(context).recordPlayAsync(egg.id, source)
+        requestLaunchPermissionsIfNeeded(context, privacySpec)
+    }
+
+    /**
+     * Requests permissions marked [EggPrivacySpec.PermissionSpec.requestOnLaunch], always gated by
+     * [AppSettings.isPrivacyPolicyAgreed]. Direct system entry points (shortcuts, tiles, controls)
+     * bypass [launchEgg] and are guarded separately by `RequestNotificationPermissionAction` and
+     * in-egg checks.
+     */
+    private fun requestLaunchPermissionsIfNeeded(
+        context: Context,
+        privacySpec: EggPrivacySpec,
+    ) {
+        if (!AppSettings.isPrivacyPolicyAgreed(context)) {
+            return
+        }
+        val launchPermissions = privacySpec.applicablePermissions(launchOnly = true)
+        if (launchPermissions.isNotEmpty() && !context.checkSelfPermissions(*launchPermissions)) {
+            RequestPermissionActivity.launch(context, launchPermissions)
+        }
     }
 
     private fun findTaskWithTrim(context: Context, clazz: Class<out Activity>): AppTask? {
