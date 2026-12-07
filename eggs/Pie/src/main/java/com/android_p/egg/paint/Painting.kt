@@ -209,16 +209,16 @@ public class Painting : View, SpotFilter.Plotter {
     }
 
     private fun loadDevicePressureData() {
-        try {
-            val touchDataJson = Settings.System.getString(context.contentResolver, TOUCH_STATS)
-            val touchData = JSONObject(
-                    if (touchDataJson != null) touchDataJson else "{}")
-            if (touchData.has("min")) devicePressureMin = touchData.getDouble("min").toFloat()
-            if (touchData.has("max")) devicePressureMax = touchData.getDouble("max").toFloat()
-            if (devicePressureMin < 0) devicePressureMin = 0f
-            if (devicePressureMax < devicePressureMin) devicePressureMax = devicePressureMin + 1f
-        } catch (e: Exception) {
-        }
+//        try {
+//            val touchDataJson = Settings.System.getString(context.contentResolver, TOUCH_STATS)
+//            val touchData = JSONObject(
+//                    if (touchDataJson != null) touchDataJson else "{}")
+//            if (touchData.has("min")) devicePressureMin = touchData.getDouble("min").toFloat()
+//            if (touchData.has("max")) devicePressureMax = touchData.getDouble("max").toFloat()
+//            if (devicePressureMin < 0) devicePressureMin = 0f
+//            if (devicePressureMax < devicePressureMin) devicePressureMax = devicePressureMin + 1f
+//        } catch (e: Exception) {
+//        }
     }
 
     private fun adjustPressure(pressure: Float): Float {

@@ -7,8 +7,8 @@
         android:maxSdkVersion="28" />
 
     <!-- controls -->
-    <uses-permission android:name="android.permission.BIND_CONTROLS"
-        tools:ignore="ProtectedPermissions" />
+    <!--    <uses-permission android:name="android.permission.BIND_CONTROLS"-->
+    <!--        tools:ignore="ProtectedPermissions" />-->
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 

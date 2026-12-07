@@ -69,8 +69,9 @@ public class ComponentActivationActivity extends Activity {
             };
         } else {
             unlockSettingsKey = S_EGG_UNLOCK_SETTING;
-            unlockValue = Settings.System.getLong(context.getContentResolver(),
-                    unlockSettingsKey, 0);
+//            unlockValue = Settings.System.getLong(context.getContentResolver(),
+//                    unlockSettingsKey, 0);
+            unlockValue = 0;
             shouldReLock = true;
             cns = new ComponentName[]{
 //                    new ComponentName(context, NekoControlsService.class),

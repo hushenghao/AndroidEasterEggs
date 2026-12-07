@@ -66,6 +66,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.android_baklava.egg.landroid.MainActivity;
+import com.dede.basic.SpUtils;
 
 import java.util.Random;
 
@@ -169,6 +170,7 @@ public class PlatLogoActivity extends Activity {
             }
             return false;
         }
+
         RumblePack() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 mVibeMan = getSystemService(VibratorManager.class);
@@ -280,7 +282,7 @@ public class PlatLogoActivity extends Activity {
             }
             return true;
         }
-        return super.onKeyDown(keyCode,event);
+        return super.onKeyDown(keyCode, event);
     }
 
     @Override
@@ -289,7 +291,7 @@ public class PlatLogoActivity extends Activity {
             stopWarp();
             return true;
         }
-        return super.onKeyUp(keyCode,event);
+        return super.onKeyUp(keyCode, event);
     }
 
     private void startWarp() {
@@ -335,9 +337,12 @@ public class PlatLogoActivity extends Activity {
             if (shouldWriteSettings()) {
                 Log.v(TAG, "Saving egg locked=" + locked);
 //                syncTouchPressure();
-                Settings.System.putLong(cr,
+                SpUtils.putLong(this,
                         EGG_UNLOCK_SETTING,
                         locked ? 0 : System.currentTimeMillis());
+//                Settings.System.putLong(cr,
+//                        EGG_UNLOCK_SETTING,
+//                        locked ? 0 : System.currentTimeMillis());
             }
         } catch (RuntimeException e) {
             Log.e(TAG, "Can't write settings", e);
@@ -557,6 +562,7 @@ public class PlatLogoActivity extends Activity {
         }
 
         private static ColorSpace sSrgbExt;
+
         @RequiresApi(api = Build.VERSION_CODES.O)
         public static long packHdrColor(float value, float alpha) {
             if (sSrgbExt == null) {
