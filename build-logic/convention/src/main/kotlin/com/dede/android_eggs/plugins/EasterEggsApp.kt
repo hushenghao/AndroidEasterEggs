@@ -3,6 +3,7 @@ package com.dede.android_eggs.plugins
 import com.android.build.api.dsl.ApplicationExtension
 import com.dede.android_eggs.dls.android
 import com.dede.android_eggs.dls.keyprops
+import com.dede.android_eggs.tasks.CheckManifestPermissionsTask
 import com.dede.android_eggs.tasks.UpdateChangelogsTask
 import com.dede.android_eggs.tasks.UpdateModularizationGraphTask
 import org.gradle.api.Project
@@ -79,6 +80,7 @@ class EasterEggsApp : AbsConfigurablePlugin(
     private fun Project.registerTasks() {
         UpdateChangelogsTask.register(this)
         UpdateModularizationGraphTask.register(rootProject)
+        CheckManifestPermissionsTask.register(this)
     }
 
 
