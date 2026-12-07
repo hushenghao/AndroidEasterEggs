@@ -10,6 +10,12 @@
     <string name="label_beta">รับเบต้า</string>
     <string name="label_timeline">เส้นเวลา</string>
     <string name="label_privacy_policy">ความเป็นส่วนตัว</string>
+    <string name="label_revoke_privacy_policy">เพิกถอนความยินยอมนโยบายความเป็นส่วนตัว</string>
+    <string name="summary_revoke_privacy_policy">การเพิกถอนความยินยอมจะหยุดฟีเจอร์ที่ต้องใช้ความยินยอมชั่วคราว (เช่น ไอคอนรายการแอป เอฟเฟกต์ภาพของไอคอน และการตรวจสอบอัปเดต) และจะแสดงนโยบายความเป็นส่วนตัวอีกครั้งในการเปิดครั้งถัดไป</string>
+    <string name="action_revoke">เพิกถอน</string>
+    <string name="dialog_permission_required_title">ต้องได้รับสิทธิ์</string>
+    <string name="dialog_permission_required_message">ฟีเจอร์นี้ต้องได้รับสิทธิ์เพื่อดำเนินการต่อ โปรดอนุญาตเพื่อดำเนินการต่อ</string>
+    <string name="dialog_permission_denied_settings_message">สิทธิ์ถูกปฏิเสธ โปรดเปิดใช้งานในการตั้งค่าแอปเพื่อใช้ฟีเจอร์นี้</string>
     <string name="label_open_source_license">ใบอนุญาตโอเพนซอร์ส</string>
     <string name="label_wiki">วิกิ</string>
     <string name="label_license">ใบอนุญาต</string>

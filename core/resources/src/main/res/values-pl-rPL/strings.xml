@@ -10,6 +10,12 @@
     <string name="label_beta">Pobierz wersję beta</string>
     <string name="label_timeline">Oś czasu</string>
     <string name="label_privacy_policy">Polityka prywatności</string>
+    <string name="label_revoke_privacy_policy">Wycofaj zgodę na politykę prywatności</string>
+    <string name="summary_revoke_privacy_policy">Wycofanie zgody wstrzyma funkcje, które jej wymagają (takie jak ikony listy aplikacji, efekty wizualne ikon oraz sprawdzanie aktualizacji), a polityka prywatności zostanie wyświetlona ponownie przy następnym uruchomieniu.</string>
+    <string name="action_revoke">Wycofaj</string>
+    <string name="dialog_permission_required_title">Wymagane uprawnienie</string>
+    <string name="dialog_permission_required_message">Ta funkcja wymaga uprawnienia, aby kontynuować. Przyznaj je, aby przejść dalej.</string>
+    <string name="dialog_permission_denied_settings_message">Odmówiono uprawnienia. Włącz je w ustawieniach aplikacji, aby korzystać z tej funkcji.</string>
     <string name="label_open_source_license">Licencje Open Source</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licencja</string>

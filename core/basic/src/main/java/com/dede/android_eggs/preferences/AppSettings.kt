@@ -109,6 +109,10 @@ object AppSettings {
 
     val privacyPolicyAgreed = PrefKey.boolean("key_welcome_status", false)
 
+    fun isPrivacyPolicyAgreed(context: Context): Boolean {
+        return privacyPolicyAgreed.get(context)
+    }
+
     // Internal bookkeeping ---------------------------------------------------
 
     val animatorDisabledDialogDontShowAgain =

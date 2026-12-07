@@ -10,6 +10,12 @@
     <string name="label_beta">Tải xuống bản thử nghiệm</string>
     <string name="label_timeline">Mốc thời gian</string>
     <string name="label_privacy_policy">Chính sách bảo mật</string>
+    <string name="label_revoke_privacy_policy">Thu hồi sự đồng ý chính sách quyền riêng tư</string>
+    <string name="summary_revoke_privacy_policy">Việc thu hồi sẽ tạm dừng các tính năng cần sự đồng ý (như biểu tượng danh sách ứng dụng, hiệu ứng hình ảnh biểu tượng và kiểm tra cập nhật), và chính sách quyền riêng tư sẽ hiển thị lại ở lần mở tiếp theo.</string>
+    <string name="action_revoke">Thu hồi</string>
+    <string name="dialog_permission_required_title">Cần cấp quyền</string>
+    <string name="dialog_permission_required_message">Tính năng này cần được cấp quyền để tiếp tục. Vui lòng cấp quyền để tiếp tục.</string>
+    <string name="dialog_permission_denied_settings_message">Quyền đã bị từ chối. Vui lòng bật quyền này trong cài đặt ứng dụng để sử dụng tính năng này.</string>
     <string name="label_open_source_license">Giấy phép mã nguồn mở</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Giấy phép</string>

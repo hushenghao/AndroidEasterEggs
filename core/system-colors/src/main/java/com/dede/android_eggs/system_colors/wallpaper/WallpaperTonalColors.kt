@@ -8,9 +8,11 @@ import android.os.Looper
 import android.util.Log
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.system_colors.SystemTonalColors
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Wallpaper seeded tonal palette service, initialized once during app startup on
@@ -40,12 +42,16 @@ object WallpaperTonalColors {
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
-    private val listeners = CopyOnWriteArrayList<(Int) -> Unit>()
+    private val listeners = CopyOnWriteArrayList<(Int?) -> Unit>()
+    private val initialized = AtomicBoolean(false)
+
+    @Volatile
+    private var unregisterWallpaperListener: (() -> Unit)? = null
 
     @Volatile
     private var seedColor: Int = 0
 
-    /** Called once during app startup by [com.dede.android_eggs.system_colors.SystemColorsInitializer], the colors resolve in background. */
+    /** Called once during app startup by [com.dede.android_eggs.system_colors.SystemColorsInitializer], or after privacy policy agreement. */
     fun initialize(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1
             || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -53,11 +59,33 @@ object WallpaperTonalColors {
             // API 23-26 has no WallpaperColors API, API 31+ uses the framework colors.
             return
         }
+        if (!AppSettings.isPrivacyPolicyAgreed(context)) {
+            return
+        }
+        if (!initialized.compareAndSet(false, true)) {
+            return
+        }
         val appContext = context.applicationContext
         executor.execute { fetchAndPush(appContext) }
-        registerSystemColorsListener(appContext) { which ->
+        unregisterWallpaperListener = registerSystemColorsListener(appContext) { which ->
             if (which and WallpaperManager.FLAG_SYSTEM != 0) {
                 executor.execute { fetchAndPush(appContext) }
+            }
+        }
+    }
+
+    /** Stops listening for wallpaper changes and clears the cached wallpaper seed color. */
+    fun reset(context: Context) {
+        if (!initialized.compareAndSet(true, false)) {
+            return
+        }
+        unregisterWallpaperListener?.invoke()
+        unregisterWallpaperListener = null
+        seedColor = 0
+        SystemTonalColors.syncWithSettings(context.applicationContext)
+        mainHandler.post {
+            for (listener in listeners) {
+                listener(null)
             }
         }
     }
@@ -66,16 +94,22 @@ object WallpaperTonalColors {
     fun getSeedColor(): Int? = seedColor.takeIf { it != 0 }
 
     /** Listen for the wallpaper seed color updates, callbacks on the main thread. */
-    fun addSeedColorListener(listener: (Int) -> Unit): () -> Unit {
+    fun addSeedColorListener(listener: (Int?) -> Unit): () -> Unit {
         listeners += listener
         return { listeners.remove(listener) }
     }
 
     @RequiresApi(Build.VERSION_CODES.O_MR1)
     private fun fetchAndPush(context: Context) {
+        if (!initialized.get()) {
+            return
+        }
         // IPC call, slow on the first query, must not be called from the UI thread
         val colors = WallpaperManager.getInstance(context)
             .getWallpaperColors(WallpaperManager.FLAG_SYSTEM) ?: return
+        if (!initialized.get()) {
+            return
+        }
         val color = colors.primaryColor.toArgb()
         seedColor = color
         // Keep the seed for a later switch to the dynamic source, and sync the
@@ -89,16 +123,19 @@ object WallpaperTonalColors {
         }
     }
 
-    /** Process scoped listener, lives as long as the app process. */
+    /** Process scoped listener, lives until [reset] is called. */
     @RequiresApi(Build.VERSION_CODES.O_MR1)
     private fun registerSystemColorsListener(
         context: Context,
         onColorsChanged: (Int) -> Unit,
-    ) {
+    ): () -> Unit {
         val manager = WallpaperManager.getInstance(context)
         val listener = WallpaperManager.OnColorsChangedListener { _, which ->
             onColorsChanged(which)
         }
         manager.addOnColorsChangedListener(listener, mainHandler)
+        return {
+            manager.removeOnColorsChangedListener(listener)
+        }
     }
 }

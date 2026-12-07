@@ -10,6 +10,12 @@
     <string name="label_beta">Λήψη δοκιμαστικής έκδοσης</string>
     <string name="label_timeline">Χρονοδιάγραμμα Λειτουργικών Συστημάτων</string>
     <string name="label_privacy_policy">Πολιτική Απορρήτου</string>
+    <string name="label_revoke_privacy_policy">Ανάκληση συγκατάθεσης πολιτικής απορρήτου</string>
+    <string name="summary_revoke_privacy_policy">Η ανάκληση της συγκατάθεσης παγώνει λειτουργίες που την απαιτούν (όπως εικονίδια λίστας εφαρμογών, οπτικά εφέ εικονιδίων και έλεγχο ενημερώσεων), και η πολιτική απορρήτου θα εμφανιστεί ξανά στην επόμενη εκκίνηση.</string>
+    <string name="action_revoke">Ανάκληση</string>
+    <string name="dialog_permission_required_title">Απαιτείται άδεια</string>
+    <string name="dialog_permission_required_message">Αυτή η λειτουργία απαιτεί άδεια για να συνεχίσει. Παρακαλούμε παραχωρήστε την για να προχωρήσετε.</string>
+    <string name="dialog_permission_denied_settings_message">Η άδεια απορρίφθηκε. Ενεργοποιήστε την στις ρυθμίσεις εφαρμογής για να χρησιμοποιήσετε αυτήν τη λειτουργία.</string>
     <string name="label_open_source_license">Άδεια Ανοικτού κώδικα</string>
     <string name="label_wiki">Βικιπαίδεια</string>
     <string name="label_license">Άδεια</string>

@@ -10,6 +10,12 @@
     <string name="label_beta">Shkarko beta</string>
     <string name="label_timeline">Afati kohor</string>
     <string name="label_privacy_policy">Politika e privatësisë</string>
+    <string name="label_revoke_privacy_policy">Revoko pëlqimin për privatësinë</string>
+    <string name="summary_revoke_privacy_policy">Revokimi i pëlqimit pezullon veçoritë që e kërkojnë atë (si ikonat e listës së aplikacioneve, efektet vizuale të ikonave dhe kontrollet për përditësime), dhe politika e privatësisë do të shfaqet sërish në nisjen tjetër.</string>
+    <string name="action_revoke">Revoko</string>
+    <string name="dialog_permission_required_title">Kërkohet leje</string>
+    <string name="dialog_permission_required_message">Kjo veçori kërkon leje për të vazhduar. Ju lutemi jepeni atë për të vazhduar.</string>
+    <string name="dialog_permission_denied_settings_message">Leja u refuzua. Aktivizojeni në cilësimet e aplikacionit për të përdorur këtë veçori.</string>
     <string name="label_open_source_license">Licenca me kod të hapur</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licenca</string>

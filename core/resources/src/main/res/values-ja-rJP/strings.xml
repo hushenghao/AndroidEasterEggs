@@ -10,6 +10,12 @@
     <string name="label_beta">ベータ版を入手</string>
     <string name="label_timeline">OSの歴史</string>
     <string name="label_privacy_policy">プライバシー</string>
+    <string name="label_revoke_privacy_policy">プライバシーポリシーの同意を取り消す</string>
+    <string name="summary_revoke_privacy_policy">同意を取り消すと、同意が必要な機能（アプリ一覧アイコン、アイコンの視覚効果、更新確認など）が一時停止され、次回起動時にプライバシーポリシーが再度表示されます。</string>
+    <string name="action_revoke">取り消す</string>
+    <string name="dialog_permission_required_title">権限が必要です</string>
+    <string name="dialog_permission_required_message">この機能を続行するには権限が必要です。続行するには許可してください。</string>
+    <string name="dialog_permission_denied_settings_message">権限が拒否されました。この機能を使用するには、アプリの設定で有効にしてください。</string>
     <string name="label_open_source_license">オープンソースライセンス</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">ライセンス</string>

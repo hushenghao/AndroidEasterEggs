@@ -81,7 +81,6 @@ androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
 androidx-compose-material3-adaptive = { module = "androidx.compose.material3.adaptive:adaptive" }
 androidx-compose-material-icons = { module = "androidx.compose.material:material-icons-extended" }
 google-accompanist-drawablepainter = { module = "com.google.accompanist:accompanist-drawablepainter", version.ref = "accompanist" }
-google-accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
 # Preview support
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
@@ -105,7 +104,6 @@ squircle-shape = "com.stoyanvuchev:squircle-shape:5.4.0"
 haze-blur = { module = "dev.chrisbanes.haze:haze-blur-materials", version.ref = "haze-blur" }
 squareup-okio = { module = "com.squareup.okio:okio", version = "3.18.2" }
 squareup-leakcanary = "com.squareup.leakcanary:leakcanary-android-startup:2.14"
-squareup-curtains = "com.squareup.curtains:curtains:1.2.5"
 nanohttpd = "org.nanohttpd:nanohttpd:2.3.1"
 
 google-play-review = "com.google.android.play:review-ktx:2.0.2"

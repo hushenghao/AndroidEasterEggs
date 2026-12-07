@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -25,16 +26,18 @@ import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.R
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefBoolState
+import com.dede.android_eggs.system_colors.wallpaper.WallpaperTonalColors
 import com.dede.android_eggs.views.settings.compose.prefs.SnapshotCarousel
 import com.dede.android_eggs.resources.R as StringsR
 
 fun isAgreedPrivacyPolicy(context: Context): Boolean {
-    return AppSettings.privacyPolicyAgreed.get(context)
+    return AppSettings.isPrivacyPolicyAgreed(context)
 }
 
 @Preview
 @Composable
 fun WelcomeDialog(onDismiss: () -> Unit = {}) {
+    val context = LocalContext.current
     var privacyPolicyAgreed by rememberPrefBoolState(AppSettings.privacyPolicyAgreed)
     val uriHandler = LocalUriHandler.current
     val privacyUrl = stringResource(R.string.url_privacy)
@@ -75,6 +78,7 @@ fun WelcomeDialog(onDismiss: () -> Unit = {}) {
         confirmButton = {
             TextButton(onClick = {
                 privacyPolicyAgreed = true
+                WallpaperTonalColors.initialize(context)
                 konfettiController.trigger()
                 onDismiss()
             }) {

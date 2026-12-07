@@ -10,6 +10,12 @@
     <string name="label_beta">Descarregar Beta</string>
     <string name="label_timeline">Cronologia</string>
     <string name="label_privacy_policy">Política de Privacidade</string>
+    <string name="label_revoke_privacy_policy">Revogar consentimento de privacidade</string>
+    <string name="summary_revoke_privacy_policy">A revogação do consentimento suspende as funcionalidades que o exigem (como ícones da lista de aplicações, efeitos visuais de ícones e verificação de atualizações), e a política de privacidade voltará a ser apresentada na próxima abertura.</string>
+    <string name="action_revoke">Revogar</string>
+    <string name="dialog_permission_required_title">Permissão necessária</string>
+    <string name="dialog_permission_required_message">Esta funcionalidade requer permissão para continuar. Conceda-a para prosseguir.</string>
+    <string name="dialog_permission_denied_settings_message">A permissão foi recusada. Ative-a nas definições da aplicação para utilizar esta funcionalidade.</string>
     <string name="label_open_source_license">Licença de código aberto</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licença</string>

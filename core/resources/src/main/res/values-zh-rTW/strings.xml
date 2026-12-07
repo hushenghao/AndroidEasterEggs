@@ -10,6 +10,12 @@
     <string name="label_beta">下載 Beta 版</string>
     <string name="label_timeline">時間線</string>
     <string name="label_privacy_policy">隱私權政策</string>
+    <string name="label_revoke_privacy_policy">撤銷隱私權政策授權</string>
+    <string name="summary_revoke_privacy_policy">撤銷後，需要隱私授權的功能（如應用程式清單圖示、圖示視覺效果與檢查更新）將暫停使用，下次啟動時將重新提示隱私權政策。</string>
+    <string name="action_revoke">撤銷</string>
+    <string name="dialog_permission_required_title">需要權限</string>
+    <string name="dialog_permission_required_message">此功能需要相應權限才能繼續使用，請授予權限後重試。</string>
+    <string name="dialog_permission_denied_settings_message">權限已被拒絕，請前往應用程式設定中手動開啟權限後再使用此功能。</string>
     <string name="label_open_source_license">開放原始碼授權</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">授權</string>

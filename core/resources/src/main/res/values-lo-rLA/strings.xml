@@ -10,6 +10,12 @@
     <string name="label_beta">ຮັບເບຕ້າ</string>
     <string name="label_timeline">ທາມລາຍ</string>
     <string name="label_privacy_policy">ຄວາມເປັນສ່ວນຕົວ</string>
+    <string name="label_revoke_privacy_policy">ຖອນການຍິນຍອມນະໂຍບາຍຄວາມເປັນສ່ວນຕົວ</string>
+    <string name="summary_revoke_privacy_policy">ການຖອນການຍິນຍອມຈະຢຸດຊົ່ວຄາວຄຸນສົມບັດທີ່ຕ້ອງການມັນ (ເຊັ່ນ: ໄອຄອນລາຍການແອັບ, ເອັບເຟັກພາບຂອງໄອຄອນ ແລະ ການກວດສອບການອັບເດດ), ແລະ ນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຈະສະແດງອີກຄັ້ງໃນການເປີດຄັ້ງຕໍ່ໄປ.</string>
+    <string name="action_revoke">ຖອນ</string>
+    <string name="dialog_permission_required_title">ຕ້ອງການສິດ</string>
+    <string name="dialog_permission_required_message">ຄຸນສົມບັດນີ້ຕ້ອງການສິດເພື່ອດຳເນີນການຕໍ່. ກະລຸນາອະນຸຍາດເພື່ອດຳເນີນການຕໍ່.</string>
+    <string name="dialog_permission_denied_settings_message">ສິດຖືກປະຕິເສດ. ກະລຸນາເປີດໃຊ້ມັນໃນການຕັ້ງຄ່າແອັບເພື່ອໃຊ້ຄຸນສົມບັດນີ້.</string>
     <string name="label_open_source_license">ໃບອະນຸຍາດໂອເພນຊອສ</string>
     <string name="label_wiki">ວິກິ</string>
     <string name="label_license">ໃບອະນຸຍາດ</string>

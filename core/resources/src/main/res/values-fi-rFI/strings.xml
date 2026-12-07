@@ -10,6 +10,12 @@
     <string name="label_beta">Hanki Beta</string>
     <string name="label_timeline">Aikajana</string>
     <string name="label_privacy_policy">Yksityisyys</string>
+    <string name="label_revoke_privacy_policy">Peruuta tietosuojakäytännön suostumus</string>
+    <string name="summary_revoke_privacy_policy">Suostumuksen peruuttaminen keskeyttää sitä vaativat ominaisuudet (kuten sovellusluettelon kuvakkeet, kuvakkeiden visuaaliset tehosteet ja päivitysten tarkistuksen), ja tietosuojakäytäntö näytetään uudelleen seuraavassa käynnistyksessä.</string>
+    <string name="action_revoke">Peruuta</string>
+    <string name="dialog_permission_required_title">Käyttöoikeus vaaditaan</string>
+    <string name="dialog_permission_required_message">Tämä ominaisuus vaatii käyttöoikeuden jatkaakseen. Myönnä se jatkaaksesi.</string>
+    <string name="dialog_permission_denied_settings_message">Käyttöoikeus evättiin. Ota se käyttöön sovelluksen asetuksista käyttääksesi tätä ominaisuutta.</string>
     <string name="label_open_source_license">Avoimen lähdekoodin lisenssi</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Lisenssi</string>

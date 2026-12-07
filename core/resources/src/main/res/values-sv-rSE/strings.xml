@@ -10,6 +10,12 @@
     <string name="label_beta">Skaffa Beta</string>
     <string name="label_timeline">Tidslinje</string>
     <string name="label_privacy_policy">Sekretess</string>
+    <string name="label_revoke_privacy_policy">Återkalla samtycke till integritetspolicy</string>
+    <string name="summary_revoke_privacy_policy">Att återkalla samtycket pausar funktioner som kräver det (som ikoner från applistan, visuella ikoneffekter och uppdateringskontroller), och integritetspolicyn visas igen vid nästa start.</string>
+    <string name="action_revoke">Återkalla</string>
+    <string name="dialog_permission_required_title">Behörighet krävs</string>
+    <string name="dialog_permission_required_message">Den här funktionen kräver behörighet för att fortsätta. Bevilja den för att gå vidare.</string>
+    <string name="dialog_permission_denied_settings_message">Behörigheten nekades. Aktivera den i appinställningarna för att använda den här funktionen.</string>
     <string name="label_open_source_license">Licens för öppen källkod</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licens</string>

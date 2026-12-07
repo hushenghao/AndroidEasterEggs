@@ -10,6 +10,12 @@
     <string name="label_beta">베타 참여하기</string>
     <string name="label_timeline">안드로이드의 역사</string>
     <string name="label_privacy_policy">개인정보 처리방침</string>
+    <string name="label_revoke_privacy_policy">개인정보 처리방침 동의 철회</string>
+    <string name="summary_revoke_privacy_policy">동의를 철회하면 동의가 필요한 기능(앱 목록 아이콘, 아이콘 시각 효과, 업데이트 확인 등)이 일시 중지되며, 다음 실행 시 개인정보 처리방침이 다시 표시됩니다.</string>
+    <string name="action_revoke">철회</string>
+    <string name="dialog_permission_required_title">권한 필요</string>
+    <string name="dialog_permission_required_message">이 기능을 계속하려면 권한이 필요합니다. 진행하려면 권한을 허용하세요.</string>
+    <string name="dialog_permission_denied_settings_message">권한이 거부되었습니다. 이 기능을 사용하려면 앱 설정에서 권한을 활성화하세요.</string>
     <string name="label_open_source_license">오픈 소스 라이선스</string>
     <string name="label_wiki">위키</string>
     <string name="label_license">라이선스</string>

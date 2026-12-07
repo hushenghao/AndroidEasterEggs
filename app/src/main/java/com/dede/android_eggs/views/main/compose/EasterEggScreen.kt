@@ -105,9 +105,10 @@ fun EasterEggScreen(
         val lifecycleOwner = LocalLifecycleOwner.current
         val iconVisualEffectsEnabled =
             rememberPrefValue(AppSettings.iconVisualEffects) == SettingPrefUtil.ON
-        DisposableEffect(iconVisualEffectsEnabled) {
+        val privacyPolicyAgreed = rememberPrefValue(AppSettings.privacyPolicyAgreed)
+        DisposableEffect(iconVisualEffectsEnabled, privacyPolicyAgreed) {
             var orientationAngleSensor: OrientationAngleSensor? = null
-            if (iconVisualEffectsEnabled) {
+            if (iconVisualEffectsEnabled && privacyPolicyAgreed) {
                 orientationAngleSensor = OrientationAngleSensor(
                     context, lifecycleOwner, logoSensor
                 )

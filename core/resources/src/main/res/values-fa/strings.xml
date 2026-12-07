@@ -10,6 +10,12 @@
     <string name="label_beta">دانلود نسخه بتا</string>
     <string name="label_timeline">خط زمانی</string>
     <string name="label_privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="label_revoke_privacy_policy">لغو رضایت سیاست حفظ حریم خصوصی</string>
+    <string name="summary_revoke_privacy_policy">لغو رضایت، قابلیت‌های نیازمند آن (مانند آیکون‌های فهرست برنامه‌ها، جلوه‌های بصری آیکون و بررسی به‌روزرسانی‌ها) را متوقف می‌کند و سیاست حفظ حریم خصوصی در اجرای بعدی دوباره نمایش داده می‌شود.</string>
+    <string name="action_revoke">لغو</string>
+    <string name="dialog_permission_required_title">مجوز لازم است</string>
+    <string name="dialog_permission_required_message">این قابلیت برای ادامه به مجوز نیاز دارد. لطفاً برای ادامه آن را اعطا کنید.</string>
+    <string name="dialog_permission_denied_settings_message">مجوز رد شد. لطفاً برای استفاده از این قابلیت آن را در تنظیمات برنامه فعال کنید.</string>
     <string name="label_open_source_license">مجوز متن‌باز</string>
     <string name="label_wiki">ویکی</string>
     <string name="label_license">مجوز</string>

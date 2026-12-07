@@ -10,6 +10,12 @@
     <string name="label_beta">Descarcă versiunea beta</string>
     <string name="label_timeline">Cronologie</string>
     <string name="label_privacy_policy">Politica de confidențialitate</string>
+    <string name="label_revoke_privacy_policy">Retrage consimțământul de confidențialitate</string>
+    <string name="summary_revoke_privacy_policy">Retragerea consimțământului suspendă funcțiile care îl necesită (cum ar fi pictogramele din lista de aplicații, efectele vizuale ale pictogramelor și verificarea actualizărilor), iar politica de confidențialitate va fi afișată din nou la următoarea pornire.</string>
+    <string name="action_revoke">Retrage</string>
+    <string name="dialog_permission_required_title">Permisiune necesară</string>
+    <string name="dialog_permission_required_message">Această funcție necesită permisiune pentru a continua. Acordați-o pentru a merge mai departe.</string>
+    <string name="dialog_permission_denied_settings_message">Permisiunea a fost refuzată. Activați-o în setările aplicației pentru a utiliza această funcție.</string>
     <string name="label_open_source_license">Licențe open source</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licență</string>

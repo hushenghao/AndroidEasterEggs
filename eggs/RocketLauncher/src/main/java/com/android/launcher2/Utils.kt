@@ -10,6 +10,7 @@ import androidx.annotation.WorkerThread
 import com.android.launcher2.RocketLauncherPrefUtil.VALUE_ALL_APP_ICONS
 import com.android.launcher2.RocketLauncherPrefUtil.VALUE_ALL_ICONS
 import com.android.launcher2.RocketLauncherPrefUtil.VALUE_EASTER_EGG_ICONS
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.requireDrawable
 import dagger.hilt.android.EntryPointAccessors
@@ -20,7 +21,15 @@ internal object Utils {
     @WorkerThread
     fun getComponentNameDrawableIcons(context: Context): HashMap<ComponentName, Drawable> {
         val sourceValue = RocketLauncherPrefUtil.getCurrentIconsSourceValue(context)
-        return getComponentNameDrawableIconsBySourceValue(context, sourceValue)
+        val effectiveSourceValue = if (
+            sourceValue != VALUE_EASTER_EGG_ICONS &&
+            !AppSettings.isPrivacyPolicyAgreed(context)
+        ) {
+            VALUE_EASTER_EGG_ICONS
+        } else {
+            sourceValue
+        }
+        return getComponentNameDrawableIconsBySourceValue(context, effectiveSourceValue)
     }
 
     private fun getComponentNameDrawableIconsBySourceValue(

@@ -10,6 +10,12 @@
     <string name="label_beta">বেটা ভার্সন ডাউনলোড করুন</string>
     <string name="label_timeline">সময়রেখা</string>
     <string name="label_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="label_revoke_privacy_policy">গোপনীয়তা নীতির সম্মতি প্রত্যাহার করুন</string>
+    <string name="summary_revoke_privacy_policy">সম্মতি প্রত্যাহার করলে এর প্রয়োজন এমন বৈশিষ্ট্যগুলি (যেমন অ্যাপ তালিকার আইকন, আইকনের ভিজ্যুয়াল ইফেক্ট এবং আপডেট যাচাই) সাময়িকভাবে বন্ধ হবে এবং পরবর্তী চালনায় গোপনীয়তা নীতি পুনরায় দেখানো হবে।</string>
+    <string name="action_revoke">প্রত্যাহার</string>
+    <string name="dialog_permission_required_title">অনুমতি প্রয়োজন</string>
+    <string name="dialog_permission_required_message">চালিয়ে যেতে এই বৈশিষ্ট্যটির অনুমতি প্রয়োজন। এগিয়ে যেতে অনুগ্রহ করে অনুমতি দিন।</string>
+    <string name="dialog_permission_denied_settings_message">অনুমতি প্রত্যাখ্যান করা হয়েছে। এই বৈশিষ্ট্যটি ব্যবহার করতে অনুগ্রহ করে অ্যাপ সেটিংস থেকে এটি চালু করুন।</string>
     <string name="label_open_source_license">ওপেন সোর্স লাইসেন্স</string>
     <string name="label_wiki">উইকি</string>
     <string name="label_license">লাইসেন্স</string>

@@ -35,6 +35,7 @@ import com.dede.android_eggs.settings_ui.basic.ExpandOptionsPref
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.RadioOption
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
+import com.dede.android_eggs.views.main.compose.rememberPrivacyPolicyGuard
 import com.dede.android_eggs.resources.R as StringR
 
 fun launchRocketLauncher(context: Context) {
@@ -51,6 +52,17 @@ fun RocketLauncherPref() {
     val expandFocusRequester = remember { FocusRequester() }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var currentIconsValue by rememberPrefIntState(AppSettings.rocketLauncherIconsSource)
+    val privacyGuard = rememberPrivacyPolicyGuard()
+
+    val onIconsSourceSelect: (Int) -> Unit = { selectedValue ->
+        if (selectedValue == RocketLauncherPrefUtil.VALUE_EASTER_EGG_ICONS) {
+            currentIconsValue = selectedValue
+        } else {
+            privacyGuard.requireAgreed {
+                currentIconsValue = selectedValue
+            }
+        }
+    }
     ExpandOptionsPref(
         modifier = Modifier
             .focusRequester(cardFocusRequester)
@@ -89,7 +101,7 @@ fun RocketLauncherPref() {
             shape = OptionShapes.firstShape(),
             value = RocketLauncherPrefUtil.VALUE_EASTER_EGG_ICONS,
             currentValue = currentIconsValue,
-            onOptionClick = { currentIconsValue = it }
+            onOptionClick = onIconsSourceSelect
         )
         RadioOption(
             leadingIcon = imageVectorIconBlock(imageVector = Icons.Rounded.Apps),
@@ -97,15 +109,16 @@ fun RocketLauncherPref() {
             value = RocketLauncherPrefUtil.VALUE_ALL_APP_ICONS,
             desc = stringResource(StringR.string.rocket_launcher_query_all_app_desc),
             currentValue = currentIconsValue,
-            onOptionClick = { currentIconsValue = it }
+            onOptionClick = onIconsSourceSelect
         )
         RadioOption(
             leadingIcon = imageVectorIconBlock(imageVector = Icons.AutoMirrored.Rounded.CallMerge),
             title = stringResource(StringR.string.rocket_launcher_all_icons),
             shape = OptionShapes.lastShape(),
             value = RocketLauncherPrefUtil.VALUE_ALL_ICONS,
+            desc = stringResource(StringR.string.rocket_launcher_query_all_app_desc),
             currentValue = currentIconsValue,
-            onOptionClick = { currentIconsValue = it }
+            onOptionClick = onIconsSourceSelect
         )
     }
 }

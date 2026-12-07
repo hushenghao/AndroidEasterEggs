@@ -10,6 +10,12 @@
     <string name="label_beta">Kumuha ng Beta</string>
     <string name="label_timeline">Timeline</string>
     <string name="label_privacy_policy">Pagkapribado</string>
+    <string name="label_revoke_privacy_policy">Bawiin ang pahintulot sa patakaran sa privacy</string>
+    <string name="summary_revoke_privacy_policy">Ang pagbawi ng pahintulot ay pansamantalang ihihinto ang mga feature na nangangailangan nito (tulad ng mga icon ng listahan ng app, mga visual effect ng icon, at pagsusuri ng update), at ipapakita muli ang patakaran sa privacy sa susunod na pagbukas.</string>
+    <string name="action_revoke">Bawiin</string>
+    <string name="dialog_permission_required_title">Kinakailangan ang pahintulot</string>
+    <string name="dialog_permission_required_message">Kailangan ng feature na ito ng pahintulot upang magpatuloy. Pakibigay ito upang magpatuloy.</string>
+    <string name="dialog_permission_denied_settings_message">Tinanggihan ang pahintulot. Paki-enable ito sa mga setting ng app upang magamit ang feature na ito.</string>
     <string name="label_open_source_license">Lisyensyang open source</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Lisensya</string>

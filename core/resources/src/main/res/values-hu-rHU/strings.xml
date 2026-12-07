@@ -10,6 +10,12 @@
     <string name="label_beta">Szerezze be a Bétát</string>
     <string name="label_timeline">Idővonal</string>
     <string name="label_privacy_policy">Magánélet</string>
+    <string name="label_revoke_privacy_policy">Adatvédelmi hozzájárulás visszavonása</string>
+    <string name="summary_revoke_privacy_policy">A hozzájárulás visszavonása szünetelteti az azt igénylő funkciókat (például az alkalmazáslista ikonjait, az ikonok vizuális effektjeit és a frissítések ellenőrzését), és a következő indításkor az adatvédelmi irányelvek újra megjelennek.</string>
+    <string name="action_revoke">Visszavonás</string>
+    <string name="dialog_permission_required_title">Engedély szükséges</string>
+    <string name="dialog_permission_required_message">Ehhez a funkcióhoz engedély szükséges a folytatáshoz. Kérjük, adja meg a továbblépéshez.</string>
+    <string name="dialog_permission_denied_settings_message">Az engedélyt elutasították. Kérjük, engedélyezze az alkalmazás beállításaiban a funkció használatához.</string>
     <string name="label_open_source_license">Nyílt forráskódú licenc</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Engedély</string>

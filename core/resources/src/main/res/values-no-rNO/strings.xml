@@ -10,6 +10,12 @@
     <string name="label_beta">Få Beta</string>
     <string name="label_timeline">Tidslinje</string>
     <string name="label_privacy_policy">Personvern</string>
+    <string name="label_revoke_privacy_policy">Trekk tilbake samtykke til personvern</string>
+    <string name="summary_revoke_privacy_policy">Tilbaketrekking av samtykke setter funksjoner som krever det på pause (som ikoner fra applisten, visuelle ikoneffekter og oppdateringssøk), og personvernerklæringen vises på nytt ved neste oppstart.</string>
+    <string name="action_revoke">Trekk tilbake</string>
+    <string name="dialog_permission_required_title">Tillatelse kreves</string>
+    <string name="dialog_permission_required_message">Denne funksjonen krever tillatelse for å fortsette. Gi tillatelse for å gå videre.</string>
+    <string name="dialog_permission_denied_settings_message">Tillatelse ble avslått. Aktiver den i appinnstillingene for å bruke denne funksjonen.</string>
     <string name="label_open_source_license">Åpen kildekode-lisens</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Lisens</string>

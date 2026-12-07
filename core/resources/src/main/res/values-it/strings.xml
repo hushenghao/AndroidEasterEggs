@@ -10,6 +10,12 @@
     <string name="label_beta">Ottieni versione Beta</string>
     <string name="label_timeline">Cronologia</string>
     <string name="label_privacy_policy">Privacy</string>
+    <string name="label_revoke_privacy_policy">Revoca consenso alla privacy</string>
+    <string name="summary_revoke_privacy_policy">La revoca del consenso sospende le funzionalità che lo richiedono (come le icone dell\'elenco app, gli effetti visivi delle icone e il controllo degli aggiornamenti) e l\'informativa sulla privacy verrà mostrata di nuovo al prossimo avvio.</string>
+    <string name="action_revoke">Revoca</string>
+    <string name="dialog_permission_required_title">Autorizzazione richiesta</string>
+    <string name="dialog_permission_required_message">Questa funzione richiede un\'autorizzazione per continuare. Concedila per procedere.</string>
+    <string name="dialog_permission_denied_settings_message">Autorizzazione negata. Abilitala nelle impostazioni dell\'app per utilizzare questa funzione.</string>
     <string name="label_open_source_license">Licenza open source</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licenza</string>

@@ -1,7 +1,6 @@
 @file:OptIn(
     ExperimentalMaterial3Api::class,
     ExperimentalFoundationApi::class,
-    ExperimentalPermissionsApi::class,
 )
 
 package com.dede.android_eggs.cat_editor.gallery
@@ -83,8 +82,8 @@ import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.cat_editor.R
 import com.dede.android_eggs.cat_editor.editor.rememberCatPainter
 import com.dede.android_eggs.cat_editor.editor.renderToBitmap
-import com.dede.android_eggs.cat_editor.util.rememberMultiplePermissionsStateCompat
 import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.rememberPermissionRequester
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
 import com.dede.android_eggs.navigation.LocalResultStore
@@ -92,7 +91,6 @@ import com.dede.android_eggs.ui.composes.icons.rounded.Cat
 import com.dede.basic.copy
 import com.dede.basic.toast
 import com.dede.basic.utils.ShareCatUtils
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -527,7 +525,6 @@ private fun rememberShareGalleryCatAction(): (NekoGalleryCat) -> Unit {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var isSharing by remember { mutableStateOf(false) }
-    var pendingCat by remember { mutableStateOf<NekoGalleryCat?>(null) }
 
     fun executeShare(item: NekoGalleryCat) {
         if (isSharing) {
@@ -551,30 +548,15 @@ private fun rememberShareGalleryCatAction(): (NekoGalleryCat) -> Unit {
         }
     }
 
-    val storagePermissionState = rememberMultiplePermissionsStateCompat(
+    val permissionRequester = rememberPermissionRequester(
         permissions = ShareCatUtils.storagePermissions,
         isNotRequire = ShareCatUtils.isNotRequireStoragePermissions,
-        onPermissionsResult = { result ->
-            val target = pendingCat
-            pendingCat = null
-            if (target != null && result.all { it.value }) {
-                executeShare(target)
-            } else if (target != null) {
-                context.toast("🚫")
-            }
-        },
+        onDenied = { context.toast("🚫") },
     )
 
     return { item ->
         if (!isSharing) {
-            when {
-                storagePermissionState.allPermissionsGranted -> executeShare(item)
-                storagePermissionState.shouldShowRationale -> context.toast("🚫")
-                else -> {
-                    pendingCat = item
-                    storagePermissionState.launchMultiplePermissionRequest()
-                }
-            }
+            permissionRequester.request { executeShare(item) }
         }
     }
 }

@@ -12,6 +12,12 @@
     <string name="label_beta">Download beta</string>
     <string name="label_timeline">Timeline</string>
     <string name="label_privacy_policy">Privacy policy</string>
+    <string name="label_revoke_privacy_policy">Revoke privacy policy consent</string>
+    <string name="summary_revoke_privacy_policy">Revoking consent pauses features that require it (such as app list icons, icon visual effects, and update checks), and the privacy policy will be shown again on next launch.</string>
+    <string name="action_revoke">Revoke</string>
+    <string name="dialog_permission_required_title">Permission required</string>
+    <string name="dialog_permission_required_message">This feature requires permission to continue. Please grant it to proceed.</string>
+    <string name="dialog_permission_denied_settings_message">Permission was denied. Please enable it in app settings to use this feature.</string>
     <string name="label_open_source_license">Open source license</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">License</string>

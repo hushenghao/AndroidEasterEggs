@@ -20,7 +20,9 @@ fun rememberWallpaperSeedColor(defaultColor: Color): Color {
     }
     val seedColor by produceState(defaultColor) {
         WallpaperTonalColors.getSeedColor()?.let { value = Color(it) }
-        val unregister = WallpaperTonalColors.addSeedColorListener { value = Color(it) }
+        val unregister = WallpaperTonalColors.addSeedColorListener { color ->
+            value = if (color != null) Color(color) else defaultColor
+        }
         awaitDispose(unregister)
     }
     return seedColor

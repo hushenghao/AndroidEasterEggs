@@ -10,6 +10,12 @@
     <string name="label_beta">Erken erişim versiyonlarını indir</string>
     <string name="label_timeline">İşletim Sistemi Zaman Çizelgesi</string>
     <string name="label_privacy_policy">Gizlilik</string>
+    <string name="label_revoke_privacy_policy">Gizlilik politikası onayını geri çek</string>
+    <string name="summary_revoke_privacy_policy">Onayı geri çekmek, bunu gerektiren özellikleri (uygulama listesi simgeleri, simge görsel efektleri ve güncelleme denetimleri gibi) duraklatır ve bir sonraki açılışta gizlilik politikası yeniden gösterilir.</string>
+    <string name="action_revoke">Geri çek</string>
+    <string name="dialog_permission_required_title">İzin gerekli</string>
+    <string name="dialog_permission_required_message">Bu özelliğin devam edebilmesi için izin gerekiyor. İlerlemek için lütfen izin verin.</string>
+    <string name="dialog_permission_denied_settings_message">İzin reddedildi. Bu özelliği kullanmak için lütfen uygulama ayarlarından etkinleştirin.</string>
     <string name="label_open_source_license">Açık kaynak lisansı</string>
     <string name="label_wiki">Vikipedi</string>
     <string name="label_license">Lisans</string>

@@ -10,6 +10,12 @@
     <string name="label_beta">Unduh beta</string>
     <string name="label_timeline">Linimasa</string>
     <string name="label_privacy_policy">Kebijakan Privasi</string>
+    <string name="label_revoke_privacy_policy">Cabut persetujuan kebijakan privasi</string>
+    <string name="summary_revoke_privacy_policy">Mencabut persetujuan akan menjeda fitur yang memerlukannya (seperti ikon daftar aplikasi, efek visual ikon, dan pemeriksaan pembaruan), dan kebijakan privasi akan ditampilkan kembali pada peluncuran berikutnya.</string>
+    <string name="action_revoke">Cabut</string>
+    <string name="dialog_permission_required_title">Izin diperlukan</string>
+    <string name="dialog_permission_required_message">Fitur ini memerlukan izin untuk melanjutkan. Harap berikan izin untuk melanjutkan.</string>
+    <string name="dialog_permission_denied_settings_message">Izin ditolak. Harap aktifkan di pengaturan aplikasi untuk menggunakan fitur ini.</string>
     <string name="label_open_source_license">Lisensi sumber terbuka</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Lisensi</string>

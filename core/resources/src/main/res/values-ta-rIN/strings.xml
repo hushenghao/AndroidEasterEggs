@@ -10,6 +10,12 @@
     <string name="label_beta">பீட்டா பதிப்பு பெறுங்கள்</string>
     <string name="label_timeline">ஓஎஸ் காலவரிசை</string>
     <string name="label_privacy_policy">தனியுரிமை</string>
+    <string name="label_revoke_privacy_policy">தனியுரிமைக் கொள்கை ஒப்புதலைத் திரும்பப் பெறு</string>
+    <string name="summary_revoke_privacy_policy">ஒப்புதலைத் திரும்பப் பெற்றால் அது தேவைப்படும் அம்சங்கள் (பயன்பாட்டுப் பட்டியல் சின்னங்கள், சின்னக் காட்சி விளைவுகள் மற்றும் புதுப்பிப்புச் சரிபார்ப்பு போன்றவை) இடைநிறுத்தப்படும், மேலும் அடுத்த முறை திறக்கும்போது தனியுரிமைக் கொள்கை மீண்டும் காட்டப்படும்.</string>
+    <string name="action_revoke">திரும்பப் பெறு</string>
+    <string name="dialog_permission_required_title">அனுமதி தேவை</string>
+    <string name="dialog_permission_required_message">தொடர இந்த அம்சத்திற்கு அனுமதி தேவை. தொடர அனுமதி வழங்கவும்.</string>
+    <string name="dialog_permission_denied_settings_message">அனுமதி மறுக்கப்பட்டது. இந்த அம்சத்தைப் பயன்படுத்த ஆப்ஸ் அமைப்புகளில் அதை இயக்கவும்.</string>
     <string name="label_open_source_license">திறந்த மூல உரிமம்</string>
     <string name="label_wiki">விக்கி</string>
     <string name="label_license">உரிமம்</string>

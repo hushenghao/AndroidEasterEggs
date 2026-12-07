@@ -10,6 +10,12 @@
     <string name="label_beta">Beta ကိုဒေါင်းလုဒ်လုပ်ပါ။</string>
     <string name="label_timeline">အချိန်လိုင်း</string>
     <string name="label_privacy_policy">ကိုယ်ရေးကိုယ်တာ</string>
+    <string name="label_revoke_privacy_policy">ကိုယ်ရေးအချက်အလက်မူဝါဒ သဘောတူညီချက်ကို ရုပ်သိမ်းရန်</string>
+    <string name="summary_revoke_privacy_policy">သဘောတူညီချက်ကို ရုပ်သိမ်းပါက ၎င်းလိုအပ်သော လုပ်ဆောင်ချက်များ (အက်ပ်စာရင်းအိုင်ကွန်များ၊ အိုင်ကွန်မြင်ကွင်းအကျိုးသက်ရောက်မှုများနှင့် အပ်ဒိတ်စစ်ဆေးမှုများ) ကို ခေတ္တရပ်ဆိုင်းမည်ဖြစ်ပြီး နောက်တစ်ကြိမ်ဖွင့်ချိန်တွင် ကိုယ်ရေးအချက်အလက်မူဝါဒကို ထပ်မံပြသပါမည်။</string>
+    <string name="action_revoke">ရုပ်သိမ်းရန်</string>
+    <string name="dialog_permission_required_title">ခွင့်ပြုချက် လိုအပ်သည်</string>
+    <string name="dialog_permission_required_message">ဤလုပ်ဆောင်ချက်ကို ဆက်လက်အသုံးပြုရန် ခွင့်ပြုချက် လိုအပ်ပါသည်။ ဆက်လက်လုပ်ဆောင်ရန် ခွင့်ပြုပေးပါ။</string>
+    <string name="dialog_permission_denied_settings_message">ခွင့်ပြုချက်ကို ငြင်းပယ်ထားပါသည်။ ဤလုပ်ဆောင်ချက်ကို အသုံးပြုရန် အက်ပ်ဆက်တင်များတွင် ဖွင့်ပေးပါ။</string>
     <string name="label_open_source_license">အိုးပင်းဆို့စ် လိုင်စင်</string>
     <string name="label_wiki">ဝီကီ</string>
     <string name="label_license">လိုင်စင်</string>

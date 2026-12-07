@@ -10,6 +10,12 @@
     <string name="label_beta">下载Beta版</string>
     <string name="label_timeline">时间线</string>
     <string name="label_privacy_policy">隐私协议</string>
+    <string name="label_revoke_privacy_policy">撤销隐私协议授权</string>
+    <string name="summary_revoke_privacy_policy">撤销后，需要隐私授权的功能（如应用列表图标、图标动效和检查更新）将暂停使用，下次启动时将重新提示隐私协议。</string>
+    <string name="action_revoke">撤销</string>
+    <string name="dialog_permission_required_title">需要权限</string>
+    <string name="dialog_permission_required_message">此功能需要相应权限才能继续使用，请授予权限后重试。</string>
+    <string name="dialog_permission_denied_settings_message">权限已被拒绝，请前往应用设置中手动开启权限后再使用此功能。</string>
     <string name="label_open_source_license">开源许可</string>
     <string name="label_wiki">文档</string>
     <string name="label_license">授权协议</string>

@@ -5,7 +5,6 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.LocalPolice
-import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -23,6 +22,7 @@ import com.dede.android_eggs.settings_ui.basic.Option
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
 import com.dede.android_eggs.views.settings.compose.options.GithubOption
+import com.dede.android_eggs.views.settings.compose.options.PrivacyPolicyOption
 import com.dede.android_eggs.views.settings.compose.options.TestCrashOption
 import com.dede.android_eggs.views.settings.compose.options.VersionOption
 import com.dede.android_eggs.resources.R as StringsR
@@ -34,7 +34,6 @@ fun AboutGroup() {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val betaUrl = stringResource(R.string.url_pgyer)
-    val privacyUrl = stringResource(R.string.url_privacy)
     val wikiUrl = stringResource(R.string.url_wiki)
     ExpandOptionsPref(
         leadingIcon = Icons.Rounded.Info,
@@ -56,16 +55,7 @@ fun AboutGroup() {
         )
 
         GithubOption()
-        Option(
-            leadingIcon = imageVectorIconBlock(
-                imageVector = Icons.Rounded.Policy,
-                contentDescription = stringResource(StringsR.string.label_privacy_policy),
-            ),
-            title = stringResource(StringsR.string.label_privacy_policy),
-            onClick = {
-                uriHandler.openUri(privacyUrl)
-            }
-        )
+        PrivacyPolicyOption()
 
         Option(
             leadingIcon = imageVectorIconBlock(

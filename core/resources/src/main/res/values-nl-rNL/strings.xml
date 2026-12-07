@@ -10,6 +10,12 @@
     <string name="label_beta">Ontvang bèta</string>
     <string name="label_timeline">Tijdlijn</string>
     <string name="label_privacy_policy">Privacy</string>
+    <string name="label_revoke_privacy_policy">Toestemming voor privacybeleid intrekken</string>
+    <string name="summary_revoke_privacy_policy">Het intrekken van toestemming pauzeert functies die dit vereisen (zoals app-lijstpictogrammen, visuele effecten van pictogrammen en updatecontroles), en het privacybeleid wordt bij de volgende start opnieuw weergegeven.</string>
+    <string name="action_revoke">Intrekken</string>
+    <string name="dialog_permission_required_title">Toestemming vereist</string>
+    <string name="dialog_permission_required_message">Deze functie vereist toestemming om door te gaan. Verleen deze om verder te gaan.</string>
+    <string name="dialog_permission_denied_settings_message">Toestemming is geweigerd. Schakel deze in bij de app-instellingen om deze functie te gebruiken.</string>
     <string name="label_open_source_license">Open source-licentie</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licentie</string>

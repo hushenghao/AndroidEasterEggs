@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalPermissionsApi::class)
-
 package com.dede.android_eggs.cat_editor.util
 
 import android.content.pm.PackageManager
@@ -15,9 +13,9 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.print.PrintHelper
 import com.dede.android_eggs.cat_editor.util.Utilities.toPrintBitmap
+import com.dede.android_eggs.composable.rememberPermissionRequester
 import com.dede.basic.toast
 import com.dede.basic.utils.ShareCatUtils
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import kotlinx.coroutines.launch
 
 internal class SaveCatAction(
@@ -33,7 +31,6 @@ internal fun rememberSaveCatAction(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var isSaving by remember { mutableStateOf(false) }
-    var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
 
     fun executeSave(onCatSaved: ((bitmap: Bitmap, uri: Uri?, catName: String) -> Unit)? = null) {
         isSaving = true
@@ -51,47 +48,25 @@ internal fun rememberSaveCatAction(
         }
     }
 
-    val storagePermissionState = rememberMultiplePermissionsStateCompat(
+    val permissionRequester = rememberPermissionRequester(
         permissions = ShareCatUtils.storagePermissions,
         isNotRequire = ShareCatUtils.isNotRequireStoragePermissions,
-        onPermissionsResult = { result ->
-            if (result.all { it.value }) {
-                pendingAction?.invoke()
-            } else {
-                context.toast("🚫")
-            }
-            pendingAction = null
-        }
+        onDenied = { context.toast("🚫") },
     )
 
     val currentSave: () -> Unit = {
         if (!isSaving) {
-            when {
-                storagePermissionState.allPermissionsGranted -> executeSave()
-                storagePermissionState.shouldShowRationale -> context.toast("🚫")
-                else -> {
-                    pendingAction = { executeSave() }
-                    storagePermissionState.launchMultiplePermissionRequest()
-                }
-            }
+            permissionRequester.request { executeSave() }
         }
     }
 
     val currentShare: () -> Unit = {
         if (!isSaving) {
-            val shareAction = {
+            permissionRequester.request {
                 executeSave { _, uri, name ->
                     if (uri != null) {
                         ShareCatUtils.shareCatOnly(context, uri, name)
                     }
-                }
-            }
-            when {
-                storagePermissionState.allPermissionsGranted -> shareAction()
-                storagePermissionState.shouldShowRationale -> context.toast("🚫")
-                else -> {
-                    pendingAction = shareAction
-                    storagePermissionState.launchMultiplePermissionRequest()
                 }
             }
         }

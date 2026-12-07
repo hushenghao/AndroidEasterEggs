@@ -10,6 +10,12 @@
     <string name="label_beta">Скачать бета-версию</string>
     <string name="label_timeline">Хронология</string>
     <string name="label_privacy_policy">Политика конфиденциальности</string>
+    <string name="label_revoke_privacy_policy">Отозвать согласие с политикой конфиденциальности</string>
+    <string name="summary_revoke_privacy_policy">Отзыв согласия приостановит функции, которым оно требуется (например, значки списка приложений, визуальные эффекты значков и проверку обновлений), а политика конфиденциальности снова появится при следующем запуске.</string>
+    <string name="action_revoke">Отозвать</string>
+    <string name="dialog_permission_required_title">Требуется разрешение</string>
+    <string name="dialog_permission_required_message">Для работы этой функции требуется разрешение. Предоставьте его, чтобы продолжить.</string>
+    <string name="dialog_permission_denied_settings_message">В разрешении отказано. Включите его в настройках приложения, чтобы использовать эту функцию.</string>
     <string name="label_open_source_license">Лицензия открытого исходного кода</string>
     <string name="label_wiki">Вики</string>
     <string name="label_license">Лицензия</string>

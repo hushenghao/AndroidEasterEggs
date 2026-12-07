@@ -10,6 +10,12 @@
     <string name="label_beta">Отримати бета-версію</string>
     <string name="label_timeline">Хронологія</string>
     <string name="label_privacy_policy">Конфіденційність</string>
+    <string name="label_revoke_privacy_policy">Відкликати згоду з політикою конфіденційності</string>
+    <string name="summary_revoke_privacy_policy">Відкликання згоди призупиняє функції, які її потребують (наприклад, значки списку програм, візуальні ефекти значків і перевірку оновлень), а політика конфіденційності знову з\'явиться під час наступного запуску.</string>
+    <string name="action_revoke">Відкликати</string>
+    <string name="dialog_permission_required_title">Потрібен дозвіл</string>
+    <string name="dialog_permission_required_message">Для продовження роботи цієї функції потрібен дозвіл. Надайте його, щоб продовжити.</string>
+    <string name="dialog_permission_denied_settings_message">У дозволі відмовлено. Увімкніть його в налаштуваннях програми, щоб скористатися цією функцією.</string>
     <string name="label_open_source_license">Ліцензія з відкритим кодом</string>
     <string name="label_wiki">Вікі</string>
     <string name="label_license">Ліцензія</string>

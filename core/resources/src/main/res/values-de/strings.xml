@@ -10,6 +10,12 @@
     <string name="label_beta">Laden Sie die Beta-Version herunter</string>
     <string name="label_timeline">Zeitleiste</string>
     <string name="label_privacy_policy">Privatsphäre &amp; Datenschutz</string>
+    <string name="label_revoke_privacy_policy">Einwilligung zur Datenschutzerklärung widerrufen</string>
+    <string name="summary_revoke_privacy_policy">Durch den Widerruf werden Funktionen pausiert, die eine Einwilligung erfordern (z. B. App-Listen-Symbole, visuelle Symboleffekte und Update-Prüfungen), und die Datenschutzerklärung wird beim nächsten Start erneut angezeigt.</string>
+    <string name="action_revoke">Widerrufen</string>
+    <string name="dialog_permission_required_title">Berechtigung erforderlich</string>
+    <string name="dialog_permission_required_message">Diese Funktion erfordert eine Berechtigung, um fortzufahren. Bitte erteile sie, um weiterzumachen.</string>
+    <string name="dialog_permission_denied_settings_message">Die Berechtigung wurde verweigert. Bitte aktiviere sie in den App-Einstellungen, um diese Funktion zu nutzen.</string>
     <string name="label_open_source_license">Open-Source-Lizenz</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Lizenz</string>

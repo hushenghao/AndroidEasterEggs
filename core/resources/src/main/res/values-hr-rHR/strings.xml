@@ -10,6 +10,12 @@
     <string name="label_beta">Preuzmi betu</string>
     <string name="label_timeline">Vremenska crta</string>
     <string name="label_privacy_policy">Privatnost</string>
+    <string name="label_revoke_privacy_policy">Opozovi privolu za pravila privatnosti</string>
+    <string name="summary_revoke_privacy_policy">Opoziv privole pauzira značajke koje je zahtijevaju (poput ikona popisa aplikacija, vizualnih efekata ikona i provjere ažuriranja), a pravila privatnosti ponovno će se prikazati pri sljedećem pokretanju.</string>
+    <string name="action_revoke">Opozovi</string>
+    <string name="dialog_permission_required_title">Potrebno je dopuštenje</string>
+    <string name="dialog_permission_required_message">Ova značajka zahtijeva dopuštenje za nastavak. Odobrite ga kako biste nastavili.</string>
+    <string name="dialog_permission_denied_settings_message">Dopuštenje je odbijeno. Omogućite ga u postavkama aplikacije kako biste koristili ovu značajku.</string>
     <string name="label_open_source_license">Licencije otvorenog koda</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licencija</string>

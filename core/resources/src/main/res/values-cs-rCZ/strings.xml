@@ -10,6 +10,12 @@
     <string name="label_beta">Stáhnout beta verzi</string>
     <string name="label_timeline">Časová osa</string>
     <string name="label_privacy_policy">Zásady soukromí</string>
+    <string name="label_revoke_privacy_policy">Odvolat souhlas se zásadami ochrany soukromí</string>
+    <string name="summary_revoke_privacy_policy">Odvolání souhlasu pozastaví funkce, které jej vyžadují (například ikony seznamu aplikací, vizuální efekty ikon a kontrolu aktualizací), a při příštím spuštění se zásady ochrany soukromí zobrazí znovu.</string>
+    <string name="action_revoke">Odvolat</string>
+    <string name="dialog_permission_required_title">Je vyžadováno oprávnění</string>
+    <string name="dialog_permission_required_message">Tato funkce vyžaduje oprávnění k pokračování. Udělte jej prosím, abyste mohli pokračovat.</string>
+    <string name="dialog_permission_denied_settings_message">Oprávnění bylo odepřeno. Pro použití této funkce jej prosím povolte v nastavení aplikace.</string>
     <string name="label_open_source_license">Licence open source</string>
     <string name="label_wiki">Wikipedia</string>
     <string name="label_license">Licence</string>

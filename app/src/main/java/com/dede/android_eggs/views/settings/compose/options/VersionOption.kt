@@ -37,12 +37,9 @@ import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.R
 import com.dede.android_eggs.flavor.FlavorFeatures
 import com.dede.android_eggs.flavor.LatestVersion
-import com.dede.android_eggs.local_provider.currentOutInspectionMode
-import com.dede.android_eggs.navigation.LocalOverlayManager
-import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.android_eggs.util.AGPUtils
 import com.dede.android_eggs.util.compareStringVersion
-import com.dede.android_eggs.views.main.compose.isAgreedPrivacyPolicy
+import com.dede.android_eggs.views.main.compose.rememberPrivacyPolicyGuard
 import com.dede.android_eggs.settings_ui.basic.Option
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
@@ -89,7 +86,7 @@ fun VersionOption(shape: Shape = OptionShapes.defaultShape) {
 private fun UpgradeIconButton(onNewVersion: (LatestVersion) -> Unit) {
     val context = LocalContext.current
     val activity = LocalActivity.current
-    val overlayManager = LocalOverlayManager.currentOutInspectionMode
+    val privacyGuard = rememberPrivacyPolicyGuard()
 
     var enabled by remember { mutableStateOf(true) }
     val coroutineScope = rememberCoroutineScope()
@@ -105,10 +102,7 @@ private fun UpgradeIconButton(onNewVersion: (LatestVersion) -> Unit) {
             }
             coroutineScope.launch {
                 enabled = false
-                if (!isAgreedPrivacyPolicy(context)) {
-                    overlayManager?.awaitDialog(OverlayRoute.WelcomeDialog)
-                }
-                if (!isAgreedPrivacyPolicy(context)) {
+                if (!privacyGuard.awaitAgreed()) {
                     enabled = true
                     return@launch
                 }

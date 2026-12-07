@@ -10,6 +10,12 @@
     <string name="label_beta">Télécharger la bêta</string>
     <string name="label_timeline">Chronologie de l\'OS</string>
     <string name="label_privacy_policy">Confidentialité</string>
+    <string name="label_revoke_privacy_policy">Révoquer le consentement de confidentialité</string>
+    <string name="summary_revoke_privacy_policy">La révocation suspend les fonctionnalités qui l\'exigent (comme les icônes de la liste d\'applications, les effets visuels d\'icônes et la vérification des mises à jour), et la politique de confidentialité s\'affichera à nouveau au prochain lancement.</string>
+    <string name="action_revoke">Révoquer</string>
+    <string name="dialog_permission_required_title">Autorisation requise</string>
+    <string name="dialog_permission_required_message">Cette fonctionnalité nécessite une autorisation pour continuer. Veuillez l\'accorder pour poursuivre.</string>
+    <string name="dialog_permission_denied_settings_message">L\'autorisation a été refusée. Veuillez l\'activer dans les paramètres de l\'application pour utiliser cette fonctionnalité.</string>
     <string name="label_open_source_license">Licence open source</string>
     <string name="label_wiki">Wiki</string>
     <string name="label_license">Licence</string>

@@ -10,6 +10,12 @@
     <string name="label_beta">تنزيل النسخة التجريبية</string>
     <string name="label_timeline">الترخيص</string>
     <string name="label_privacy_policy">سياسة الخصوصية</string>
+    <string name="label_revoke_privacy_policy">سحب الموافقة على سياسة الخصوصية</string>
+    <string name="summary_revoke_privacy_policy">سيؤدي سحب الموافقة إلى إيقاف الميزات التي تتطلبها (مثل أيقونات قائمة التطبيقات والتأثيرات البصرية للأيقونات والتحقق من التحديثات)، وستظهر سياسة الخصوصية مجددًا عند التشغيل التالي.</string>
+    <string name="action_revoke">سحب</string>
+    <string name="dialog_permission_required_title">الإذن مطلوب</string>
+    <string name="dialog_permission_required_message">تتطلب هذه الميزة إذنًا للمتابعة. يرجى منحه للمتابعة.</string>
+    <string name="dialog_permission_denied_settings_message">تم رفض الإذن. يرجى تفعيله في إعدادات التطبيق لاستخدام هذه الميزة.</string>
     <string name="label_open_source_license">ترخيص مفتوح المصدر</string>
     <string name="label_wiki">ويكي</string>
     <string name="label_license">الترخيص</string>

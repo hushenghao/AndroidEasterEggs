@@ -15,6 +15,7 @@ import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.SettingPrefUtil
 import com.dede.android_eggs.settings_ui.basic.SwitchOption
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
+import com.dede.android_eggs.views.main.compose.rememberPrivacyPolicyGuard
 import com.dede.android_eggs.resources.R as StringsR
 
 object IconVisualEffectsPrefUtil {
@@ -32,17 +33,20 @@ object IconVisualEffectsPrefUtil {
 
 @Composable
 fun IconVisualEffectsOption(shape: Shape = OptionShapes.defaultShape) {
+    val privacyGuard = rememberPrivacyPolicyGuard()
     var intState by rememberPrefIntState(AppSettings.iconVisualEffects)
     SwitchOption(
         shape = shape,
         leadingIcon = imageVectorIconBlock(imageVector = Icons.Rounded.Animation),
         title = stringResource(StringsR.string.pref_title_icon_visual_effects),
         checked = intState == SettingPrefUtil.ON,
-        onCheckedChange = {
-            intState = if (it) {
-                SettingPrefUtil.ON
+        onCheckedChange = { checked ->
+            if (!checked) {
+                intState = SettingPrefUtil.OFF
             } else {
-                SettingPrefUtil.OFF
+                privacyGuard.requireAgreed {
+                    intState = SettingPrefUtil.ON
+                }
             }
         },
     )

@@ -2,19 +2,27 @@ package com.dede.android_eggs.util.actions
 
 import android.Manifest
 import android.app.Activity
-import android.content.Context
-import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
+import com.dede.android_eggs.activity_actions.RequestPermissionActivity
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.util.ActivityActionDispatcher
+import com.dede.basic.checkSelfPermissions
 
 internal class RequestNotificationPermissionAction : ActivityActionDispatcher.ActivityAction {
 
-    private val pagers = arrayOf(
+    private val directRequestPages = arrayOf(
         com.android_cinnamon_bun.egg.landroid.MainActivity::class,// auto pilot
         com.android_baklava.egg.landroid.MainActivity::class,// auto pilot
+        com.android_t.egg.neko.NekoLand::class,
+        com.android_s.egg.neko.NekoLand::class,
+        com.android_r.egg.neko.NekoLand::class,
+        com.android_n.egg.neko.NekoLand::class,
+    )
+
+    private val noDisplayActivationPages = arrayOf(
         com.android_t.egg.ComponentActivationActivity::class,
         com.android_s.egg.ComponentActivationActivity::class,
         com.android_r.egg.neko.NekoActivationActivity::class,
@@ -28,23 +36,23 @@ internal class RequestNotificationPermissionAction : ActivityActionDispatcher.Ac
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(activity: Activity) {
-        if (pagers.contains(activity.javaClass.kotlin)) {
-            val permissions = arrayOf(Manifest.permission.POST_NOTIFICATIONS)
-            if (!checkPermissions(activity, *permissions)) {
-                ActivityCompat.requestPermissions(activity, permissions, 0)
-            }
+        val activityClass = activity.javaClass.kotlin
+        val isDirectPage = directRequestPages.contains(activityClass)
+        val isActivationPage = noDisplayActivationPages.contains(activityClass)
+        if (!isDirectPage && !isActivationPage) {
+            return
         }
-    }
-
-    private fun checkPermissions(context: Context, vararg permissions: String): Boolean {
-        for (permission in permissions) {
-            if (
-                ActivityCompat.checkSelfPermission(context, permission)
-                != PackageManager.PERMISSION_GRANTED
-            ) {
-                return false
-            }
+        if (!AppSettings.isPrivacyPolicyAgreed(activity)) {
+            return
         }
-        return true
+        val permissions = arrayOf(Manifest.permission.POST_NOTIFICATIONS)
+        if (activity.checkSelfPermissions(*permissions)) {
+            return
+        }
+        if (isActivationPage) {
+            RequestPermissionActivity.launch(activity, permissions)
+        } else {
+            ActivityCompat.requestPermissions(activity, permissions, 0)
+        }
     }
 }
