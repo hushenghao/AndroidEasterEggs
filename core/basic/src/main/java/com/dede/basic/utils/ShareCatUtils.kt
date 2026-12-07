@@ -43,12 +43,11 @@ object ShareCatUtils {
 
     @JvmStatic
     val storagePermissions = arrayOf(
-        Manifest.permission.READ_EXTERNAL_STORAGE,
         Manifest.permission.WRITE_EXTERNAL_STORAGE
     )
 
     @RequiresPermission(
-        allOf = [Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE],
+        value = Manifest.permission.WRITE_EXTERNAL_STORAGE,
         conditional = true
     )
     suspend fun saveCat(context: Context, bitmap: Bitmap, catName: String): Uri? =
@@ -70,7 +69,7 @@ object ShareCatUtils {
 
     @JvmStatic
     @RequiresPermission(
-        allOf = [Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE],
+        value = Manifest.permission.WRITE_EXTERNAL_STORAGE,
         conditional = true
     )
     fun shareCat(activity: Activity, bitmap: Bitmap, catName: String) {

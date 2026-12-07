@@ -68,7 +68,7 @@ private class OutputFileTaker(var file: File? = null)
  * @param relativePath 相对于Pictures的路径
  */
 @RequiresPermission(
-    allOf = [Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE],
+    value = Manifest.permission.WRITE_EXTERNAL_STORAGE,
     conditional = true
 )
 fun File.copyToAlbum(context: Context, fileName: String, relativePath: String?): Uri? {
@@ -89,7 +89,7 @@ fun File.copyToAlbum(context: Context, fileName: String, relativePath: String?):
  * @param relativePath 相对于Pictures的路径
  */
 @RequiresPermission(
-    allOf = [Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE],
+    value = Manifest.permission.WRITE_EXTERNAL_STORAGE,
     conditional = true
 )
 fun InputStream.saveToAlbum(context: Context, fileName: String, relativePath: String?): Uri? {
@@ -121,7 +121,7 @@ fun InputStream.saveToAlbum(context: Context, fileName: String, relativePath: St
  * @param quality 质量
  */
 @RequiresPermission(
-    allOf = [Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE],
+    value = Manifest.permission.WRITE_EXTERNAL_STORAGE,
     conditional = true
 )
 fun Bitmap.saveToAlbum(

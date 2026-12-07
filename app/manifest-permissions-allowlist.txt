@@ -6,7 +6,6 @@ permission:android.permission.INTERNET
 permission:android.permission.POST_NOTIFICATIONS
 permission:android.permission.POST_PROMOTED_NOTIFICATIONS
 permission:android.permission.VIBRATE
-permission:android.permission.READ_EXTERNAL_STORAGE|maxSdkVersion=28
 permission:android.permission.WRITE_EXTERNAL_STORAGE|maxSdkVersion=28
 permission:com.android.launcher.permission.INSTALL_SHORTCUT|maxSdkVersion=26
 permission:com.dede.android_eggs.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

@@ -10,6 +10,12 @@
         android:name="com.android.launcher.permission.INSTALL_SHORTCUT"
         android:maxSdkVersion="26" />
 
+    <!-- Prevent Manifest Merger from implicitly adding READ_EXTERNAL_STORAGE without maxSdkVersion
+         when library modules declare WRITE_EXTERNAL_STORAGE (maxSdkVersion="28"). -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        tools:node="remove" />
+
     <queries>
         <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
