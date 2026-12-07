@@ -10,6 +10,8 @@ dependencies {
     implementation(project(":core:basic"))
     implementation(project(":core:theme"))
     implementation(project(":core:resources"))
+    implementation(project(":core:navigation"))
+    implementation(project(":core:local-provider"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.runtime)

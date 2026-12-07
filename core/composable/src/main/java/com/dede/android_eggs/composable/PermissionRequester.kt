@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,12 +17,18 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
+import com.dede.android_eggs.local_provider.currentOutInspectionMode
+import com.dede.android_eggs.navigation.LocalOverlayManager
+import com.dede.android_eggs.navigation.OverlayRoute
+import com.dede.android_eggs.preferences.AppSettings
 import com.dede.basic.checkSelfPermissions
 import com.dede.basic.toast
+import kotlinx.coroutines.launch
 import com.dede.android_eggs.resources.R as StringsR
 
 @Stable
@@ -37,6 +44,7 @@ class PermissionRequester internal constructor(
 fun rememberPermissionRequester(
     permissions: Array<String>,
     isNotRequire: Boolean = false,
+    requirePrivacyPolicy: Boolean = true,
     title: String = stringResource(StringsR.string.dialog_permission_required_title),
     rationaleMessage: String = stringResource(StringsR.string.dialog_permission_required_message),
     settingsMessage: String = stringResource(StringsR.string.dialog_permission_denied_settings_message),
@@ -44,6 +52,8 @@ fun rememberPermissionRequester(
 ): PermissionRequester {
     val context = LocalContext.current
     val activity = LocalActivity.current
+    val overlayManager = LocalOverlayManager.currentOutInspectionMode
+    val scope = rememberCoroutineScope()
     var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
     var showRationaleDialog by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
@@ -129,21 +139,52 @@ fun rememberPermissionRequester(
         )
     }
 
-    return remember(permissions, isNotRequire, context, activity, launcher) {
+    fun proceedWithPermissionCheck(onGranted: () -> Unit) {
+        val shouldShowRationale = activity != null && permissions.any { permission ->
+            ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
+        }
+        pendingAction = onGranted
+        if (shouldShowRationale) {
+            showRationaleDialog = true
+        } else {
+            launcher.launch(permissions)
+        }
+    }
+
+    return remember(
+        permissions,
+        isNotRequire,
+        requirePrivacyPolicy,
+        context,
+        activity,
+        overlayManager,
+        scope,
+        launcher,
+    ) {
         PermissionRequester { onGranted ->
-            if (isNotRequire || context.checkSelfPermissions(*permissions)) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                isNotRequire ||
+                context.checkSelfPermissions(*permissions)
+            ) {
                 onGranted()
                 return@PermissionRequester
             }
-            val shouldShowRationale = activity != null && permissions.any { permission ->
-                ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
+            if (requirePrivacyPolicy && !AppSettings.isPrivacyPolicyAgreed(context)) {
+                if (overlayManager == null) {
+                    onDenied()
+                    return@PermissionRequester
+                }
+                scope.launch {
+                    overlayManager.awaitDialog(OverlayRoute.WelcomeDialog)
+                    if (AppSettings.isPrivacyPolicyAgreed(context)) {
+                        proceedWithPermissionCheck(onGranted)
+                    } else {
+                        onDenied()
+                    }
+                }
+                return@PermissionRequester
             }
-            pendingAction = onGranted
-            if (shouldShowRationale) {
-                showRationaleDialog = true
-            } else {
-                launcher.launch(permissions)
-            }
+            proceedWithPermissionCheck(onGranted)
         }
     }
 }

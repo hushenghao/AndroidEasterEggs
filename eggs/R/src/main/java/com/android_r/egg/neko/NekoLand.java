@@ -36,6 +36,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -44,6 +45,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android_r.egg.R;
 import com.android_r.egg.neko.PrefState.PrefsListener;
+import com.dede.android_eggs.preferences.AppSettings;
 import com.dede.basic.ContextExt;
 import com.dede.basic.utils.NekoLandEdgeInsetsUtil;
 import com.dede.basic.utils.ShareCatUtils;
@@ -270,6 +272,10 @@ public class NekoLand extends Activity implements PrefsListener {
                     }
                     String[] permissions = ShareCatUtils.getStoragePermissions();
                     if (!ContextExt.checkSelfPermissions(NekoLand.this, permissions)) {
+                        if (!AppSettings.isPrivacyPolicyAgreed(NekoLand.this)) {
+                            Toast.makeText(NekoLand.this, "\uD83D\uDEAB", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
                         mPendingShareCat = cat;
                         requestPermissions(permissions, STORAGE_PERM_REQUEST);
                         return;
@@ -296,9 +302,14 @@ public class NekoLand extends Activity implements PrefsListener {
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         if (requestCode == STORAGE_PERM_REQUEST) {
-            if (mPendingShareCat != null) {
-                shareCat(mPendingShareCat);
-                mPendingShareCat = null;
+            Cat pending = mPendingShareCat;
+            mPendingShareCat = null;
+            if (pending != null) {
+                if (ContextExt.checkSelfPermissions(this, permissions)) {
+                    shareCat(pending);
+                } else {
+                    Toast.makeText(this, "\uD83D\uDEAB", Toast.LENGTH_SHORT).show();
+                }
             }
         }
     }

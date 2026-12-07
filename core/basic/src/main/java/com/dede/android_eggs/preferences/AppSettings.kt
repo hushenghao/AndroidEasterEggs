@@ -109,6 +109,7 @@ object AppSettings {
 
     val privacyPolicyAgreed = PrefKey.boolean("key_welcome_status", false)
 
+    @JvmStatic
     fun isPrivacyPolicyAgreed(context: Context): Boolean {
         return privacyPolicyAgreed.get(context)
     }
