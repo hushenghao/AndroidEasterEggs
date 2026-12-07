@@ -20,12 +20,12 @@ import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
 import com.android_baklava.egg.flags.Flags;
 import com.android_baklava.egg.landroid.DreamUniverse;
+import com.dede.basic.SpUtils;
 
 /**
  * Launched from the PlatLogoActivity. Enables everything else in this easter egg.
@@ -71,7 +71,7 @@ public class ComponentActivationActivity extends Activity {
             unlockSettingsKey = S_EGG_UNLOCK_SETTING;
 //            unlockValue = Settings.System.getLong(context.getContentResolver(),
 //                    unlockSettingsKey, 0);
-            unlockValue = 0;
+            unlockValue = SpUtils.getLong(context, unlockSettingsKey, 0);
             shouldReLock = true;
             cns = new ComponentName[]{
 //                    new ComponentName(context, NekoControlsService.class),

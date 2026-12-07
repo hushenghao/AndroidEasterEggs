@@ -25,6 +25,7 @@ import android.widget.Toast;
 
 import com.android_cinnamon_bun.egg.flags.Flags;
 import com.android_cinnamon_bun.egg.landroid.DreamUniverse;
+import com.dede.basic.SpUtils;
 
 /**
  * Launched from the PlatLogoActivity. Enables everything else in this easter egg.
@@ -67,7 +68,7 @@ public class ComponentActivationActivity extends Activity {
             };
         } else {
             unlockSettingsKey = S_EGG_UNLOCK_SETTING;
-            unlockValue = 0;
+            unlockValue = SpUtils.getLong(context, unlockSettingsKey, 0);
             shouldReLock = true;
             cns = new ComponentName[]{
                     new ComponentName(context, DreamUniverse.class)
