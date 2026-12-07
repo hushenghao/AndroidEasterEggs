@@ -11,11 +11,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -154,44 +156,46 @@ private fun ThemeSettingsPreview(
     modifier: Modifier = Modifier,
 ) {
     MaterialTheme(colorScheme = scheme) {
-        Column(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            if (showEggCard) {
-                // Constructs the same preview egg the compose previews use; no DI needed.
-                val previewEgg = remember {
-                    EasterEggPreviewFactoryRegistry.createFirstBaseEasterEgg()
+        CompositionLocalProvider(LocalContentColor provides scheme.onSurface) {
+            Column(
+                modifier = modifier,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (showEggCard) {
+                    // Constructs the same preview egg the compose previews use; no DI needed.
+                    val previewEgg = remember {
+                        EasterEggPreviewFactoryRegistry.createFirstBaseEasterEgg()
+                    }
+                    EasterEggSimpleItem(
+                        modifier = Modifier.fillMaxWidth(),
+                        base = previewEgg,
+                        interactive = false,
+                    )
                 }
-                EasterEggSimpleItem(
-                    modifier = Modifier.fillMaxWidth(),
-                    base = previewEgg,
+
+                SettingPref(
+                    leadingIcon = {
+                        ThemeColorPreview(
+                            modifier = Modifier
+                                .padding(start = 12.dp)
+                                .size(40.dp),
+                            scheme = scheme,
+                            isDark = isDark,
+                            shape = IconShapePrefUtil.getIconShape(),
+                        )
+                    },
+                    title = stringResource(StringsR.string.pref_title_color_source),
+                    desc = stringResource(StringsR.string.summary_color_source_custom),
                     interactive = false,
+                    trailingContent = {
+                        Switch(
+                            checked = true,
+                            onCheckedChange = null,
+                            modifier = Modifier.padding(end = 12.dp),
+                        )
+                    },
                 )
             }
-
-            SettingPref(
-                leadingIcon = {
-                    ThemeColorPreview(
-                        modifier = Modifier
-                            .padding(start = 12.dp)
-                            .size(40.dp),
-                        scheme = scheme,
-                        isDark = isDark,
-                        shape = IconShapePrefUtil.getIconShape(),
-                    )
-                },
-                title = stringResource(StringsR.string.pref_title_color_source),
-                desc = stringResource(StringsR.string.summary_color_source_custom),
-                interactive = false,
-                trailingContent = {
-                    Switch(
-                        checked = true,
-                        onCheckedChange = null,
-                        modifier = Modifier.padding(end = 12.dp),
-                    )
-                },
-            )
         }
     }
 }

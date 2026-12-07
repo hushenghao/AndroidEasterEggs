@@ -72,7 +72,10 @@ fun EasterEggHighestItem(
     val easterEggState = rememberEasterEggState(base)
     val egg = easterEggState.getEasterEgg()
     Card(
-        colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceColorAtElevation(2.dp)),
+        colors = CardDefaults.cardColors(
+            containerColor = colorScheme.surfaceColorAtElevation(2.dp),
+            contentColor = colorScheme.onSurface,
+        ),
         shape = shapes.extraLarge,
         modifier = modifier
             .fillMaxWidth(),
@@ -112,7 +115,10 @@ fun EasterEggSimpleItem(
     val context = LocalContext.current
     val easterEggState = rememberEasterEggState(base)
     val egg = easterEggState.getEasterEgg()
-    val cardColors = CardDefaults.cardColors(containerColor = colorScheme.surfaceColorAtElevation(2.dp))
+    val cardColors = CardDefaults.cardColors(
+        containerColor = colorScheme.surfaceColorAtElevation(2.dp),
+        contentColor = colorScheme.onSurface,
+    )
     val cardContent: @Composable () -> Unit = {
         EasterEggItemContent(
             eggState = easterEggState,

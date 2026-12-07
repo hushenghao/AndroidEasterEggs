@@ -143,7 +143,8 @@ fun SettingPref(
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val cardColors = colors ?: CardDefaults.cardColors(
-        containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp)
+        containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
+        contentColor = MaterialTheme.colorScheme.onSurface,
     )
     Card(
         shape = shape,
