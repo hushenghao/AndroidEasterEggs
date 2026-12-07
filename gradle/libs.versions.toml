@@ -1,5 +1,5 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.14"
 agp = "9.5.3"
 # https://github.com/google/dagger
