@@ -2,16 +2,7 @@ package com.dede.android_eggs.crash
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.BitmapFactory
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,10 +23,8 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Screenshot
 import androidx.compose.material.icons.rounded.SentimentDissatisfied
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,16 +33,12 @@ import androidx.compose.material3.MaterialTheme.shapes
 import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -65,8 +50,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.crash.Utilities.getDeviceInfo
 import com.dede.basic.Utils
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlin.system.exitProcess
 
 @Composable
@@ -92,7 +75,6 @@ internal fun CrashScreen(
     details: String = "Thread: main, Time: 2026-10-22 15:04:05,\n" +
         "java.lang.IllegalStateException: test\n" +
         "\tat com.dede.android_eggs.crash.CrashScreen(CrashScreen.kt:1)",
-    screenshotPath: String? = null
 ) {
     var expanded by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -113,18 +95,6 @@ internal fun CrashScreen(
             append("\n")
 
             append(details)
-        }
-    }
-
-    var showScreenshot by remember { mutableStateOf(false) }
-    var screenshotBitmap by remember(screenshotPath) { mutableStateOf<ImageBitmap?>(null) }
-
-    LaunchedEffect(showScreenshot, screenshotPath) {
-        val path = screenshotPath
-        if (showScreenshot && path != null && screenshotBitmap == null) {
-            screenshotBitmap = withContext(Dispatchers.IO) {
-                BitmapFactory.decodeFile(path)?.asImageBitmap()
-            }
         }
     }
 
@@ -208,14 +178,6 @@ internal fun CrashScreen(
                 },
                 imageVector = Icons.Rounded.RestartAlt,
             )
-            if (screenshotPath != null) {
-                IconActionButton(
-                    onClick = {
-                        showScreenshot = true
-                    },
-                    imageVector = Icons.Rounded.Screenshot,
-                )
-            }
             IconActionButton(
                 onClick = {
                     Utilities.copyCrashReport(context, title, details)
@@ -233,28 +195,6 @@ internal fun CrashScreen(
                 },
                 imageVector = Icons.Rounded.BugReport,
             )
-        }
-
-        AnimatedVisibility(
-            visible = showScreenshot && screenshotPath != null,
-            modifier = Modifier.align(Alignment.Center),
-            enter = fadeIn() + slideInVertically { it / 2 },
-            exit = fadeOut() + slideOutVertically { it / 2 },
-        ) {
-            val bitmap = screenshotBitmap
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .border(2.dp, Color.Red)
-                        .clickable {
-                            showScreenshot = false
-                        },
-                )
-            } else {
-                CircularProgressIndicator()
-            }
         }
     }
 }

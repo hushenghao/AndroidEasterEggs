@@ -7,9 +7,6 @@ import android.os.Looper
 import android.util.Log
 import com.dede.android_eggs.crash.Utilities.getCrashTitle
 import com.dede.android_eggs.crash.Utilities.getStackTraceString
-import com.dede.android_eggs.util.applyNotNull
-import kotlinx.coroutines.runBlocking
-import java.io.File
 import kotlin.system.exitProcess
 import androidx.startup.Initializer as AndroidxInitializer
 
@@ -35,16 +32,12 @@ private class GlobalExceptionHandler private constructor(
 
         Utilities.tryPostCrashNotification(applicationContext, title, details)
 
-        val screenshotFile = runBlocking {
-            CrashScreenshotCapture.tryCaptureScreenshot(applicationContext)
-        }
-
         runCatching {
             val stackTraceMsg = e.getStackTraceString()
             Log.e(this.toString(), stackTraceMsg)
 
             applicationContext.launchCrashActivity(
-                activityToBeLaunched, title, details, screenshotFile
+                activityToBeLaunched, title, details
             )
             exitProcess(-1)
         }.getOrElse {
@@ -56,14 +49,10 @@ private class GlobalExceptionHandler private constructor(
         activity: Class<out Activity>,
         title: String,
         details: String,
-        screenshotFile: File?
     ) {
         val crashedIntent = Intent(applicationContext, activity)
             .putExtra(Utilities.EXTRA_CRASH_TITLE, title)
             .putExtra(Utilities.EXTRA_CRASH_DETAILS, details)
-            .applyNotNull(screenshotFile) {
-                putExtra(Utilities.EXTRA_SCREENSHOT_PATH, it.absolutePath)
-            }
             .addFlags(DEF_INTENT_FLAGS)
         applicationContext.startActivity(crashedIntent)
     }
@@ -72,7 +61,6 @@ private class GlobalExceptionHandler private constructor(
 
         override fun create(context: Context) {
             initialize(context)
-            CrashScreenshotCapture.initialize()
         }
 
         override fun dependencies(): List<Class<out AndroidxInitializer<*>>> = emptyList()

@@ -43,12 +43,11 @@ internal object Utilities {
 
     const val EXTRA_CRASH_TITLE = "extra_crash_title"
     const val EXTRA_CRASH_DETAILS = "extra_crash_details"
-    const val EXTRA_SCREENSHOT_PATH = "extra_screenshot"
 
     private const val NOTIFICATION_ID = 1
     private const val NOTIFICATION_CHANNEL = "crash_notification_channel"
 
-    fun hasPostNotificationPermission(context: Context): Boolean {
+    private fun hasPostNotificationPermission(context: Context): Boolean {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                 ActivityCompat.checkSelfPermission(
                     context, Manifest.permission.POST_NOTIFICATIONS
