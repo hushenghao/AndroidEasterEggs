@@ -116,7 +116,7 @@ contain new features or logic changes. Follow this process:
    - **Package**: `com.android.internal.app` → `com.android_<name>_egg`
    - **Resource**: `R.drawable.platlogo` → `R.drawable.<prefix>_platlogo`
    - **Starfield class**: change `private static class` → `static class` (package-private for Kotlin interop)
-   - **`shouldWriteSettings()`**: return `true` (standalone app)
+   - **`shouldWriteSettings()`**: return `true` (safe because step 5 stores the unlock timestamp locally via `SpUtils.putLong` instead of `Settings.System`)
 
 3. Add **API compatibility guards** — refer to the [minSdk Compatibility](#minsdk-compatibility-critical)
    table at the top of this skill for all required guards. Key points:
@@ -228,7 +228,7 @@ For any subdirectory found in step 2.0 that is **not** `landroid/` and is
 Copy from the most recent existing egg (e.g. `eggs/CinnamonBun`) and adapt:
 
 1. **`flags/Flags.java`** — package `com.android_<name>_egg.flags`, always returns `true`
-2. **`ComponentActivationActivity.java`** — enables DreamUniverse after egg unlock
+2. **`ComponentActivationActivity.java`** — enables DreamUniverse after egg unlock; replace `Settings.System.getLong(...)` with `SpUtils.getLong(context, unlockSettingsKey, 0)` (do not read/write `Settings.System`)
 
 ---
 
@@ -304,6 +304,14 @@ meta-data pointing at `@xml/<prefix>_landroid_dream`), and `PlatLogoActivity`
 uses `enableOnBackInvokedCallback="true"` with `tools:targetApi="33"`. Copy the
 exact attributes from the latest module rather than re-inventing them.
 
+> **Permission allowlist**: Merged release permissions and `<queries>` are
+> verified by `:app:checkReleaseManifestPermissions` against
+> `app/manifest-permissions-allowlist.txt`. Avoid keeping redundant or
+> system-only permissions from AOSP (such as `BIND_CONTROLS`, `WRITE_SETTINGS`,
+> or `READ_EXTERNAL_STORAGE`), and update the allowlist plus
+> `wiki/Privacy-policy.md` / `wiki/locale/zh-CN/Privacy-policy-zh-CN.md` if any
+> new permission is genuinely required.
+
 ---
 
 ## Phase 6: Register with Hilt/DI
@@ -312,6 +320,7 @@ Create `Android<VersionName>EasterEgg.kt` as an `@Module @InstallIn(SingletonCom
 object implementing both `EasterEggProvider` and `ComponentProvider`.
 
 - `provideEasterEgg()`: register with icon, name, API level, `PlatLogoActivity::class.java`
+- `providePrivacySpec()`: if the egg declares runtime permissions, override this to return an `EggPrivacySpec` (declaring `ConsentPolicy` and `runtimePermissions`, e.g. `EggPrivacySpec.PermissionSpec.POST_NOTIFICATIONS`)
 - `provideComponent()`: provide enable/disable logic for `DreamUniverse`
 - `provideTimelineEvents()`: add release timeline entries
 - `SnapshotProvider`: create a preview using `Starfield` + plat logo
@@ -344,12 +353,15 @@ If runtime permissions are declared:
    implementation(project(":eggs:<VersionName>"))
    ```
 
-2. Add the new `MainActivity` class to the `pagers` list in
-   `core/activity-actions/src/main/java/com/dede/android_eggs/util/actions/RequestNotificationPermissionAction.kt`
+2. Add the new Activity class to `core/activity-actions/src/main/java/com/dede/android_eggs/util/actions/RequestNotificationPermissionAction.kt`
    (newest egg first — the list is ordered newest to oldest):
-   ```kotlin
-   com.android_<name>_egg.landroid.MainActivity::class, // auto pilot
-   ```
+   - Use `directRequestPages` for normal UI activities (e.g. `landroid.MainActivity`, `NekoLand`):
+     ```kotlin
+     com.android_<name>_egg.landroid.MainActivity::class, // auto pilot
+     ```
+   - Use `noDisplayActivationPages` if the activity uses `Theme.NoDisplay` (handled via translucent `RequestPermissionActivity`).
+
+3. Also declare the runtime permissions in the egg's `providePrivacySpec()` override (see Phase 6).
 
 Skip this phase if no runtime permissions are declared.
 
@@ -376,6 +388,7 @@ startActivity(eggActivity);
 ./gradlew :eggs:<VersionName>:compileDebugKotlin
 ./gradlew :eggs:<VersionName>:compileDebugJavaWithJavac
 ./gradlew :core:activity-actions:compileDebugKotlin
+./gradlew :app:checkReleaseManifestPermissions
 ```
 
 Before compiling, create the module's `lint-baseline.xml` (required by

@@ -166,6 +166,7 @@ Common verification commands:
 ./gradlew :feature:neko-controls-widget:compileDebugKotlin
 ./gradlew :core:local-provider:compileDebugKotlin
 ./gradlew :baselineprofile:assembleBenchmarkRelease
+./gradlew :app:checkReleaseManifestPermissions
 ```
 
 Prefer the smallest module-specific compile/test command that covers the change.
@@ -274,6 +275,7 @@ three exceptions:
 - `app/src/main/res/xml/app_metadata.xml` — app-level instructions for AppFunctions agents.
 - `app/src/main/res/` — app resources, launcher icons (`mipmap-*`).
 - `app/proguard-rules.pro` — release ProGuard/R8 rules.
+- `app/manifest-permissions-allowlist.txt` — merged release manifest permission and `<queries>` allowlist checked by `:app:checkReleaseManifestPermissions`.
 - `app/src/main/generated/baselineProfiles/` — the committed Baseline and Startup Profile
   rules, written by `:app:generateBaselineProfile`; do not edit them by hand.
 
@@ -285,10 +287,10 @@ All core modules use `easter.eggs.compose.library` except where noted.
 
 | Module                            | Plugin                   | Namespace                                           | Purpose |
 |-----------------------------------|--------------------------|-----------------------------------------------------|---------|
-| `:core:activity-actions`          | compose.library          | `com.dede.android_eggs.activity_actions`            | Action definitions & launch helpers for Easter egg activities. Depends on ~12 `:eggs:*` modules. |
+| `:core:activity-actions`          | compose.library          | `com.dede.android_eggs.activity_actions`            | Action definitions, launch helpers, and `RequestPermissionActivity` for Easter egg activities. Depends on ~12 `:eggs:*` modules. |
 | `:core:alterable-adaptive-icon`   | compose.library          | `com.dede.android_eggs.alterable_adaptive_icon`     | Adaptive launcher icon switching with Compose UI preview. |
 | `:core:color-picker`              | compose.library          | `com.dede.android_eggs.color_picker`                | Compose color picker: `ColorPickerDialog`, the square SV palette, linear/vertical gradient sliders, preset swatches, inline editable hex input, `Checkerboard` and `ColorPickerUtilities`. |
-| `:core:composable`                | compose.library          | `com.dede.android_eggs.composable`                  | Shared Compose UI utilities, reusable composables, and `egg_stage` (`EggLogoStage`, `EggRevealEffect`, `EggBackgroundMode`, `EggImageCropMode`) shared by `:eggs:Base` and `:feature:my-eggs`. |
+| `:core:composable`                | compose.library          | `com.dede.android_eggs.composable`                  | Shared Compose UI utilities, reusable composables (including `PermissionRequester`), and `egg_stage` (`EggLogoStage`, `EggRevealEffect`, `EggBackgroundMode`, `EggImageCropMode`) shared by `:eggs:Base` and `:feature:my-eggs`. |
 | `:core:custom-tab-browser`        | library (non-Compose)    | `com.dede.android_eggs.browser`                     | AndroidX Custom Tabs browser integration. Keep this module browser-focused; do not add Compose UI here. |
 | `:core:egg-stats`                 | library (non-Compose)    | `com.dede.android_eggs.egg_stats`                   | Easter egg play history in a Room 3 database (`egg_stats.db`). One `egg_play_events` row per launch stores the egg's stable string id (`egg_key`), timestamp and launch source; first opened, last played and play count are aggregated by SQL rather than persisted separately. `egg_key` is the stats identity, equal to `EasterEgg.id` / `AndroidVersion.id` and matching `EasterEgg.equals/hashCode` and `lazyItemKey`; do not switch it back to a public/range api level and do not add a separate eggs table. `Migration(1, 2)` backfills `egg_key` from the v1 `api_level_first` column by matching `AndroidVersion.fullApiLevel` (unmapped rows keep a `legacy_<first>_<last>` key) so beta installs upgrade without losing data. |
 | `:core:icon-shape`                | compose.library          | `com.dede.android_eggs.icon_shape`                  | Launcher-icon masking shapes: `ShapeSpec` / `shapeSpecs`, the system icon mask (`SystemIconMaskUtil`) and path/polygon shape helpers. Reads `AppSettings.iconShape` via `:core:settings-state`, so icon renderers depend on this instead of on the settings UI kit. |
@@ -301,7 +303,7 @@ All core modules use `easter.eggs.compose.library` except where noted.
 | `:core:shortcut`                  | library (non-Compose)    | `com.dede.android_eggs.shortcut`                    | Launcher shortcut and app-icon shortcut support. |
 | `:core:system-colors`             | basic.library (non-Compose) | `com.dede.android_eggs.system_colors`            | Wallpaper-seeded dynamic system colors: startup color extraction engine (App Startup, API 27–30), tonal palette cache, bundled static palette resources (`values`/`values-v31`), API 30+ `ResourcesLoader` runtime overlay (`SystemColorResourcesOverlay` + `ColorResourcesTableCreator`) so `@color/system_*` XML drawables/icons follow custom/wallpaper palettes, and the `SystemColors` helper (`getColor` / `getSurfaceContainerColor` / `createDrawable` / `loadTintedDrawable`). The resolver follows the app color source (`AppSettings.colorSource`): custom/brand seeds generate the palettes from materialkolor's TonalSpot scheme (the same spec as the Compose theme), the dynamic source keeps the framework colors on API 31+ and the wallpaper seed on 27–30. `SystemColors` falls back to manual `LayerDrawable` / drawable tinting only on API 24–29. Eggs using the system colors declare `implementation(project(":core:system-colors"))` explicitly, both for drawables referencing `@color/system_*` and for Java callers of `SystemColors` (eggs/S, eggs/Tiramisu, eggs/JellyBean, analog-clock-widget, core/custom-tab-browser, core/theme, app). |
 | `:core:analog-clock`              | basic.library (non-Compose) | `com.dede.android_eggs.analog_clock`             | `AnalogClock` view using `@color/system_*` XML drawables (resolved via `ResourcesLoader` on API 30+, with `getSystemColor` manual tint fallback on API 24–29). Consumers: eggs/S, eggs/Tiramisu PlatLogo activities. |
-| `:core:provider`                  | basic.library (non-Compose) | `com.dede.basic.provider`                        | Easter egg provider contracts (`EasterEggProvider`, `ComponentProvider`, `SnapshotProvider`, `TimelineEvent`). Package/namespace kept as `com.dede.basic.provider`. Exposed to consumers via `:core:basic` `api` dependency. |
+| `:core:provider`                  | basic.library (non-Compose) | `com.dede.basic.provider`                        | Easter egg provider contracts (`EasterEggProvider`, `EggPrivacySpec`, `ComponentProvider`, `SnapshotProvider`, `TimelineEvent`). Package/namespace kept as `com.dede.basic.provider`. Exposed to consumers via `:core:basic` `api` dependency. |
 | `:core:theme`                     | compose.library          | `com.dede.android_eggs.views.theme`                 | Material 3 theme, colors, typography, theme resources, plus the night-mode and color-source preference accessors in `views.theme.settings`. |
 
 ### Dependency Rules for Core
