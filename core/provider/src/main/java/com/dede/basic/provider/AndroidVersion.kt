@@ -3,6 +3,18 @@ package com.dede.basic.provider
 /**
  * How a version was released, driving the "API X" label and the stable-first
  * lookup preference for ambiguous public api levels (e.g. 33 -> Tiramisu, not T Beta).
+ *
+ * Release order:
+ * - Traditional cycle (up to Android 16): PREVIEW (Developer Preview) -> BETA -> RELEASE.
+ * - Since Android 17, Google retired Developer Previews in favour of the continuously
+ *   updated Android Canary channel (not tracked as a version here), so the public cycle
+ *   starts at BETA (Beta 1..N, Platform Stability at Beta 3) and ends at RELEASE.
+ * - Quarterly QPRs from Android 16 QPR2 on are also RELEASE, carrying a non-zero minor
+ *   api level (e.g. 36.1, 37.1, 37.2), so one version can have several stable releases.
+ *
+ * DEV is a project-specific in-development marker (not a Google release stage), added
+ * by this app for versions catalogued before their first official Beta (e.g. Android 18).
+ * It ranks below PREVIEW in lookups and is excluded from statistics and action playback.
  */
 enum class ReleaseType { RELEASE, PREVIEW, BETA, DEV }
 
@@ -63,10 +75,10 @@ enum class AndroidVersion(
     LOLLIPOP_PREVIEW("android_l_preview", "L", fullApiLevel(21, -1), ReleaseType.PREVIEW),
     LOLLIPOP("android_5_0", "5.0", fullApiLevel(21)),
     LOLLIPOP_MR1("android_5_1", "5.1", fullApiLevel(22)),
-    M("android_6_0", "6.0", fullApiLevel(23)),
     M_PREVIEW("android_m_preview", "M", fullApiLevel(23, -1), ReleaseType.PREVIEW),
-    N("android_7_0", "7.0", fullApiLevel(24)),
+    M("android_6_0", "6.0", fullApiLevel(23)),
     N_PREVIEW("android_n_preview", "N", fullApiLevel(24, -1), ReleaseType.PREVIEW),
+    N("android_7_0", "7.0", fullApiLevel(24)),
     N_MR1("android_7_1", "7.1", fullApiLevel(25)),
     O("android_8_0", "8.0", fullApiLevel(26)),
     O_MR1("android_8_1", "8.1", fullApiLevel(27)),
@@ -84,11 +96,12 @@ enum class AndroidVersion(
     CINNAMON_BUN("android_17", "17", fullApiLevel(37)),
     CINNAMON_BUN_1("android_17_1", "17.1", fullApiLevel(37, 1)),
     CINNAMON_BUN_2("android_17_2", "17.2", fullApiLevel(37, 2)),
-    NEXT("android_next", "18", fullApiLevel(38), ReleaseType.DEV),
+    DAIFUKU("android_18", "18", fullApiLevel(38), ReleaseType.DEV),
+    NEXT("android_next", "Next", fullApiLevel(99), ReleaseType.DEV),
     ;
 
     companion object {
-        val byFullApiLevel: Map<Int, AndroidVersion> = values().associateBy { it.fullApiLevel }
+        val byFullApiLevel: Map<Int, AndroidVersion> = entries.associateBy { it.fullApiLevel }
     }
 
     /**

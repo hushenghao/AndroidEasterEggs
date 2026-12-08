@@ -50,7 +50,7 @@ object AndroidNextEasterEgg {
             iconRes = LOGO_RES,
             nameRes = NICKNAME_RES,
             nicknameRes = NICKNAME_RES,
-            version = AndroidVersion.NEXT,
+            version = AndroidVersion.DAIFUKU,
         ) {
             override fun onEasterEggAction(context: Context): Boolean {
                 overlayManager.show(AndroidNextTimelineRoute)
