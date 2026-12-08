@@ -1,5 +1,12 @@
 # Changelog
 
+### v5.8.1 (2026-12-08)
+
+- Support lightweight Markdown rendering in the FOSS update dialog
+- Fix FOSS update dialog unable to scroll vertically on long changelogs and cap its maximum height
+- Open FOSS update download links in the system browser
+- Fix Android 18 timeline dialog logo edge clipping
+
 ### v5.8.0 (2026-12-08)
 
 - Add Android 18 (Daifuku) timeline

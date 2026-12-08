@@ -1,0 +1,4 @@
+- Support lightweight Markdown rendering in the FOSS update dialog
+- Fix FOSS update dialog unable to scroll vertically on long changelogs and cap its maximum height
+- Open FOSS update download links in the system browser
+- Fix Android 18 timeline dialog logo edge clipping
