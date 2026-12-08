@@ -1,6 +1,6 @@
 # 更新日志
 
-### v5.7.1
+### v5.8.0 (2026-12-08)
 
 - 添加 Android 18 (Daifuku) 时间线
 - 添加自定义彩蛋，支持图标、动效与背景样式 [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
@@ -11,6 +11,7 @@
 - 修复预览版与 Beta 版彩蛋缺失发布日期的问题
 - 修复快照视图小尺寸下失真与重叠的问题
 - 主题色选择器改为仅选色相
+- 优化隐私政策同意流程与权限管理 [#1058](https://github.com/hushenghao/AndroidEasterEggs/issues/1058)
 
 ### v5.7.0 (2026-11-24)
 

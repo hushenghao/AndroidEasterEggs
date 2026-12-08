@@ -95,7 +95,7 @@ Auto-injected dependencies (no explicit declaration needed in module build file)
 | Hilt        | 2.60.1 | `gradle/libs.versions.toml`                             |
 | Compose BOM | 2026.12.00 | `gradle/libs.versions.toml`                         |
 | applicationId | `com.dede.android_eggs` | `app/build.gradle.kts`                      |
-| versionName | 5.7.1  | `app/build.gradle.kts`                                  |
+| versionName | 5.8.0  | `app/build.gradle.kts`                                  |
 | versionCode | 84     | `app/build.gradle.kts`                                  |
 
 ## Build System
@@ -114,7 +114,7 @@ Auto-injected dependencies (no explicit declaration needed in module build file)
 
 | Property                     | Default | Purpose |
 |------------------------------|---------|---------|
-| `eggs.androidNext.enable`    | `false` | Gates `:app`'s dependency on `:eggs:AndroidNext` (build-logic `EasterEggsApp.kt`). The module is always listed in `settings.gradle.kts`. |
+| `eggs.androidNext.enable`    | `true`  | Gates `:app`'s dependency on `:eggs:AndroidNext` (build-logic `EasterEggsApp.kt`). The module is always listed in `settings.gradle.kts`. |
 | `eggs.baselineProfile.connected` | `false` | `:baselineprofile` generates Baseline Profiles on the attached device instead of its managed device (`-Peggs.baselineProfile.connected=true`). |
 | `org.gradle.parallel`        | `true`  | Parallel project execution |
 | `org.gradle.configuration-cache` | `true` | Enable configuration cache |

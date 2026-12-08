@@ -7,3 +7,4 @@
 - Fix missing preview and Beta egg release dates
 - Fix snapshot distortion and overlap at small sizes
 - Rework theme color picker to hue-only
+- Improve privacy consent and permission handling #1058

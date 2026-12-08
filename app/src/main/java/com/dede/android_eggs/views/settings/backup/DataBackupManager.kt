@@ -154,9 +154,11 @@ internal object DataBackupManager {
         }
 
         if (data.appIcon != null) {
-            runCatching {
+            try {
                 val icon = AppIcon.valueOf(data.appIcon)
                 AppIconPrefUtil.switchIcon(applicationContext, icon)
+            } catch (_: Exception) {
+                // Ignore unknown or unavailable app icon names from backups.
             }
         }
 

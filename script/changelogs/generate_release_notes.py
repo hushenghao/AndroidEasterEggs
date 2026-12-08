@@ -78,6 +78,7 @@ def get_commit_messages(from_ref: Optional[str], to_ref: str) -> list[str]:
 
 _CONVENTIONAL_RE = re.compile(
     r'^(?P<type>feat|fix|chore|build|ci|del|style|doc|docs|refactor|perf|pref|test)'
+    r'(?:\([^)]+\))?!?'
     r':\s*(?P<desc>.*?)(?:\s*[(（]\s*#(?P<pr>\d+)\s*[)）])?\s*$'
 )
 

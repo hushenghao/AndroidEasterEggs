@@ -1,6 +1,6 @@
 # Changelog
 
-### v5.7.1
+### v5.8.0 (2026-12-08)
 
 - Add Android 18 (Daifuku) timeline
 - Add custom egg maker with icons, effects, and backgrounds [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
@@ -11,6 +11,7 @@
 - Fix missing preview and Beta egg release dates
 - Fix snapshot distortion and overlap at small sizes
 - Rework theme color picker to hue-only
+- Improve privacy consent and permission handling [#1058](https://github.com/hushenghao/AndroidEasterEggs/issues/1058)
 
 ### v5.7.0 (2026-11-24)
 
