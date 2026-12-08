@@ -102,6 +102,16 @@ contain new features or logic changes. Follow this process:
    subdirectories or declared components beyond what the previous egg module has.
    This prevents missing new egg content that was added in this release.
 
+## Phase 0.5: Scaffold & Register Module
+
+1. Create `eggs/<VersionName>/` and its `build.gradle.kts` with
+   `id("easter.eggs.compose.library")` (or `build.gradle` with `easter.eggs.library` for
+   legacy eggs), setting `namespace = "com.android_<name>_egg"` and
+   `resourcePrefix = "<prefix>_"`.
+2. Register `":eggs:<VersionName>"` in `settings.gradle.kts`.
+3. Add `implementation(project(":eggs:<VersionName>"))` to `app/build.gradle.kts`.
+4. Update `eggs/AGENTS.md` with the new module entry when finished.
+
 ---
 
 ## Phase 1: Fetch and adapt PlatLogoActivity.java
@@ -422,6 +432,10 @@ files. The Kotlin compiler will not catch runtime API level violations — only
 # Scan all new files for unguarded high-API calls
 grep -rnE "NotificationChannel|ColorSpace|VibratorManager|VibrationEffect\.start|CombinedVibration|WindowInsets\.Type\b|setDecorFitsSystemWindows|getWindowInsetsController|Handler\.createAsync" eggs/<VersionName>/src/
 ```
+
+Finally, add the new egg's deep-link `api -> Activity` mapping to
+`baselineprofile/src/main/kotlin/com/dede/android_eggs/baselineprofile/Eggs.kt` so
+`SmokeTest` covers it.
 
 ---
 

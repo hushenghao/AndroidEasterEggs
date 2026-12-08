@@ -82,5 +82,20 @@ python3 generate_release_notes.py --current-tag v5.3.0 --output release_notes.md
 - Groups by type and outputs Markdown
 - Deduplicates entries with the same description, merging their PR/issue refs
   (e.g. repeated `New translations from Crowdin` commits become one line: `(#942, #945, ...)`)
-- `ci:` commits are excluded (infrastructure noise)
+- `ci:` and `test:` commits are excluded from the generated output
 - `--draft` mode produces a flat list suitable for pasting into `CHANGELOG.md`
+
+### Commit type mapping
+
+| Prefix | Release Notes Section | Usage |
+|--------|-----------------------|-------|
+| `feat` | ✨ New Features | New features or user-facing capabilities (including new UI styles/layouts) |
+| `fix` | 🐛 Bug Fixes | Bug fixes (including UI visual, alignment, or layout fixes) |
+| `perf` (`pref`) | ⚡ Performance Improvements | Performance improvements |
+| `refactor` | ♻️ Code Refactoring | Code refactoring without changing external behavior |
+| `style` | 🎨 Code Style | **Code formatting, whitespace, or lint suppressions only** — do not use for UI visual/layout changes |
+| `doc` / `docs` | 📝 Documentation | Documentation updates |
+| `build` | 🏗️ Build System | Build scripts, Gradle config, or dependency updates |
+| `chore` | 🔧 Chores | Routine maintenance, release prep, or IDE config |
+| `del` | 🗑️ Removals | Removing features, modules, or deprecated code |
+| `ci` / `test` | _(excluded)_ | CI workflows and test changes |

@@ -15,7 +15,7 @@ It serves three core functions:
 |--------------|---------|
 | `BaselineProfileGenerator.kt` | JUnit test collecting runtime rules for startup, main screen browsing, search, settings drawer, and core Easter eggs. |
 | `StartupBenchmarks.kt` | Macrobenchmark comparing cold start performance with and without Baseline Profiles (`CompilationMode.None` vs `CompilationMode.Partial(Require)`). |
-| `SmokeTest.kt` | Black-box smoke test verifying that the home UI, search, settings, and all supported `egg://easter_egg/api/<level>` deep links launch without crashing. |
+| `SmokeTest.kt` | Black-box smoke test verifying that the home UI, search, settings, and all supported `egg://easter_egg/api/<level>` deep links launch without crashing, and on API 36+ that the six AppFunctions (list/search/launch/icon/cat/rocket launcher) remain registered and executable. |
 | `Journeys.kt` | Reusable UIAutomator interaction flows (first-launch welcome acceptance, home wait, egg list scrolling, search, settings drawer). |
 | `Eggs.kt` | Static mapping table of all Easter egg API levels (API 1–37) to their target entry Activities. |
 | `Shell.kt` | Shell command utilities (resolving launcher activities, reading resumed activity from `dumpsys`, checking `logcat -b crash`). |
@@ -85,6 +85,9 @@ Measures 10 cold-start iterations and prints timing metrics comparing uncompiled
   - When new high-priority Easter eggs are added to the active sampling list (`PROFILED_EGG_LEVELS` in `BaselineProfileGenerator.kt`).
 - **When Adding / Modifying Easter Eggs**:
   - Update `EGGS` in `baselineprofile/src/main/kotlin/com/dede/android_eggs/baselineprofile/Eggs.kt` whenever an egg's entry Activity is added, renamed, or repointed.
+- **Connected Test Behavior & Scope**:
+  - `android.injected.androidTest.leaveApksInstalledAfterRun=true` in `gradle.properties` prevents AGP from uninstalling the app and wiping its data after connected tests.
+  - Benchmarks belong on physical devices; do not run them on emulators or on every pull request.
 - **Flavors & Variants Compatibility**:
   - The profile generator uses `missingDimensionStrategy("app", "foss")` and `missingDimensionStrategy("track", "product")`.
   - **Single Profile for All Variants**: Because profile rules are class- and method-based and `mergeIntoMain = true` is configured, one unified profile serves every flavor (FOSS, Market, Beta, Product).
