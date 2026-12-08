@@ -53,6 +53,7 @@ import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.android_eggs.views.main.compose.EasterEggLogo
 import com.dede.android_eggs.views.main.util.EasterEggHelp
 import com.dede.basic.provider.EasterEgg
+import com.dede.basic.provider.ReleaseType
 import com.dede.basic.toast
 import com.dede.basic.utils.AppLocaleDateFormatter
 import dagger.Module
@@ -87,7 +88,7 @@ class EggStatsViewModel @Inject constructor(
     repository: EasterEggRepository,
     private val eggStatsRepository: EggStatsRepository,
 ) : ViewModel() {
-    val easterEggs = repository.pureEasterEggs
+    val easterEggs = repository.pureEasterEggs.filter { it.version.releaseType != ReleaseType.DEV }
     val summaries = eggStatsRepository.observeSummaries()
 
     suspend fun clearStats() {

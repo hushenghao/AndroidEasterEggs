@@ -60,6 +60,7 @@ private fun ReleaseType.priority(): Int = when (this) {
     ReleaseType.RELEASE -> 3
     ReleaseType.BETA -> 2
     ReleaseType.PREVIEW -> 1
+    ReleaseType.DEV -> 0
 }
 
 open class EasterEgg @JvmOverloads constructor(

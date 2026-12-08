@@ -1,8 +1,9 @@
-- Add Material You colors to the Jelly Bean egg
-- Allow typing a hex color into the color picker #1053
-- Add custom Easter egg maker with gallery/preset icons, tap effects, and background styles #1012
-- Add Cat gallery search for Neko collections and editor favorites #1057
-- Rework theme color picker as hue-only
-- Fix the Easter egg colors to follow the app color source
-- Fix the missing release dates of the preview and Beta Easter eggs
-- Fix snapshot view distortion and overlap at small sizes
+- Add Android 18 (Daifuku) preview egg and timeline
+- Add custom egg maker with icons, effects, and backgrounds #1012
+- Add Cat gallery search for Neko and favorites #1057
+- Add Material You colors to Jelly Bean egg
+- Support hex input in color picker #1053
+- Fix egg colors following app color source
+- Fix missing preview and Beta egg release dates
+- Fix snapshot distortion and overlap at small sizes
+- Rework theme color picker to hue-only

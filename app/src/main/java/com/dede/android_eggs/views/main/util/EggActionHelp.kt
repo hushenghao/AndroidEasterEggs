@@ -20,6 +20,7 @@ import com.dede.basic.Utils
 import com.dede.basic.checkSelfPermissions
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EggPrivacySpec
+import com.dede.basic.provider.ReleaseType
 import com.dede.basic.toast
 import com.dede.basic.uiHandler
 import java.lang.ref.WeakReference
@@ -134,7 +135,9 @@ object EggActionHelp {
             if (!egg.onEasterEggAction(context)) {
                 NoEggAction.invoke(context)
             } else {
-                EggStatsRepository.from(context).recordPlayAsync(egg.id, source)
+                if (egg.version.releaseType != ReleaseType.DEV) {
+                    EggStatsRepository.from(context).recordPlayAsync(egg.id, source)
+                }
                 requestLaunchPermissionsIfNeeded(context, privacySpec)
             }
             return

@@ -9,23 +9,43 @@ import java.time.LocalDate
 import java.time.Month
 import kotlin.math.cos
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 internal fun getReleaseDate(): LocalDate {
     return LocalDate.of(AndroidNextEasterEgg.RELEASE_YEAR, AndroidNextEasterEgg.RELEASE_MONTH, 1)
 }
 
-internal fun getLocaleFormatMonth(month: Month): String {
-    return AppLocaleDateFormatter.getInstance("MMMM").format(month)
+internal fun getLocaleFormatMonth(month: Month, short: Boolean = false): String {
+    val pattern = if (short) {
+        "MMM"
+    } else {
+        "MMMM"
+    }
+    return AppLocaleDateFormatter.getInstance(pattern).format(month)
 }
 
 internal fun TextLayoutResult.getFixedSize(): Size {
+    if (lineCount == 0) {
+        return Size.Zero
+    }
     val height = getLineBottom(lineCount - 1)
     var width = 0f
     for (index in 0..<lineCount) {
-        width = max(getLineRight(index), width)
+        width = max(getLineRight(index) - getLineLeft(index), width)
     }
     return Size(width, height)
+}
+
+internal fun TextLayoutResult.getMinLineLeft(): Float {
+    if (lineCount == 0) {
+        return 0f
+    }
+    var minLeft = getLineLeft(0)
+    for (index in 1..<lineCount) {
+        minLeft = min(minLeft, getLineLeft(index))
+    }
+    return minLeft
 }
 
 internal fun Float.toRadians(): Float = Math.toRadians(this.toDouble()).toFloat()

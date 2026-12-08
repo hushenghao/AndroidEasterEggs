@@ -4,7 +4,7 @@ package com.dede.basic.provider
  * How a version was released, driving the "API X" label and the stable-first
  * lookup preference for ambiguous public api levels (e.g. 33 -> Tiramisu, not T Beta).
  */
-enum class ReleaseType { RELEASE, PREVIEW, BETA }
+enum class ReleaseType { RELEASE, PREVIEW, BETA, DEV }
 
 /** `Build.VERSION_CODES_FULL#SDK_INT_MULTIPLIER`. */
 const val SDK_INT_MULTIPLIER = 100_000
@@ -84,7 +84,7 @@ enum class AndroidVersion(
     CINNAMON_BUN("android_17", "17", fullApiLevel(37)),
     CINNAMON_BUN_1("android_17_1", "17.1", fullApiLevel(37, 1)),
     CINNAMON_BUN_2("android_17_2", "17.2", fullApiLevel(37, 2)),
-    NEXT("android_next", "Next", fullApiLevel(38), ReleaseType.PREVIEW),
+    NEXT("android_next", "18", fullApiLevel(38), ReleaseType.DEV),
     ;
 
     companion object {

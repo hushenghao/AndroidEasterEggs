@@ -23,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,9 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
+import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.navigation.OverlayContentProvider
 import com.dede.android_eggs.navigation.OverlayRoute
-import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -58,7 +57,10 @@ object AndroidNextOverlayProvider : OverlayContentProvider {
 
     @Composable
     override fun Content(onDismiss: () -> Unit) {
-        AndroidNextTimelineDialog(onDismiss = onDismiss)
+        AndroidNextTimelineDialog(
+            logoRes = R.drawable.android_18_platlogo,
+            onDismiss = onDismiss
+        )
     }
 }
 

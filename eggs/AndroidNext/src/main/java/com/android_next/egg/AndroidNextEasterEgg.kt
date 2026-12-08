@@ -24,21 +24,23 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object AndroidNextEasterEgg {
 
-    internal const val RELEASE_YEAR = 2026
-    internal val BETA_RELEASE_MONTH = Month.FEBRUARY
-    internal val PLATFORM_STABILITY_MONTH = Month.MAY
-    internal val RELEASE_MONTH = Month.AUGUST
+    // Beta 1 shipped on 2026-12-03, Platform Stability is targeted for 2027-02,
+    // and the final release window is 2027 Q2 (June is the last month of Q2).
+    internal const val RELEASE_YEAR = 2027
+    internal val BETA_RELEASE_MONTH = Month.DECEMBER
+    internal val PLATFORM_STABILITY_MONTH = Month.FEBRUARY
+    internal val RELEASE_MONTH = Month.JUNE
 
-    private const val TIMELINE_EVENT = "Wow, Android Next."
+    private const val TIMELINE_EVENT = "Wow, Android 18."
 
     @StringRes
     private val NICKNAME_RES: Int = R.string.nickname_android_next
 
     @DrawableRes
-    private val LOGO_RES: Int = R.drawable.ic_droid_logo
+    private val LOGO_RES: Int = R.drawable.android_18_platlogo
 
     @DrawableRes
-    private val PLATLOGO_RES: Int = R.drawable.android_17_platlogo
+    private val PLATLOGO_RES: Int = R.drawable.img_android_18
 
     @Provides
     @IntoSet
@@ -59,11 +61,12 @@ object AndroidNextEasterEgg {
                 return object : SnapshotProvider() {
                     override fun create(context: Context): View {
                         return ImageView(context).apply {
+                            scaleType = ImageView.ScaleType.CENTER_CROP
                             setImageDrawable(context.requireDrawable(PLATLOGO_RES))
                         }
                     }
 
-                    override val includeBackground: Boolean = false
+                    override val includeBackground: Boolean = true
                 }
             }
 
