@@ -5,6 +5,7 @@ package com.android_next.egg
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,9 +24,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
@@ -35,6 +38,10 @@ import com.dede.android_eggs.composable.ScrollableModalBottomSheet
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.navigation.OverlayContentProvider
 import com.dede.android_eggs.navigation.OverlayRoute
+import com.dede.basic.isAdaptiveIconDrawable
+import com.dede.basic.requireDrawable
+import com.dede.basic.withBackground
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -98,11 +105,33 @@ fun AndroidNextTimelineDialog(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                AlterableAdaptiveIcon(
-                    modifier = Modifier.size(42.dp),
-                    clipShape = IconShapePrefUtil.getIconShape(),
-                    res = logoRes,
-                )
+                val isAdaptiveIcon = remember(logoRes) { context.isAdaptiveIconDrawable(logoRes) }
+                val iconShape = IconShapePrefUtil.getIconShape()
+                if (isAdaptiveIcon) {
+                    AlterableAdaptiveIcon(
+                        modifier = Modifier.size(42.dp),
+                        clipShape = iconShape,
+                        res = logoRes,
+                    )
+                } else {
+                    val colorScheme = MaterialTheme.colorScheme
+                    val drawable = remember(logoRes, context, colorScheme) {
+                        context.requireDrawable(logoRes)
+                    }
+                    val withBackground = remember(logoRes) { context.withBackground(logoRes) }
+                    val logoModifier = if (withBackground) {
+                        Modifier
+                            .size(42.dp)
+                            .clip(iconShape)
+                    } else {
+                        Modifier.size(42.dp)
+                    }
+                    Image(
+                        painter = rememberDrawablePainter(drawable),
+                        contentDescription = null,
+                        modifier = logoModifier,
+                    )
+                }
                 Text(
                     text = stringResource(id = titleRes),
                     style = MaterialTheme.typography.titleLarge,
