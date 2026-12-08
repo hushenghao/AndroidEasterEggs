@@ -2,7 +2,7 @@
 
 ### v5.7.1
 
-- Add Android 18 (Daifuku) preview egg and timeline
+- Add Android 18 (Daifuku) timeline
 - Add custom egg maker with icons, effects, and backgrounds [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
 - Add Cat gallery search for Neko and favorites [#1057](https://github.com/hushenghao/AndroidEasterEggs/issues/1057)
 - Add Material You colors to Jelly Bean egg

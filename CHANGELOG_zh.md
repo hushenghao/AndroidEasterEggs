@@ -2,7 +2,7 @@
 
 ### v5.7.1
 
-- 添加 Android 18 (Daifuku) 预览彩蛋与时间线
+- 添加 Android 18 (Daifuku) 时间线
 - 添加自定义彩蛋，支持图标、动效与背景样式 [#1012](https://github.com/hushenghao/AndroidEasterEggs/issues/1012)
 - 猫咪编辑器新增图鉴，支持搜索 Neko 与收藏猫咪 [#1057](https://github.com/hushenghao/AndroidEasterEggs/issues/1057)
 - 为 Jelly Bean 彩蛋添加 Material You 配色
