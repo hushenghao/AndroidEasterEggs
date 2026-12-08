@@ -70,6 +70,11 @@ object CustomTabsBrowser {
     }
 
     @JvmStatic
+    fun launchUrlByBrowser(context: Context, url: String) {
+        launchUrlByBrowser(context, url.toUri())
+    }
+
+    @JvmStatic
     fun launchUrlByBrowser(context: Context, uri: Uri) {
         val target = Intent(Intent.ACTION_VIEW, uri)
         val intent = context.createChooser(target)

@@ -4,11 +4,15 @@ package com.dede.android_eggs.views.settings.compose.options
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.rounded.Upgrade
@@ -28,22 +32,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.R
+import com.dede.android_eggs.composable.markdown.MarkdownText
 import com.dede.android_eggs.flavor.FlavorFeatures
 import com.dede.android_eggs.flavor.LatestVersion
-import com.dede.android_eggs.util.AGPUtils
-import com.dede.android_eggs.util.compareStringVersion
-import com.dede.android_eggs.views.main.compose.rememberPrivacyPolicyGuard
+import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.settings_ui.basic.Option
 import com.dede.android_eggs.settings_ui.basic.OptionShapes
 import com.dede.android_eggs.settings_ui.basic.imageVectorIconBlock
-import com.dede.android_eggs.icon_shape.IconShapePrefUtil
+import com.dede.android_eggs.util.AGPUtils
+import com.dede.android_eggs.util.CustomTabsBrowser
+import com.dede.android_eggs.util.compareStringVersion
+import com.dede.android_eggs.views.main.compose.rememberPrivacyPolicyGuard
 import com.dede.basic.Utils
 import com.dede.basic.toast
 import kotlinx.coroutines.launch
@@ -129,7 +135,7 @@ private fun UpgradeIconButton(onNewVersion: (LatestVersion) -> Unit) {
 
 @Composable
 private fun UpgradeDialog(version: LatestVersion, onDismiss: () -> Unit) {
-    val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -147,30 +153,30 @@ private fun UpgradeDialog(version: LatestVersion, onDismiss: () -> Unit) {
             }
         },
         text = {
-            val annotatedString = buildAnnotatedString {
-                append(version.changelog)
-
-                val regex = Regex("#(\\d+)")
-                regex.findAll(version.changelog)
-                    .forEach { match ->
-                        // issue or pull request id
-                        // github can automatically redirect to correct page
-                        val id = match.groupValues.getOrNull(1) ?: ""
-                        val url = stringResource(R.string.url_github_issues_id, id)
-                        addLink(
-                            LinkAnnotation.Url(url = url, linkInteractionListener = {
-                                uriHandler.openUri(url)
-                            }),
-                            match.range.first, match.range.last + 1
-                        )
-                    }
+            val scrollState = rememberScrollState()
+            val resources = LocalResources.current
+            val containerSize = LocalWindowInfo.current.containerSize
+            val maxContentHeight = with(LocalDensity.current) {
+                (containerSize.height.toDp() * 0.48f).coerceAtMost(380.dp)
             }
-            Text(text = annotatedString)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = maxContentHeight)
+                    .verticalScroll(scrollState),
+            ) {
+                MarkdownText(
+                    markdown = version.changelog,
+                    issueUrlProvider = { id ->
+                        resources.getString(R.string.url_github_issues_id, id)
+                    },
+                )
+            }
         },
         confirmButton = {
             TextButton(
                 onClick = {
-                    uriHandler.openUri(version.downloadUrl)
+                    CustomTabsBrowser.launchUrlByBrowser(context, version.downloadUrl)
                 }
             ) {
                 Text(text = stringResource(StringR.string.label_update))
