@@ -27,8 +27,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -164,8 +165,11 @@ private fun EggScreenScaffoldCompact(
                 ),
                 windowInsets = WindowInsets(0, 0, 0, 0),
             ) {
-                val maxWidth = LocalConfiguration.current.smallestScreenWidthDp * 0.8f
-                Box(modifier = Modifier.sizeIn(maxWidth = maxWidth.dp)) {
+                val containerSize = LocalWindowInfo.current.containerSize
+                val maxWidth = with(LocalDensity.current) {
+                    minOf(containerSize.width, containerSize.height).toDp() * 0.8f
+                }
+                Box(modifier = Modifier.sizeIn(maxWidth = maxWidth)) {
                     SettingsScreen(drawerState)
                 }
             }

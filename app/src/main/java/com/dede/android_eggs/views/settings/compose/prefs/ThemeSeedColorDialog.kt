@@ -25,7 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.color_picker.LinearGradientSlider
@@ -75,11 +76,14 @@ fun ThemeSeedColorDialog(
         return
     }
 
-    val screenHeightDp = LocalConfiguration.current.screenHeightDp
+    val containerSize = LocalWindowInfo.current.containerSize
+    val containerHeight = with(LocalDensity.current) {
+        containerSize.height.toDp()
+    }
     // The egg card preview roughly doubles the dialog height; on short windows
     // (landscape phones, split screen) drop just the card and keep the compact color
     // preview row, so the color swatch and the slider stay visible.
-    val showEggCard = screenHeightDp >= 640
+    val showEggCard = containerHeight >= 640.dp
 
     val initialHue = remember(initialColor) {
         hueOfSeedColor(initialColor)
