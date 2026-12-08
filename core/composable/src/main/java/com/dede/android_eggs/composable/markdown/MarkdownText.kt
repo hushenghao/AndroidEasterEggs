@@ -139,6 +139,9 @@ fun MarkdownText(
                 }
 
                 is MarkdownBlock.BlockQuote -> {
+                    if (block.inlines.isEmpty()) {
+                        continue
+                    }
                     val annotated = remember(block.inlines, linkColor, codeBackground, effectiveOnLinkClick) {
                         buildMarkdownAnnotatedString(
                             inlines = block.inlines,
@@ -321,7 +324,11 @@ private fun AnnotatedString.Builder.appendInlines(
                             ),
                         ),
                         linkInteractionListener = {
-                            onLinkClick(inline.url)
+                            if (inline.url.startsWith("http://", ignoreCase = true) ||
+                                inline.url.startsWith("https://", ignoreCase = true)
+                            ) {
+                                onLinkClick(inline.url)
+                            }
                         },
                     ),
                 ) {

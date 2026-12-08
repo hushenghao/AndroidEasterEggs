@@ -412,4 +412,84 @@ class MarkdownParserTest {
             blocks,
         )
     }
+
+    @Test
+    fun `falls back to parsed label for non-http links`() {
+        val md = "[note](#section) [doc](docs/a.md) [xss](javascript:alert(1)) [**bold**](#sec)"
+        val blocks = MarkdownParser.parse(md)
+        val paragraph = blocks.single() as MarkdownBlock.Paragraph
+        assertEquals(
+            listOf(
+                MarkdownInline.Text("note"),
+                MarkdownInline.Text(" "),
+                MarkdownInline.Text("doc"),
+                MarkdownInline.Text(" "),
+                MarkdownInline.Text("xss"),
+                MarkdownInline.Text(" "),
+                MarkdownInline.Bold(listOf(MarkdownInline.Text("bold"))),
+            ),
+            paragraph.inlines,
+        )
+    }
+
+    @Test
+    fun `parses image syntax and nested badge links`() {
+        val md = "![alt](https://example.com/img.png) ![](https://example.com/empty.png)[![badge](https://img.shields.io/badge)](https://example.com)"
+        val blocks = MarkdownParser.parse(md)
+        val paragraph = blocks.single() as MarkdownBlock.Paragraph
+        assertEquals(
+            listOf(
+                MarkdownInline.Text("alt "),
+                MarkdownInline.Link(
+                    label = listOf(MarkdownInline.Text("badge")),
+                    url = "https://example.com",
+                ),
+            ),
+            paragraph.inlines,
+        )
+    }
+
+    @Test
+    fun `skips empty blockquotes`() {
+        val md = """
+            >
+            >   
+            >
+        """.trimIndent()
+        assertEquals(emptyList<MarkdownBlock>(), MarkdownParser.parse(md))
+    }
+
+    @Test
+    fun `parses compound emphasis closing boundary`() {
+        val md = "**bold *italic***"
+        val blocks = MarkdownParser.parse(md)
+        val paragraph = blocks.single() as MarkdownBlock.Paragraph
+        assertEquals(
+            listOf(
+                MarkdownInline.Bold(
+                    listOf(
+                        MarkdownInline.Text("bold "),
+                        MarkdownInline.Italic(listOf(MarkdownInline.Text("italic"))),
+                    )
+                )
+            ),
+            paragraph.inlines,
+        )
+    }
+
+    @Test
+    fun `caps inline recursion depth safely`() {
+        val md = "**a ".repeat(12) + "core" + "**".repeat(12)
+        val blocks = MarkdownParser.parse(md)
+        val paragraph = blocks.single() as MarkdownBlock.Paragraph
+
+        var current: List<MarkdownInline> = paragraph.inlines
+        var depth = 0
+        while (true) {
+            val bold = current.filterIsInstance<MarkdownInline.Bold>().firstOrNull() ?: break
+            depth++
+            current = bold.children
+        }
+        assertEquals(8, depth)
+    }
 }

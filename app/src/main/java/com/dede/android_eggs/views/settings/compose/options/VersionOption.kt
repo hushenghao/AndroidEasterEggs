@@ -1,7 +1,6 @@
-@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
-
 package com.dede.android_eggs.views.settings.compose.options
 
+import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.rounded.Upgrade
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -60,7 +58,7 @@ import com.dede.android_eggs.resources.R as StringR
 fun VersionOption(shape: Shape = OptionShapes.defaultShape) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
-    val (versionName, versionCode) = remember(context) { Utils.getAppVersionPair(context) }
+    val [versionName, versionCode] = remember(context) { Utils.getAppVersionPair(context) }
     var newVersion: LatestVersion? by remember { mutableStateOf(null) }
     val resources = LocalResources.current
     Option(
@@ -113,18 +111,21 @@ private fun UpgradeIconButton(onNewVersion: (LatestVersion) -> Unit) {
                     return@launch
                 }
 
-                val latestVersion = FlavorFeatures.get().checkUpdate(activity).getOrNull()
-                if (latestVersion != null) {
-                    if (compareStringVersion(
-                            latestVersion.versionName,
-                            Utils.getAppVersionPair(context).first
-                        ) > 0
-                    ) {
-                        onNewVersion(latestVersion)
-                    } else {
-                        context.toast(StringR.string.toast_no_update_found)
+                FlavorFeatures.get().checkUpdate(activity)
+                    .onSuccess { latestVersion ->
+                        if (compareStringVersion(
+                                latestVersion.versionName,
+                                Utils.getAppVersionPair(context).first
+                            ) > 0
+                        ) {
+                            onNewVersion(latestVersion)
+                        } else {
+                            context.toast(StringR.string.toast_no_update_found)
+                        }
                     }
-                }
+                    .onFailure {
+                        Log.w(FlavorFeatures.TAG, "checkUpdate failed: ${it.message}", it)
+                    }
                 enabled = true
             }
         }

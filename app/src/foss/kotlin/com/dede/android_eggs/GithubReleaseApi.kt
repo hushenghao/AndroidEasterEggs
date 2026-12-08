@@ -15,6 +15,7 @@ import io.ktor.client.request.headers
 import io.ktor.client.request.request
 import io.ktor.client.request.url
 import io.ktor.http.HttpHeaders.Accept
+import io.ktor.http.HttpHeaders.UserAgent
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode.Companion.OK
 import io.ktor.serialization.kotlinx.json.json
@@ -44,6 +45,7 @@ object GithubReleaseApi {
         install(ContentNegotiation) {
             json(Json {
                 ignoreUnknownKeys = true
+                coerceInputValues = true
             })
         }
         install(HttpTimeout) {
@@ -60,12 +62,15 @@ object GithubReleaseApi {
                 block()
             }
             if (response.status != OK) {
-                return Result.failure(IOException("Unexpected response status: ${response.status}"))
+                val error = IOException("Unexpected response status: ${response.status}")
+                Log.w("GithubReleaseApi", error.message, error)
+                return Result.failure(error)
             }
             return Result.success(response.body<T>())
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            Log.w("GithubReleaseApi", "Request failed: ${e.message}", e)
             return Result.failure(e)
         }
     }
@@ -76,6 +81,7 @@ object GithubReleaseApi {
             url(LATEST_RELEASE_URL)
             headers {
                 append(Accept, "application/vnd.github+json")
+                append(UserAgent, "AndroidEasterEggs/${BuildConfig.VERSION_NAME}")
                 append("X-GitHub-Api-Version", "2022-11-28")
             }
         }
@@ -91,9 +97,9 @@ private data class GitHubLatestRelease(
     val htmlUrl: String,
     @SerialName("tag_name")
     val tagName: String,
-    val assets: List<Asset>,
+    val assets: List<Asset> = emptyList(),
     @SerialName("body")
-    val changelog: String,
+    val changelog: String? = null,
 ) {
     @Serializable
     data class Asset(
@@ -101,12 +107,13 @@ private data class GitHubLatestRelease(
         val downloadUrl: String,
         val name: String,
         @SerialName("content_type")
-        val contentType: String,
+        val contentType: String? = null,
     )
 
     fun toLatestVersion(): LatestVersion? {
         val apkAsset =
             assets.firstOrNull { it.contentType == "application/vnd.android.package-archive" }
+                ?: assets.firstOrNull { it.name.endsWith(".apk", ignoreCase = true) }
         if (apkAsset == null) {
             return null
         }
@@ -114,7 +121,7 @@ private data class GitHubLatestRelease(
             versionName = tagName,
             pageUrl = htmlUrl,
             downloadUrl = apkAsset.downloadUrl,
-            changelog = changelog,
+            changelog = changelog.orEmpty(),
         )
     }
 }

@@ -33,7 +33,8 @@ sealed interface MarkdownInline {
 
 object MarkdownParser {
 
-    private const val ESCAPABLE_CHARS = "*_[]`\\#~"
+    private const val ESCAPABLE_CHARS = "*_[]`\\#~()!>+.-"
+    private const val MAX_INLINE_DEPTH = 8
 
     /**
      * Parses Markdown text into a list of block elements.
@@ -105,11 +106,13 @@ object MarkdownParser {
                     }
                     index++
                 }
-                blocks.add(
-                    MarkdownBlock.BlockQuote(
-                        inlines = parseInlines(quoteLines.joinToString(" "), issueUrlProvider),
+                if (quoteLines.isNotEmpty()) {
+                    blocks.add(
+                        MarkdownBlock.BlockQuote(
+                            inlines = parseInlines(quoteLines.joinToString(" "), issueUrlProvider),
+                        )
                     )
-                )
+                }
                 continue
             }
 
@@ -309,9 +312,13 @@ object MarkdownParser {
         text: String,
         issueUrlProvider: ((issueId: String) -> String)?,
         insideLink: Boolean = false,
+        depth: Int = 0,
     ): List<MarkdownInline> {
         if (text.isEmpty()) {
             return emptyList()
+        }
+        if (depth >= MAX_INLINE_DEPTH) {
+            return listOf(MarkdownInline.Text(text))
         }
 
         val result = mutableListOf<MarkdownInline>()
@@ -351,17 +358,41 @@ object MarkdownParser {
                 continue
             }
 
+            // Image syntax ![alt](url)
+            if (ch == '!' && index + 1 < text.length && text[index + 1] == '[') {
+                val linkMatch = matchMarkdownLink(text, index + 1)
+                if (linkMatch != null) {
+                    if (linkMatch.label.isNotBlank()) {
+                        textBuffer.append(linkMatch.label)
+                    }
+                    index = linkMatch.nextIndex
+                    continue
+                }
+            }
+
             // Markdown link [label](url)
             if (ch == '[' && !insideLink) {
                 val linkMatch = matchMarkdownLink(text, index)
                 if (linkMatch != null) {
                     flushText()
-                    val labelInlines = parseInlines(
-                        text = linkMatch.label,
-                        issueUrlProvider = null,
-                        insideLink = true,
-                    )
-                    result.add(MarkdownInline.Link(labelInlines, linkMatch.url))
+                    if (isSupportedUrl(linkMatch.url)) {
+                        val labelInlines = parseInlines(
+                            text = linkMatch.label,
+                            issueUrlProvider = null,
+                            insideLink = true,
+                            depth = depth + 1,
+                        )
+                        result.add(MarkdownInline.Link(labelInlines, linkMatch.url))
+                    } else {
+                        result.addAll(
+                            parseInlines(
+                                text = linkMatch.label,
+                                issueUrlProvider = issueUrlProvider,
+                                insideLink = insideLink,
+                                depth = depth + 1,
+                            )
+                        )
+                    }
                     index = linkMatch.nextIndex
                     continue
                 }
@@ -376,7 +407,7 @@ object MarkdownParser {
                         val inner = text.substring(index + 2, closeIndex)
                         result.add(
                             MarkdownInline.Strikethrough(
-                                parseInlines(inner, issueUrlProvider, insideLink),
+                                parseInlines(inner, issueUrlProvider, insideLink, depth + 1),
                             )
                         )
                         index = closeIndex + 2
@@ -387,7 +418,7 @@ object MarkdownParser {
 
             // Asterisk emphasis: ***, **, *
             if (ch == '*') {
-                val starMatch = matchEmphasis(text, index, '*', issueUrlProvider, insideLink)
+                val starMatch = matchEmphasis(text, index, '*', issueUrlProvider, insideLink, depth)
                 if (starMatch != null) {
                     flushText()
                     result.add(starMatch.inline)
@@ -400,7 +431,7 @@ object MarkdownParser {
             if (ch == '_') {
                 val prevAlnum = index > 0 && text[index - 1].isLetterOrDigit()
                 if (!prevAlnum) {
-                    val underMatch = matchEmphasis(text, index, '_', issueUrlProvider, insideLink)
+                    val underMatch = matchEmphasis(text, index, '_', issueUrlProvider, insideLink, depth)
                     if (underMatch != null) {
                         flushText()
                         result.add(underMatch.inline)
@@ -519,6 +550,7 @@ object MarkdownParser {
         marker: Char,
         issueUrlProvider: ((issueId: String) -> String)?,
         insideLink: Boolean,
+        depth: Int,
     ): EmphasisMatch? {
         val runLength = countRepeated(text, start, marker)
         val maxTry = if (marker == '*') minOf(runLength, 3) else minOf(runLength, 2)
@@ -533,7 +565,7 @@ object MarkdownParser {
             val closeIndex = findClosingDelimiter(text, openEnd, delimiter, wordBoundary)
             if (closeIndex != -1 && closeIndex > openEnd) {
                 val inner = text.substring(openEnd, closeIndex)
-                val children = parseInlines(inner, issueUrlProvider, insideLink)
+                val children = parseInlines(inner, issueUrlProvider, insideLink, depth + 1)
                 val inline = when (len) {
                     3 -> MarkdownInline.BoldItalic(children)
                     2 -> MarkdownInline.Bold(children)
@@ -581,7 +613,7 @@ object MarkdownParser {
                 val afterPos = pos + runLen
                 val nextAlnum = wordBoundary && afterPos < text.length && text[afterPos].isLetterOrDigit()
                 if (prevNotSpace && !nextAlnum && runLen >= delimLen) {
-                    return pos
+                    return pos + (runLen - delimLen)
                 }
                 pos += runLen
                 continue
@@ -613,6 +645,11 @@ object MarkdownParser {
             pos++
         }
         return pos - start
+    }
+
+    private fun isSupportedUrl(url: String): Boolean {
+        return url.startsWith("http://", ignoreCase = true) ||
+            url.startsWith("https://", ignoreCase = true)
     }
 
     private fun isUrlStart(text: String, index: Int): Boolean {
