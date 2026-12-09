@@ -17,11 +17,11 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.dede.android_eggs.R
+import com.dede.android_eggs.composable.ComposeSnapshotProvider
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefValue
 import com.dede.android_eggs.util.ThemeUtils
@@ -63,17 +63,22 @@ fun SnapshotView(
             )
         }
         if (snapshot != null) {
-            val dynamicEggColors = rememberPrefValue(AppSettings.dynamicEggColors)
-            val colorScheme = MaterialTheme.colorScheme
-            key(snapshot, dynamicEggColors, colorScheme) {
-                AndroidView(
-                    factory = {
-                        snapshot.create(it)
-                    },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(if (snapshot.includeBackground || !snapshot.insertPadding) 0.dp else 12.dp)
-                )
+            val contentModifier = Modifier
+                .fillMaxSize()
+                .padding(if (snapshot.includeBackground || !snapshot.insertPadding) 0.dp else 12.dp)
+            if (snapshot is ComposeSnapshotProvider) {
+                snapshot.Content(modifier = contentModifier)
+            } else {
+                val dynamicEggColors = rememberPrefValue(AppSettings.dynamicEggColors)
+                val colorScheme = MaterialTheme.colorScheme
+                key(snapshot, dynamicEggColors, colorScheme) {
+                    AndroidView(
+                        factory = {
+                            snapshot.create(it)
+                        },
+                        modifier = contentModifier,
+                    )
+                }
             }
         }
     }
