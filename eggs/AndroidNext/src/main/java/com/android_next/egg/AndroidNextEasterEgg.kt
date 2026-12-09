@@ -1,8 +1,6 @@
 package com.android_next.egg
 
 import android.content.Context
-import android.view.View
-import android.widget.ImageView
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.dede.android_eggs.navigation.OverlayManager
@@ -11,7 +9,6 @@ import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.SnapshotProvider
 import com.dede.basic.provider.TimelineEvent
-import com.dede.basic.requireDrawable
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -39,9 +36,6 @@ object AndroidNextEasterEgg {
     @DrawableRes
     private val LOGO_RES: Int = R.drawable.android_18_platlogo
 
-    @DrawableRes
-    private val PLATLOGO_RES: Int = R.drawable.img_android_18
-
     @Provides
     @IntoSet
     @Singleton
@@ -58,16 +52,7 @@ object AndroidNextEasterEgg {
             }
 
             override fun provideSnapshotProvider(): SnapshotProvider {
-                return object : SnapshotProvider() {
-                    override fun create(context: Context): View {
-                        return ImageView(context).apply {
-                            scaleType = ImageView.ScaleType.CENTER_CROP
-                            setImageDrawable(context.requireDrawable(PLATLOGO_RES))
-                        }
-                    }
-
-                    override val includeBackground: Boolean = true
-                }
+                return StarfieldSnapshotProvider(LOGO_RES)
             }
 
         }
