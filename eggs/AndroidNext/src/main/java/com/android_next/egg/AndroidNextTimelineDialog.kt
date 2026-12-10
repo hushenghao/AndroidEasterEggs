@@ -1,13 +1,18 @@
-@file:OptIn(ExperimentalMaterial3Api::class)
+@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 
 package com.android_next.egg
 
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -16,10 +21,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
@@ -29,10 +37,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.android_next.egg.schedule.AndroidScheduleArtist
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
@@ -87,6 +98,10 @@ fun AndroidNextTimelineDialog(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     val paddingValues = WindowInsets.safeDrawing.asPaddingValues()
+    val released = remember { isReleased() }
+    val statusMessage = remember(context, released) {
+        getTimelineMessage(context, released)
+    }
 
     ScrollableModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -99,11 +114,12 @@ fun AndroidNextTimelineDialog(
                 .verticalScroll(state = scrollState)
                 .padding(horizontal = 24.dp)
                 .padding(bottom = 12.dp + paddingValues.calculateBottomPadding()),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val isAdaptiveIcon = remember(logoRes) { context.isAdaptiveIconDrawable(logoRes) }
                 val iconShape = IconShapePrefUtil.getIconShape()
@@ -132,16 +148,32 @@ fun AndroidNextTimelineDialog(
                         modifier = logoModifier,
                     )
                 }
-                Text(
-                    text = stringResource(id = titleRes),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-            }
 
-            Text(
-                text = getTimelineMessage(context),
-                style = MaterialTheme.typography.bodyMedium
-            )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        text = stringResource(id = titleRes),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "Android ${AndroidNextEasterEgg.VERSION.versionName}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        TimelineStatusChip(
+                            isReleased = released,
+                            label = statusMessage,
+                        )
+                    }
+                }
+            }
 
             AndroidScheduleArtist(
                 betaReleaseMonth = AndroidNextEasterEgg.BETA_RELEASE_MONTH,
@@ -175,11 +207,68 @@ fun AndroidNextTimelineDialog(
     }
 }
 
-private fun getTimelineMessage(context: Context): String {
-    val nowDate = LocalDate.now()
-    val releaseDate = getReleaseDate()
-    return if (nowDate.isAfter(releaseDate)) {
-        context.getString(R.string.summary_android_release_pushed)
+/**
+ * Compact status pill indicating whether the target Android version has shipped yet.
+ */
+@Composable
+private fun TimelineStatusChip(
+    isReleased: Boolean,
+    label: String,
+) {
+    val containerColor = if (isReleased) {
+        Color(0x1A_2E9B49)
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerHigh
+    }
+    val borderColor = if (isReleased) {
+        Color(0x4D_2E9B49)
+    } else {
+        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+    }
+    val dotColor = if (isReleased) {
+        Color(0xFF_2E9B49)
+    } else {
+        Color(0xFF_3B78EF)
+    }
+    val textColor = if (isReleased) {
+        Color(0xFF_2E9B49)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Surface(
+        shape = RoundedCornerShape(50),
+        color = containerColor,
+        border = BorderStroke(width = 0.5.dp, color = borderColor),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .background(color = dotColor, shape = CircleShape),
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = textColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+}
+
+private fun isReleased(): Boolean {
+    return LocalDate.now().isAfter(getReleaseDate())
+}
+
+private fun getTimelineMessage(context: Context, released: Boolean): String {
+    return if (released) {
+        context.getString(R.string.status_android_released)
     } else {
         context.getString(R.string.summary_android_waiting)
     }

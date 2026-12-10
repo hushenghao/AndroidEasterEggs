@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Warten…</string>
     <string name="summary_android_release_pushed">Die Finale Version wurde veröffentlicht</string>
+    <string name="status_android_released">Veröffentlicht</string>
     <string name="label_timeline_title">Zeitleiste, Meilensteine und die neusten Aktualisierungen</string>
     <string name="label_timeline_releases">Ausführungen</string>
     <string name="label_timeline_developer_previews">Entwickler Vorschaungen</string>
     <string name="label_timeline_beta_release">Beta-Versionen</string>
     <string name="label_timeline_platform_stability">Platform Stabilität</string>
     <string name="label_timeline_final_release">Finale Version</string>
+    <string name="desc_timeline_beta_release">Frühe Testversionen für Entwickler und Early Adopters zum Ausprobieren neuer Funktionen und Teilen von Feedback.</string>
+    <string name="desc_timeline_platform_stability">Die finalen SDK- und NDK-APIs, das app-seitige Systemverhalten und Nicht-SDK-Listen sind für Kompatibilitätstests gesperrt.</string>
+    <string name="desc_timeline_final_release">Öffentliche Veröffentlichung für AOSP und das gesamte Android-Ökosystem nach Abschluss der Kompatibilitätstests.</string>
 </resources>

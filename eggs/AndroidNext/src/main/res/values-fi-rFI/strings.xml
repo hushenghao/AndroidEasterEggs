@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Odotetaan…</string>
     <string name="summary_android_release_pushed">Lopullinen julkaisuversio on työnnetty</string>
+    <string name="status_android_released">Julkaistu</string>
     <string name="label_timeline_title">Aikajana, virstanpylväät ja päivitykset</string>
     <string name="label_timeline_releases">Julkaisut</string>
     <string name="label_timeline_developer_previews">Kehittäjä esikatselu</string>
     <string name="label_timeline_beta_release">Beta julkaisut</string>
     <string name="label_timeline_platform_stability">Alustan vakaus</string>
     <string name="label_timeline_final_release">Lopullinen julkaisu</string>
+    <string name="desc_timeline_beta_release">Varhaiset testiversiot kehittäjille ja varhaisille käyttäjille uusien ominaisuuksien kokeiluun ja palautteen antamiseen.</string>
+    <string name="desc_timeline_platform_stability">Lopulliset SDK- ja NDK-rajapinnat, sovelluksiin vaikuttava järjestelmän toiminta ja muut kuin SDK-luettelot on lukittu yhteensopivuustestausta varten.</string>
+    <string name="desc_timeline_final_release">Julkinen julkaisu AOSP:lle ja laajemmalle Android-ekosysteemille yhteensopivuustestauksen valmistuttua.</string>
 </resources>

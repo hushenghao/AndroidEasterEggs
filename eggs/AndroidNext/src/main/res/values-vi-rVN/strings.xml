@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Hiện không khả dụng</string>
     <string name="summary_android_release_pushed">Phiên bản phát hành chính thức cuối cùng đã được ra mắt.</string>
+    <string name="status_android_released">Đã phát hành</string>
     <string name="label_timeline_title">Lịch trình, các cột mốc và cập nhật</string>
     <string name="label_timeline_releases">Các bản phát hành</string>
     <string name="label_timeline_developer_previews">Bản xem trước dành cho nhà phát triển</string>
     <string name="label_timeline_beta_release">Bản phát hành Beta</string>
     <string name="label_timeline_platform_stability">Độ ổn định của nền tảng</string>
     <string name="label_timeline_final_release">Bản phát hành cuối cùng</string>
+    <string name="desc_timeline_beta_release">Các bản dựng thử nghiệm sớm dành cho nhà phát triển và người dùng tiên phong để trải nghiệm tính năng mới và đóng góp phản hồi.</string>
+    <string name="desc_timeline_platform_stability">Các API SDK và NDK cuối cùng, hành vi hệ thống đối với ứng dụng và danh sách ngoài SDK đã được khóa để kiểm thử khả năng tương thích.</string>
+    <string name="desc_timeline_final_release">Phát hành công khai tới AOSP và hệ sinh thái Android rộng lớn hơn sau khi hoàn tất kiểm thử khả năng tương thích.</string>
 </resources>

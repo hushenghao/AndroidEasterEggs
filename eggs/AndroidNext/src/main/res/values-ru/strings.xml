@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">В настоящее время недоступно</string>
     <string name="summary_android_release_pushed">Финальный релиз версии выпущен.</string>
+    <string name="status_android_released">Выпущено</string>
     <string name="label_timeline_title">Хронология, вехи и обновления</string>
     <string name="label_timeline_releases">Релизы</string>
     <string name="label_timeline_developer_previews">Превью для разработчиков</string>
     <string name="label_timeline_beta_release">Бета-версии</string>
     <string name="label_timeline_platform_stability">Стабилизация платформы</string>
     <string name="label_timeline_final_release">Финальный релиз</string>
+    <string name="desc_timeline_beta_release">Ранние тестовые сборки для разработчиков и первых пользователей, позволяющие опробовать новые функции и оставить отзыв.</string>
+    <string name="desc_timeline_platform_stability">Финальные API SDK и NDK, поведение системы для приложений и списки не-SDK зафиксированы для тестирования совместимости.</string>
+    <string name="desc_timeline_final_release">Публичный релиз в AOSP и для всей экосистемы Android после завершения тестирования совместимости.</string>
 </resources>

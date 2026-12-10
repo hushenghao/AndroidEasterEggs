@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">در حال حاضر در دسترس نیست</string>
     <string name="summary_android_release_pushed">نسخه نهایی منتشر شده است.</string>
+    <string name="status_android_released">منتشر شد</string>
     <string name="label_timeline_title">خط زمانی، نقاط عطف و به‌روزرسانی‌ها</string>
     <string name="label_timeline_releases">انتشارها</string>
     <string name="label_timeline_developer_previews">پیش‌نمایش‌های توسعه‌دهنده</string>
     <string name="label_timeline_beta_release">انتشارهای بتا</string>
     <string name="label_timeline_platform_stability">پایداری پلتفرم</string>
     <string name="label_timeline_final_release">انتشار نهایی</string>
+    <string name="desc_timeline_beta_release">نسخه‌های آزمایشی اولیه برای توسعه‌دهندگان و کاربران پیشرو جهت امتحان کردن قابلیت‌های جدید و ارسال بازخورد.</string>
+    <string name="desc_timeline_platform_stability">رابط‌های نهایی SDK و NDK، رفتارهای سیستمی مرتبط با برنامه‌ها و فهرست‌های غیر SDK برای آزمایش سازگاری قفل شده‌اند.</string>
+    <string name="desc_timeline_final_release">انتشار عمومی برای AOSP و اکوسیستم گسترده‌تر Android پس از تکمیل آزمایش‌های سازگاری.</string>
 </resources>

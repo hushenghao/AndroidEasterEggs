@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">မထုတ်ပြန်သေးပါဘူး။</string>
     <string name="summary_android_release_pushed">နောက်ဆုံးထွက်ဗားရှင်း ထွက်လာပါပြီ။</string>
+    <string name="status_android_released">ထုတ်ဝေပြီး</string>
     <string name="label_timeline_title">အချိန်ဇယား၊ မှတ်တိုင်များနှင့် အပ်ဒိတ်များ</string>
     <string name="label_timeline_releases">ထုတ်ဝေသည်။</string>
     <string name="label_timeline_developer_previews">Developer အစမ်းကြည့်ရှုမှုများ</string>
     <string name="label_timeline_beta_release">Beta ထုတ်ဝေမှုများ</string>
     <string name="label_timeline_platform_stability">ပလက်ဖောင်း တည်ငြိမ်မှု</string>
     <string name="label_timeline_final_release">နောက်ဆုံး ထုတ်ဝေမှု</string>
+    <string name="desc_timeline_beta_release">လုပ်ဆောင်ချက်အသစ်များကို စမ်းသပ်ပြီး အကြံပြုချက်များ မျှဝေရန် developer များနှင့် အစောပိုင်းအသုံးပြုသူများအတွက် စမ်းသပ်ဗားရှင်းများ။</string>
+    <string name="desc_timeline_platform_stability">လိုက်ဖက်ညီမှု စမ်းသပ်ခြင်းအတွက် နောက်ဆုံး SDK နှင့် NDK API များ၊ အက်ပ်ဆိုင်ရာ စနစ်အပြုအမူများနှင့် SDK မဟုတ်သော စာရင်းများကို သတ်မှတ်ပြီးဖြစ်သည်။</string>
+    <string name="desc_timeline_final_release">လိုက်ဖက်ညီမှု စမ်းသပ်မှုပြီးဆုံးပြီးနောက် AOSP နှင့် Android ဂေဟစနစ်တစ်ခုလုံးသို့ အများပြည်သူသုံး ထုတ်ဝေခြင်း။</string>
 </resources>

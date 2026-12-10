@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Δεν κυκλοφόρησε ακόμα</string>
     <string name="summary_android_release_pushed">Η τελική έκδοση έχει κυκλοφορήσει</string>
+    <string name="status_android_released">Κυκλοφόρησε</string>
     <string name="label_timeline_title">Χρονοδιάγραμμα, ορόσημα και ενημερώσεις</string>
     <string name="label_timeline_releases">Κυκλοφορίες</string>
     <string name="label_timeline_developer_previews">Προεπισκοπήσεις Προγραμματιστή</string>
     <string name="label_timeline_beta_release">Δοκιμαστικές Κυκλοφορίες</string>
     <string name="label_timeline_platform_stability">Σταθερότητα Πλατφόρμας</string>
     <string name="label_timeline_final_release">Τελική Κυκλοφορία</string>
+    <string name="desc_timeline_beta_release">Πρώιμες δοκιμαστικές εκδόσεις για προγραμματιστές και πρώιμους χρήστες, για δοκιμή νέων λειτουργιών και αποστολή σχολίων.</string>
+    <string name="desc_timeline_platform_stability">Τα τελικά API των SDK και NDK, η συμπεριφορά συστήματος για εφαρμογές και οι λίστες εκτός SDK έχουν κλειδωθεί για δοκιμές συμβατότητας.</string>
+    <string name="desc_timeline_final_release">Δημόσια κυκλοφορία στο AOSP και στο ευρύτερο οικοσύστημα Android μετά την ολοκλήρωση των δοκιμών συμβατότητας.</string>
 </resources>

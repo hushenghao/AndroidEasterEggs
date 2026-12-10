@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">لم يتم الاطلاق بعد</string>
     <string name="summary_android_release_pushed">لقد دفعت النسخة الإصدار النهائي</string>
+    <string name="status_android_released">تم الإصدار</string>
     <string name="label_timeline_title">الجدول الزمني والمعالم والتحديثات</string>
     <string name="label_timeline_releases">إطلاق</string>
     <string name="label_timeline_developer_previews">Developer Previews</string>
     <string name="label_timeline_beta_release">Beta Releases</string>
     <string name="label_timeline_platform_stability">استقرار المنصة</string>
     <string name="label_timeline_final_release">الإصدار النهائي</string>
+    <string name="desc_timeline_beta_release">إصدارات اختبار مبكرة للمطورين والمستخدمين الأوائل لتجربة الميزات الجديدة ومشاركة الملاحظات.</string>
+    <string name="desc_timeline_platform_stability">تم تثبيت واجهات برمجة التطبيقات النهائية لـ SDK وNDK وسلوكيات النظام المواجهة للتطبيقات وقوائم غير SDK لاختبار التوافق.</string>
+    <string name="desc_timeline_final_release">الإصدار العام لـ AOSP ومنظومة Android الأوسع بعد اكتمال اختبارات التوافق.</string>
 </resources>

@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">ລໍຖ້າ…</string>
     <string name="summary_android_release_pushed">ສະບັບສຸດທ້າຍໄດ້ຖືກປ່ອຍອອກມາ</string>
+    <string name="status_android_released">ເຜີຍແຜ່ແລ້ວ</string>
     <string name="label_timeline_title">ທາມລາຍ, ຈຸດສຳຄັນ ແລະອັບເດດ</string>
     <string name="label_timeline_releases">ການປ່ອຍ</string>
     <string name="label_timeline_developer_previews">ຕົວຢ່າງຂອງຜູ້ພັດທະນາ</string>
     <string name="label_timeline_beta_release">ລຸ້ນ Beta</string>
     <string name="label_timeline_platform_stability">ຄວາມເສຖຽນຂອງແພລດຟອມ</string>
     <string name="label_timeline_final_release">ລຸ້ນສຸດທ້າຍ</string>
+    <string name="desc_timeline_beta_release">ຮຸ່ນທົດສອບເບື້ອງຕົ້ນສຳລັບນັກພັດທະນາ ແລະ ຜູ້ໃຊ້ກຸ່ມທຳອິດ ເພື່ອທົດລອງຄຸນສົມບັດໃໝ່ ແລະ ແບ່ງປັນຄຳຄິດເຫັນ.</string>
+    <string name="desc_timeline_platform_stability">SDK ແລະ NDK API ຂັ້ນສຸດທ້າຍ, ພຶດຕິກຳລະບົບສຳລັບແອັບ ແລະ ລາຍການທີ່ບໍ່ແມ່ນ SDK ຖືກລັອກໄວ້ເພື່ອທົດສອບຄວາມເຂົ້າກັນໄດ້.</string>
+    <string name="desc_timeline_final_release">ເຜີຍແຜ່ສູ່ສາທາລະນະໃນ AOSP ແລະ ລະບົບນິເວດ Android ຫຼັງຈາກການທົດສອບຄວາມເຂົ້າກັນໄດ້ສຳເລັດ.</string>
 </resources>

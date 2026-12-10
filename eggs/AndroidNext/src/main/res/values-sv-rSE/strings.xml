@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Väntar…</string>
     <string name="summary_android_release_pushed">Den slutliga versionen har släppts</string>
+    <string name="status_android_released">Släppt</string>
     <string name="label_timeline_title">Tidslinje, milstolpar och uppdateringar</string>
     <string name="label_timeline_releases">Släpps</string>
     <string name="label_timeline_developer_previews">Utvecklarförhandsvisningar</string>
     <string name="label_timeline_beta_release">Betaversioner</string>
     <string name="label_timeline_platform_stability">Plattformsstabilitet</string>
     <string name="label_timeline_final_release">Slutlig version</string>
+    <string name="desc_timeline_beta_release">Tidiga testversioner för utvecklare och tidiga användare för att prova nya funktioner och dela feedback.</string>
+    <string name="desc_timeline_platform_stability">Slutgiltiga SDK- och NDK-API:er, app-riktat systembeteende och icke-SDK-listor är låsta för kompatibilitetstestning.</string>
+    <string name="desc_timeline_final_release">Offentlig lansering till AOSP och det bredare Android-ekosystemet efter att kompatibilitetstestningen har slutförts.</string>
 </resources>

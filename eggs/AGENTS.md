@@ -39,8 +39,9 @@ unless compatibility (`minSdk`, API changes) requires otherwise.
   on it when `eggs.androidNext.enable=true` in `gradle.properties` (`EasterEggsApp.kt`).
 - **`:eggs:RocketLauncher`**: launcher/dream-related legacy code used by older eggs.
 - **`:eggs:Base`**: shared base module for egg-internal utilities.
-- **Local READMEs**: 17 eggs have local `README.md` files with version-specific context
-  (`AndroidNext`, `Base`, `CinnamonBun`, and `RocketLauncher` do not).
+- **Local READMEs**: 18 eggs have local `README.md` files with version-specific context
+  (including [AndroidNext/README.md](AndroidNext/README.md); `Base`, `CinnamonBun`, and
+  `RocketLauncher` do not).
 - **Neko eggs (`Nougat`, `R`, `S`, `Tiramisu`)**: keep `Cat.java` seed/color consumption
   aligned with `feature/cat-editor/README.md`.
 

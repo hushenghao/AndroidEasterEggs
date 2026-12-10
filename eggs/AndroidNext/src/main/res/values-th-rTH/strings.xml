@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">กำลังรอ…</string>
     <string name="summary_android_release_pushed">รุ่นสุดท้ายได้ผลักดันแล้ว</string>
+    <string name="status_android_released">เผยแพร่แล้ว</string>
     <string name="label_timeline_title">ไทม์ไลน์ เหตุการณ์สำคัญ และการอัปเดต</string>
     <string name="label_timeline_releases">ข่าวประชาสัมพันธ์</string>
     <string name="label_timeline_developer_previews">ตัวอย่างสำหรับนักพัฒนา</string>
     <string name="label_timeline_beta_release">รุ่น Beta</string>
     <string name="label_timeline_platform_stability">ความเสถียรของแพลตฟอร์ม</string>
     <string name="label_timeline_final_release">รุ่นสุดท้าย</string>
+    <string name="desc_timeline_beta_release">บิลด์ทดสอบระยะแรกสำหรับนักพัฒนาและผู้ใช้งานกลุ่มแรก เพื่อทดลองใช้ฟีเจอร์ใหม่และส่งข้อเสนอแนะ</string>
+    <string name="desc_timeline_platform_stability">API ของ SDK และ NDK ขั้นสุดท้าย พฤติกรรมระบบสำหรับแอป และรายการที่ไม่ใช่ SDK ถูกล็อกไว้สำหรับการทดสอบความเข้ากันได้</string>
+    <string name="desc_timeline_final_release">เผยแพร่สู่สาธารณะใน AOSP และระบบนิเวศ Android ในวงกว้างหลังจากการทดสอบความเข้ากันได้เสร็จสมบูรณ์</string>
 </resources>

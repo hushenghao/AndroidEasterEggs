@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">尚未公佈</string>
     <string name="summary_android_release_pushed">最終版本已推送。</string>
+    <string name="status_android_released">已發布</string>
     <string name="label_timeline_title">時間表、里程碑和更新</string>
     <string name="label_timeline_releases">版本</string>
     <string name="label_timeline_developer_previews">開發者預覽版</string>
     <string name="label_timeline_beta_release">Beta 版</string>
     <string name="label_timeline_platform_stability">平台穩定版</string>
     <string name="label_timeline_final_release">最終版</string>
+    <string name="desc_timeline_beta_release">面向開發人員與搶先體驗使用者的早期測試版本，用於試用新功能並提供意見回饋。</string>
+    <string name="desc_timeline_platform_stability">最終 SDK 與 NDK API、應用程式導向系統行為及非 SDK 清單已鎖定，進入相容性測試階段。</string>
+    <string name="desc_timeline_final_release">完成相容性測試後，向 AOSP 及廣大 Android 生態系裝置正式推送。</string>
 </resources>

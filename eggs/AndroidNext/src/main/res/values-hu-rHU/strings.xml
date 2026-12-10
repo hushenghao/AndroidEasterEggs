@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Jelenleg nem elérhető</string>
     <string name="summary_android_release_pushed">A végleges kiadást már kiadták.</string>
+    <string name="status_android_released">Kiadva</string>
     <string name="label_timeline_title">Idővonal, mérföldkövek és frissítések</string>
     <string name="label_timeline_releases">Kiadások</string>
     <string name="label_timeline_developer_previews">Fejlesztői előnézetek</string>
     <string name="label_timeline_beta_release">Béta kiadások</string>
     <string name="label_timeline_platform_stability">Platform stabilitása</string>
     <string name="label_timeline_final_release">Végső kiadás</string>
+    <string name="desc_timeline_beta_release">Korai tesztverziók fejlesztőknek és korai felhasználóknak az új funkciók kipróbálásához és visszajelzések megosztásához.</string>
+    <string name="desc_timeline_platform_stability">A végleges SDK és NDK API-k, az alkalmazásokat érintő rendszerviselkedések és a nem SDK listák lezárva a kompatibilitási teszteléshez.</string>
+    <string name="desc_timeline_final_release">Nyilvános kiadás az AOSP és a szélesebb Android-ökoszisztéma számára a kompatibilitási tesztelés befejezése után.</string>
 </resources>

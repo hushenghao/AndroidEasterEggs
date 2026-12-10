@@ -3,6 +3,7 @@
 ### v5.8.1 (2026-12-08)
 
 - Support lightweight Markdown rendering in the FOSS update dialog
+- Enhance the Android 18 timeline dialog with path animations, tap-to-inspect milestone descriptions, a status chip, and landscape sizing
 - Fix FOSS update dialog unable to scroll vertically on long changelogs and cap its maximum height
 - Open FOSS update download links in the system browser
 - Fix Android 18 timeline dialog logo edge clipping

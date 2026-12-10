@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Indisponibil momentan</string>
     <string name="summary_android_release_pushed">Versiunea finală a fost lansată</string>
+    <string name="status_android_released">Lansat</string>
     <string name="label_timeline_title">Cronologie, etape și actualizări</string>
     <string name="label_timeline_releases">Lansări</string>
     <string name="label_timeline_developer_previews">Previzualizări pentru dezvoltatori</string>
     <string name="label_timeline_beta_release">Lansări beta</string>
     <string name="label_timeline_platform_stability">Stabilitatea platformei</string>
     <string name="label_timeline_final_release">Lansarea finală</string>
+    <string name="desc_timeline_beta_release">Versiuni timpurii de testare pentru dezvoltatori și utilizatori timpurii, pentru a încerca funcții noi și a trimite feedback.</string>
+    <string name="desc_timeline_platform_stability">API-urile finale SDK și NDK, comportamentul sistemului pentru aplicații și listele non-SDK sunt blocate pentru testarea compatibilității.</string>
+    <string name="desc_timeline_final_release">Lansare publică în AOSP și în ecosistemul Android extins după finalizarea testelor de compatibilitate.</string>
 </resources>

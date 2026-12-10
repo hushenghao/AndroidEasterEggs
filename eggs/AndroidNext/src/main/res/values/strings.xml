@@ -1,6 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Currently unavailable</string>
     <string name="summary_android_release_pushed">The final release version has been released.</string>
+    <string name="status_android_released">Released</string>
 
     <string name="label_timeline_title">Timeline, milestones, and updates</string>
     <string name="label_timeline_releases">Releases</string>
@@ -9,4 +10,7 @@
     <string name="label_timeline_beta_release">Beta Releases</string>
     <string name="label_timeline_platform_stability">Platform Stability</string>
     <string name="label_timeline_final_release">Final Release</string>
+    <string name="desc_timeline_beta_release">Early testing builds for developers and early adopters to try new features and share feedback.</string>
+    <string name="desc_timeline_platform_stability">Final SDK and NDK APIs, app-facing system behaviors, and non-SDK lists are locked for compatibility testing.</string>
+    <string name="desc_timeline_final_release">Public release to AOSP and the wider Android ecosystem after compatibility testing is complete.</string>
 </resources>

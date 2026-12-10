@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Nyní nedostupné</string>
     <string name="summary_android_release_pushed">Finální verze byla vydána.</string>
+    <string name="status_android_released">Vydáno</string>
     <string name="label_timeline_title">Časová osa, milníky a aktualizace</string>
     <string name="label_timeline_releases">Vydání</string>
     <string name="label_timeline_developer_previews">Verze pro vývojáře</string>
     <string name="label_timeline_beta_release">Beta verze</string>
     <string name="label_timeline_platform_stability">Stabilita platformy</string>
     <string name="label_timeline_final_release">Finální vydání</string>
+    <string name="desc_timeline_beta_release">Raná testovací sestavení pro vývojáře a první uživatele k vyzkoušení nových funkcí a sdílení zpětné vazby.</string>
+    <string name="desc_timeline_platform_stability">Finální rozhraní SDK a NDK API, chování systému pro aplikace a seznamy mimo SDK jsou uzamčeny pro testování kompatibility.</string>
+    <string name="desc_timeline_final_release">Veřejné vydání pro AOSP a širší ekosystém Androidu po dokončení testování kompatibility.</string>
 </resources>

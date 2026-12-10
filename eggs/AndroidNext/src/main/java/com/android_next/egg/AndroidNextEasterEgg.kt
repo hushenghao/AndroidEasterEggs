@@ -23,6 +23,7 @@ object AndroidNextEasterEgg {
 
     // Beta 1 shipped on 2026-12-03, Platform Stability is targeted for 2027-02,
     // and the final release window is 2027 Q2 (June is the last month of Q2).
+    internal val VERSION = AndroidVersion.DAIFUKU
     internal const val RELEASE_YEAR = 2027
     internal val BETA_RELEASE_MONTH = Month.DECEMBER
     internal val PLATFORM_STABILITY_MONTH = Month.FEBRUARY
@@ -44,7 +45,7 @@ object AndroidNextEasterEgg {
             iconRes = LOGO_RES,
             nameRes = NICKNAME_RES,
             nicknameRes = NICKNAME_RES,
-            version = AndroidVersion.DAIFUKU,
+            version = VERSION,
         ) {
             override fun onEasterEggAction(context: Context): Boolean {
                 overlayManager.show(AndroidNextTimelineRoute)

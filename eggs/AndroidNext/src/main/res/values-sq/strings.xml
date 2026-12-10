@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Aktualisht i padisponueshëm</string>
     <string name="summary_android_release_pushed">Versioni përfundimtar është publikuar.</string>
+    <string name="status_android_released">Publikuar</string>
     <string name="label_timeline_title">Afati kohor, arritjet dhe përditësimet</string>
     <string name="label_timeline_releases">Publikimet</string>
     <string name="label_timeline_developer_previews">Parapamjet e zhvilluesve</string>
     <string name="label_timeline_beta_release">Publikimet Beta</string>
     <string name="label_timeline_platform_stability">Stabiliteti i platformës</string>
     <string name="label_timeline_final_release">Publikimi përfundimtar</string>
+    <string name="desc_timeline_beta_release">Ndërtime të hershme testimi për zhvilluesit dhe përdoruesit e hershëm për të provuar veçoritë e reja dhe për të ndarë komente.</string>
+    <string name="desc_timeline_platform_stability">API-të përfundimtare të SDK dhe NDK, sjelljet e sistemit për aplikacionet dhe listat jashtë SDK janë kyçur për testimin e përputhshmërisë.</string>
+    <string name="desc_timeline_final_release">Publikimi publik në AOSP dhe në ekosistemin më të gjerë Android pas përfundimit të testimit të përputhshmërisë.</string>
 </resources>

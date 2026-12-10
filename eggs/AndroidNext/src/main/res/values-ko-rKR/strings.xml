@@ -2,10 +2,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">아직 출시하지 않음</string>
     <string name="summary_android_release_pushed">최종 릴리스 버전이 출시되었습니다.</string>
+    <string name="status_android_released">출시됨</string>
     <string name="label_timeline_title">안드로이드의 역사, 중요한 단계 및 업데이트</string>
     <string name="label_timeline_releases">릴리스</string>
     <string name="label_timeline_developer_previews">개발자 미리보기</string>
     <string name="label_timeline_beta_release">베타 릴리스</string>
     <string name="label_timeline_platform_stability">플랫폼 안정성</string>
     <string name="label_timeline_final_release">최종 릴리스</string>
+    <string name="desc_timeline_beta_release">개발자와 얼리 어답터가 새로운 기능을 사용해 보고 피드백을 공유할 수 있는 초기 테스트 빌드입니다.</string>
+    <string name="desc_timeline_platform_stability">호환성 테스트를 위해 최종 SDK 및 NDK API, 앱 대상 시스템 동작, 비 SDK 목록이 확정되었습니다.</string>
+    <string name="desc_timeline_final_release">호환성 테스트가 완료된 후 AOSP 및 더 넓은 Android 생태계에 정식 배포됩니다.</string>
 </resources>
