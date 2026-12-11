@@ -1,0 +1,2 @@
+- Add speed-sensitive strokes with tapered tips to the Android 9 Paint egg
+- Fix Android 9 Paint egg strokes being too thin or too thick, and the initial brush not matching the brush button

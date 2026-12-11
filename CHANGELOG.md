@@ -1,5 +1,10 @@
 # Changelog
 
+### v5.8.2 (2026-12-11)
+
+- Add speed-sensitive strokes with tapered tips to the Android 9 Paint egg
+- Fix Android 9 Paint egg strokes being too thin or too thick, and the initial brush not matching the brush button
+
 ### v5.8.1 (2026-12-11)
 
 - Support lightweight Markdown rendering in the FOSS update dialog
