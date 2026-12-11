@@ -43,7 +43,8 @@ import kotlin.math.sqrt
  * touch and jitters while the finger rolls, and the platform offers no way to know the usable range
  * (AOSP kept a per-device estimate in the "touch.stats" system setting). So for fingers the stroke
  * width follows the drawing speed instead (slow is wide, fast is thin), smoothed so it never jumps,
- * and a stroke ends with a tapered tip. Styluses report a real pressure and keep using it.
+ * and a stroke ends with a tapered tip. Styluses report a real pressure and keep using it. The speed is
+ * measured against time, so strokes look the same on screens with different touch sampling rates.
  *
  * Changes from the AOSP [Painting]:
  * - The pressure range ("touch.stats" in Settings.System) is gone, and with it every Settings.System access.
@@ -94,6 +95,7 @@ class SmoothPainting @JvmOverloads constructor(
     private var lastRadius = -1f
 
     private val fingerSpeed = FingerSpeed(resources.displayMetrics.density)
+    private var lastEventTime = 0L
     private val recentRadii = RecentRadii(TAPER_RADIUS_WINDOW)
 
     // True while the samples still buffered by the filter are flushed after the finger lifted. Their
@@ -163,12 +165,17 @@ class SmoothPainting @JvmOverloads constructor(
                 lastRadius = -1f
                 fingerSpeed.reset()
                 recentRadii.clear()
+                lastEventTime = event.eventTime
                 filter.add(event)
             }
 
-            MotionEvent.ACTION_MOVE -> filter.add(event)
+            MotionEvent.ACTION_MOVE -> {
+                trackSampleInterval(event)
+                filter.add(event)
+            }
 
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                trackSampleInterval(event)
                 filter.add(event)
                 finishingStroke = true
                 filter.finish()
@@ -179,6 +186,18 @@ class SmoothPainting @JvmOverloads constructor(
 
         invalidate()
         return true
+    }
+
+    /**
+     * The touch sampling rate differs between devices (60Hz to 360Hz), so the speed has to be measured
+     * against time. An event batches the samples since the previous one; their average spacing is the
+     * time since the previous event divided by their number.
+     */
+    private fun trackSampleInterval(event: MotionEvent) {
+        val samples = event.historySize + 1
+        val seconds = (event.eventTime - lastEventTime) / 1000f / samples
+        lastEventTime = event.eventTime
+        fingerSpeed.sampleInterval = maxOf(seconds, MIN_SAMPLE_INTERVAL_SECONDS)
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -244,8 +263,7 @@ class SmoothPainting @JvmOverloads constructor(
         val canvas = bitmapCanvas
         if (canvas == null || lastRadius < 0 || isStylus) return
 
-        // Total distance travelled while the speed decays geometrically to zero.
-        val length = fingerSpeed.averageStep * TAPER_DECAY / (1f - TAPER_DECAY)
+        val length = fingerSpeed.averageSpeed * TAPER_DURATION_SECONDS
         val startRadius = recentRadii.thinnest(lastRadius)
         if (length < startRadius * TAPER_MIN_LENGTH_RATIO) return
 
@@ -349,9 +367,12 @@ class SmoothPainting @JvmOverloads constructor(
         var width = INITIAL_WIDTH
             private set
 
-        /** Smoothed distance between two samples, in px. */
-        var averageStep = 0f
+        /** Smoothed drawing speed, in px per second. */
+        var averageSpeed = 0f
             private set
+
+        /** Time between two samples in seconds, set from the event times before each sample is taken. */
+        var sampleInterval = DEFAULT_SAMPLE_INTERVAL_SECONDS
 
         var directionX = 0f
             private set
@@ -360,18 +381,19 @@ class SmoothPainting @JvmOverloads constructor(
 
         fun reset() {
             width = INITIAL_WIDTH
-            averageStep = 0f
+            averageSpeed = 0f
         }
 
         /** Takes a step of [distance] px, [dx] and [dy] being its components. */
         fun update(dx: Float, dy: Float, distance: Float) {
-            averageStep += (distance - averageStep) * STEP_SMOOTHING
+            val speed = distance / sampleInterval
+            averageSpeed += (speed - averageSpeed) * (1f - exp(-sampleInterval / SPEED_SMOOTHING_SECONDS))
             directionX = dx / distance
             directionY = dy / distance
 
             // The square root makes the width react already at moderate speeds instead of only on flicks.
-            val speed = sqrt((distance / (FASTEST_STEP_DP * density)).coerceIn(0f, 1f))
-            val targetWidth = 1f - speed * (1f - MIN_WIDTH)
+            val relativeSpeed = sqrt((speed / (FASTEST_SPEED_DP_PER_SECOND * density)).coerceIn(0f, 1f))
+            val targetWidth = 1f - relativeSpeed * (1f - MIN_WIDTH)
 
             val followDp = if (targetWidth < width) THINNING_DISTANCE_DP else WIDENING_DISTANCE_DP
             val follow = 1f - exp(-distance / (followDp * density))
@@ -383,11 +405,14 @@ class SmoothPainting @JvmOverloads constructor(
             private const val INITIAL_WIDTH = 0.6f
             private const val MIN_WIDTH = 0.25f
 
-            // Distance between two filtered samples (in dp) at which a stroke is thinnest.
-            private const val FASTEST_STEP_DP = 5f
+            // Drawing speed (in dp per second) at which a stroke is thinnest.
+            private const val FASTEST_SPEED_DP_PER_SECOND = 1800f
 
-            // How quickly the average step follows the drawing speed.
-            private const val STEP_SMOOTHING = 0.3f
+            // Time constant with which the average speed follows the drawing speed.
+            private const val SPEED_SMOOTHING_SECONDS = 0.008f
+
+            // Used until the first event gives the real interval.
+            private const val DEFAULT_SAMPLE_INTERVAL_SECONDS = 1f / 120f
 
             // Distance (in dp) the finger has to travel for the width to cover most of the way to the width
             // its speed asks for. Measuring in distance rather than in samples keeps a resting finger, which
@@ -445,15 +470,19 @@ class SmoothPainting @JvmOverloads constructor(
             )
         )
 
-        // A finger stroke ends with a tapered tip that keeps moving in the last direction while the speed
-        // decays by this factor per step, so the tip is as long as the stroke was fast.
-        const val TAPER_DECAY = 0.8f
+        // A finger stroke ends with a tapered tip that keeps moving in the last direction for this many
+        // seconds at the speed of the stroke, so the tip is as long as the stroke was fast.
+        const val TAPER_DURATION_SECONDS = 0.011f
 
         // A tip shorter than this many stroke radii is not worth drawing: the stroke keeps its round end.
         const val TAPER_MIN_LENGTH_RATIO = 1f
 
         // Number of latest stroke radii the tapered tip may not exceed (the length of the spot filter).
         const val TAPER_RADIUS_WINDOW = 10
+
+        // Lower bound for the time between two samples, so events sharing a timestamp cannot give an
+        // infinite speed.
+        const val MIN_SAMPLE_INTERVAL_SECONDS = 0.0005f
 
         fun colorOffsetFilter(offset: Float) = ColorMatrixColorFilter(
             ColorMatrix(
