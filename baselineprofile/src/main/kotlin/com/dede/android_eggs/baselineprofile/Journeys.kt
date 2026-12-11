@@ -84,7 +84,13 @@ fun UiDevice.browseSettings(): Boolean {
     if (action != null) {
         action.click()
         val opened = wait(Until.hasObject(By.text(TEXT_SETTINGS)), UI_TIMEOUT) ?: false
-        findObject(By.scrollable(true))?.fling(Direction.DOWN)
+        waitForIdle()
+        runCatching {
+            findObject(By.scrollable(true))?.fling(Direction.DOWN)
+        }.onFailure {
+            waitForIdle()
+            runCatching { findObject(By.scrollable(true))?.fling(Direction.DOWN) }
+        }
         waitForIdle()
         pressBack()
         waitForIdle()

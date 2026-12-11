@@ -1,6 +1,6 @@
 # Changelog
 
-### v5.8.1 (2026-12-08)
+### v5.8.1 (2026-12-11)
 
 - Support lightweight Markdown rendering in the FOSS update dialog
 - Enhance the Android 18 timeline dialog with path animations, tap-to-inspect milestone descriptions, a status chip, and landscape sizing
