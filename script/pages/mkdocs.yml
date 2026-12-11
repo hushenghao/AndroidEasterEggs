@@ -61,6 +61,7 @@ nav:
   - Home: index.md
   - Android Versions: android-versions.md
   - Project Timeline: project-timeline.md
+  - Neko Cats: neko-cats.md
   - Sponsor: sponsor.md
   - Downloads:
       - F-Droid: "https://f-droid.org/packages/com.dede.android_eggs"
