@@ -16,6 +16,11 @@
 
 package com.android_p.egg.paint;
 
+import static android.view.MotionEvent.ACTION_CANCEL;
+import static android.view.MotionEvent.ACTION_DOWN;
+import static android.view.MotionEvent.ACTION_MOVE;
+import static android.view.MotionEvent.ACTION_UP;
+
 import android.app.Activity;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -35,19 +40,20 @@ import androidx.core.content.ContextCompat;
 
 import com.android_p.egg.R;
 
-import static android.view.MotionEvent.ACTION_CANCEL;
-import static android.view.MotionEvent.ACTION_DOWN;
-import static android.view.MotionEvent.ACTION_MOVE;
-import static android.view.MotionEvent.ACTION_UP;
-
 public class PaintActivity extends Activity {
-    private static final float MAX_BRUSH_WIDTH_DP = 100f;
+    // Changed from AOSP (100dp): the brush width is used as the radius of the stroke, so the largest brush
+    // drew a line about 140dp wide, which is far too thick for a finger.
+    private static final float MAX_BRUSH_WIDTH_DP = 30f;
     private static final float MIN_BRUSH_WIDTH_DP = 1f;
 
     private static final int NUM_BRUSHES = 6;
+
+    // Added: AOSP started with a hardcoded width in Painting that matched none of the brushes, so the brush
+    // button and the stroke were out of sync until a brush was picked. Start on one of the palette brushes.
+    private static final int DEFAULT_BRUSH_INDEX = 3;
     private static final int NUM_COLORS = 6;
 
-    private Painting painting = null;
+    private SmoothPainting painting = null;
     private CutoutAvoidingToolbar toolbar = null;
     private LinearLayout brushes = null;
     private LinearLayout colors = null;
@@ -120,14 +126,25 @@ public class PaintActivity extends Activity {
     private float maxBrushWidth, minBrushWidth;
     private int nightMode = Configuration.UI_MODE_NIGHT_UNDEFINED;
 
-    static final float lerp(float f, float a, float b) {
+    static float lerp(float f, float a, float b) {
         return a + (b - a) * f;
     }
 
-    void setupViews(Painting oldPainting) {
+    /**
+     * Width of the brush at [index] in the brush palette, exponentially increasing.
+     */
+    private float brushWidthAt(int index) {
+        return lerp((float) Math.pow((float) index / NUM_BRUSHES, 2f), minBrushWidth, maxBrushWidth);
+    }
+
+    void setupViews(SmoothPainting oldPainting) {
         setContentView(R.layout.p_activity_paint);
 
-        painting = oldPainting != null ? oldPainting : new Painting(this);
+        painting = oldPainting != null ? oldPainting : new SmoothPainting(this);
+        if (oldPainting == null) {
+            // Start on one of the palette brushes, so the brush button matches the actual stroke.
+            painting.setBrushWidth(brushWidthAt(DEFAULT_BRUSH_INDEX));
+        }
         ((FrameLayout) findViewById(R.id.contentView)).addView(painting,
                 new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -232,9 +249,7 @@ public class PaintActivity extends Activity {
                 final BrushPropertyDrawable icon = new BrushPropertyDrawable(this);
                 icon.setFrameColor(ContextCompat.getColor(this, R.color.p_toolbar_icon_color));
                 // exponentially increasing brush size
-                final float width = lerp(
-                        (float) Math.pow((float) i / NUM_BRUSHES, 2f), minBrushWidth,
-                        maxBrushWidth);
+                final float width = brushWidthAt(i);
                 icon.setWellScale(width / maxBrushWidth);
                 icon.setWellColor(ContextCompat.getColor(this, R.color.p_toolbar_icon_color));
                 final ImageButton button = new ImageButton(this);
