@@ -117,7 +117,7 @@ NAV_LABELS = {
         "Android Versions": "Android 版本",
         "Project Timeline": "项目时间线",
         "Neko Cats": "猫彩蛋",
-        "Known issues": "已知问题",
+        "FAQ": "常见问题",
         "The application failed to uninstall": "应用卸载失败",
         "Sponsor": "捐赠",
         "Privacy Policy": "隐私协议",
