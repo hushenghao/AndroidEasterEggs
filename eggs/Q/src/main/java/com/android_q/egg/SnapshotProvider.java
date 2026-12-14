@@ -6,10 +6,8 @@ import android.graphics.Canvas;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
-import android.util.TypedValue;
 import android.view.View;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -29,10 +27,19 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
     public View create(@NonNull Context context) {
         PlatLogoSnapshotView view = new PlatLogoSnapshotView(context);
 
-        Drawable mBackslash = new PlatLogoActivity.BackslashDrawable(DimenUtils.getDp(50));
+        PlatLogoActivity.BackslashDrawable mBackslash =
+                new PlatLogoActivity.BackslashDrawable(DimenUtils.getDp(50));
         mBackslash.setAlpha(0x20);
 
-        int color = resolveThemeColor(context, android.R.attr.colorBackground);
+        // Use the Q palette by default so the preview stays independent of the app theme,
+        // or follow the Material You egg palette when enabled.
+        int defaultBg = ContextCompat.getColor(context, R.color.q_clue_bg);
+        int color = defaultBg;
+        if (DynamicQColors.isEnabled(context)) {
+            color = DynamicQColors.getBackgroundColor(context, defaultBg);
+            int defaultFg = ContextCompat.getColor(context, R.color.q_clue_text);
+            mBackslash.setColor(DynamicQColors.getForegroundColor(context, defaultFg));
+        }
         Drawable bg = new LayerDrawable(new Drawable[]{
                 new ColorDrawable(color),
                 mBackslash,
@@ -40,16 +47,6 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
 
         view.setBackground(bg);
         return view;
-    }
-
-    @ColorInt
-    private static int resolveThemeColor(@NonNull Context context, int attrRes) {
-        TypedValue value = new TypedValue();
-        context.getTheme().resolveAttribute(attrRes, value, true);
-        if (value.resourceId != 0) {
-            return ContextCompat.getColor(context, value.resourceId);
-        }
-        return value.data;
     }
 
     private static class PlatLogoSnapshotView extends View {
@@ -70,7 +67,10 @@ public class SnapshotProvider extends com.dede.basic.provider.SnapshotProvider {
 
         PlatLogoSnapshotView(@NonNull Context context) {
             super(context);
-            int textColor = resolveThemeColor(context, android.R.attr.textColorPrimary);
+            int defaultTextColor = ContextCompat.getColor(context, R.color.q_clue_text);
+            int textColor = DynamicQColors.isEnabled(context)
+                    ? DynamicQColors.getForegroundColor(context, defaultTextColor)
+                    : defaultTextColor;
 
             Drawable textDrawable = ContextCompat.getDrawable(context, R.drawable.q_android_logotype);
             if (textDrawable != null) {

@@ -1,5 +1,9 @@
 # Changelog
 
+### v5.8.3 (2026-12-14)
+
+- Add Material You egg colors to Android 10 and fix it following system colors when disabled [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
+
 ### v5.8.2 (2026-12-11)
 
 - Add speed-sensitive strokes with tapered tips to the Android 9 Paint egg

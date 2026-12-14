@@ -25,12 +25,14 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Shader;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -98,6 +100,23 @@ public class PlatLogoActivity extends Activity {
         root.setClipChildren(false);
         root.setBackground(mBackslash);
         root.getBackground().setAlpha(0x20);
+
+        final boolean isNight = DynamicQColors.isNightMode(this);
+        if (DynamicQColors.isEnabled(this)) {
+            int defaultBg = isNight ? Color.BLACK : Color.WHITE;
+            int defaultFg = isNight ? Color.WHITE : Color.BLACK;
+            int bgColor = DynamicQColors.getBackgroundColor(this, defaultBg);
+            int fgColor = DynamicQColors.getForegroundColor(this, defaultFg);
+
+            getWindow().setBackgroundDrawable(new ColorDrawable(bgColor));
+            ColorStateList tint = ColorStateList.valueOf(fgColor);
+            mOneView.setImageTintList(tint);
+            mZeroView.setImageTintList(tint);
+            ((ImageView) findViewById(R.id.text)).setImageTintList(tint);
+            mBackslash.setColor(fgColor);
+        } else if (isNight) {
+            mBackslash.setColor(Color.WHITE);
+        }
 
         View.OnTouchListener tl = new View.OnTouchListener() {
             float mOffsetX, mOffsetY;
@@ -305,6 +324,13 @@ public class PlatLogoActivity extends Activity {
             //mPaint.setColor(0xFF0000FF);
             mShader = new BitmapShader(mTile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT);
             mPaint.setShader(mShader);
+        }
+
+        void setColor(int color) {
+            int alpha = mPaint.getAlpha();
+            mPaint.setColor(color);
+            mPaint.setAlpha(alpha);
+            invalidateSelf();
         }
 
         public void startAnimating() {

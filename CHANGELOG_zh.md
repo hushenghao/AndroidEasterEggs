@@ -1,5 +1,9 @@
 # 更新日志
 
+### v5.8.3 (2026-12-14)
+
+- 为 Android 10 彩蛋添加 Material You 配色，并修复关闭开关时仍跟随系统配色的问题 [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
+
 ### v5.8.2 (2026-12-11)
 
 - 为 Android 9 画板彩蛋添加随划动速度变化粗细的笔画与笔锋效果
