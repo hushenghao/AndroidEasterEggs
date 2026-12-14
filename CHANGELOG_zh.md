@@ -3,6 +3,7 @@
 ### v5.8.3 (2026-12-14)
 
 - 为 Android 10 彩蛋添加 Material You 配色，并修复关闭开关时仍跟随系统配色的问题 [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
+- 修复 Android 7.1 及以下版本在设备时区查询年份无夏令时切换时崩溃的问题 [#1067](https://github.com/hushenghao/AndroidEasterEggs/issues/1067)
 
 ### v5.8.2 (2026-12-11)
 
