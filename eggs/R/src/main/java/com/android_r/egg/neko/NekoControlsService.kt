@@ -25,11 +25,13 @@ import android.graphics.drawable.Icon
 import android.service.controls.Control
 import android.service.controls.ControlsProviderService
 import android.service.controls.DeviceTypes
+import android.service.controls.actions.BooleanAction
 import android.service.controls.actions.ControlAction
 import android.service.controls.actions.FloatAction
 import android.service.controls.templates.ControlButton
 import android.service.controls.templates.RangeTemplate
 import android.service.controls.templates.StatelessTemplate
+import android.service.controls.templates.ToggleRangeTemplate
 import android.service.controls.templates.ToggleTemplate
 import android.text.SpannableStringBuilder
 import android.text.style.ForegroundColorSpan
@@ -108,6 +110,20 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
         controls[CONTROL_ID_TOY] = makeToyControl(currentToyIcon(), false)
     }
 
+    private fun randomWaterLevel(currentLevel: Float): Float {
+        // Multiples of 10 mL (10..200 mL) so the value lands on the RangeTemplate step,
+        // excluding the current level so every tap produces a visible change.
+        val currentStep = (currentLevel / 10f).toInt()
+        val isExactStep = currentStep in 1..20 && currentStep * 10f == currentLevel
+        val nextStep = if (isExactStep) {
+            val pick = 1 + rng.nextInt(19)
+            if (pick >= currentStep) pick + 1 else pick
+        } else {
+            1 + rng.nextInt(20)
+        }
+        return 10f * nextStep
+    }
+
     private fun currentToyIcon(): Icon {
         val icon = lastToyIcon ?: randomToyIcon()
         lastToyIcon = icon
@@ -149,9 +165,14 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
                 .setCustomIcon(Icon.createWithResource(this,
                         if (fillLevel >= 100f) R.drawable.r_ic_water_filled else R.drawable.r_ic_water))
                         //.setTint(COLOR_WATER_FG)) // TODO(b/159559045): uncomment when fixed
-                .setControlTemplate(RangeTemplate("waterlevel", 0f, 200f, fillLevel, 10f,
-                        "%.0f mL"))
+                .setControlTemplate(ToggleRangeTemplate("water_toggle",
+                        // A tap toggles the bowl to a random level; dragging still
+                        // picks the exact value (see performControlAction).
+                        fillLevel > 0f, "Fill randomly",
+                        RangeTemplate("waterlevel", 0f, 200f, fillLevel, 10f,
+                                "%.0f mL")))
                 .setStatus(Control.STATUS_OK)
+                .setStatusText(if (fillLevel == 0f) "0 mL" else "")
                 .setSubtitle(if (fillLevel == 0f) getString(R.string.r_control_water_subtitle) else "")
                 .build()
     }
@@ -221,6 +242,12 @@ public class NekoControlsService : ControlsProviderService(), PrefState.PrefsLis
                     controls[CONTROL_ID_WATER] = makeWaterBowlControl(action.newValue)
                     Log.v(TAG, "Water level set to " + action.newValue)
                     prefs.waterState = action.newValue
+                } else if (action is BooleanAction) {
+                    // Tap toggles the bowl: pick a random level instead of a fixed on/off
+                    val randomLevel = randomWaterLevel(prefs.waterState)
+                    controls[CONTROL_ID_WATER] = makeWaterBowlControl(randomLevel)
+                    Log.v(TAG, "Water level randomized to " + randomLevel)
+                    prefs.waterState = randomLevel
                 }
             }
             else -> {

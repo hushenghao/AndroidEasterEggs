@@ -39,7 +39,7 @@
     <string name="t_control_toy_subtitle" translatable="false">Tap to use</string>
     <string name="t_control_toy_status" translatable="false">Cat attracted!</string>
     <string name="t_control_water_title" translatable="false">Water bubbler</string>
-    <string name="t_control_water_subtitle" translatable="false">Swipe to fill</string>
+    <string name="t_control_water_subtitle" translatable="false">Swipe or tap to fill</string>
     <string name="t_control_food_title" translatable="false">Food bowl</string>
     <string name="t_control_food_subtitle" translatable="false">Tap to refill</string>
     <string name="t_control_food_status_full" translatable="false">Full</string>

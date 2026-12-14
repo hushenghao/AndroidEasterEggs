@@ -3,6 +3,7 @@
 ### v5.8.3 (2026-12-14)
 
 - Add Material You egg colors to Android 10 and fix it following system colors when disabled [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
+- Add tap-to-randomize water level to the Android 11-13 Cat Controls water bowl [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)
 - Fix a crash on Android 7.1 and below when the device time zone has no DST transitions in the queried year [#1067](https://github.com/hushenghao/AndroidEasterEggs/issues/1067)
 
 ### v5.8.2 (2026-12-11)
