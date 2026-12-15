@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.cat_editor.editor.CatEditor
 import com.dede.android_eggs.cat_editor.editor.CatEditorController
@@ -198,10 +199,10 @@ internal fun CatEditorScreen(
     HazeScaffold(
         title = stringResource(StringR.string.cat_editor),
         subtitle = stringResource(R.string.label_cat_seed, catSeed),
-        onBackClick = navigator::goBack,
+        onBackClick = dropUnlessResumed(block = navigator::goBack),
         actions = {
             IconButton(
-                onClick = {
+                onClick = dropUnlessResumed {
                     navigator.navigate(EasterEggsDestination.CatGallery(pickMode = true))
                 },
             ) {

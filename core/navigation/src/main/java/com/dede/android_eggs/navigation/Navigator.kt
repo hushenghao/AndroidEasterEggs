@@ -4,59 +4,64 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.rememberNavBackStack
 
 /**
- * Handles navigation events (forward and back) by updating the navigation state.
+ * Handles navigation events (forward and back) on a single back stack.
  */
-class Navigator(val state: NavigationState) {
+class Navigator(
+    val startRoute: NavKey,
+    val backStack: NavBackStack<NavKey>,
+) {
 
     companion object {
 
         @Composable
-        fun rememberNavigator(state: NavigationState): Navigator {
-            return remember(state) { Navigator(state) }
-        }
-    }
-
-    val currentBackStack: NavBackStack<NavKey>?
-        get() = state.backStacks[state.topLevelRoute]
-
-    val currentRoute: NavKey?
-        get() = currentBackStack?.lastOrNull()
-
-    internal val requireCurrentBackStack: NavBackStack<NavKey>
-        get() = currentBackStack ?: error("Stack for ${state.topLevelRoute} not found")
-
-    fun navigate(route: NavKey, popUpTo: Boolean = false) {
-        if (route in state.backStacks.keys) {
-            // This is a top level route, just switch to it.
-            state.topLevelRoute = route
-        } else {
-            val navBackStack = requireCurrentBackStack
-            if (popUpTo) {
-                val navKey = navBackStack.findLast { it == route }
-                if (navKey != null) {
-                    while (navBackStack.isNotEmpty() && navBackStack.last() != navKey) {
-                        navBackStack.removeLastOrNull()
-                    }
-                } else {
-                    navBackStack.add(route)
-                }
-            } else {
-                navBackStack.add(route)
+        fun rememberNavigator(startRoute: NavKey): Navigator {
+            val backStack = rememberNavBackStack(startRoute)
+            return remember(startRoute, backStack) {
+                Navigator(startRoute = startRoute, backStack = backStack)
             }
         }
     }
 
-    fun goBack() {
-        val currentStack = requireCurrentBackStack
-        val currentRoute = currentStack.last()
+    val currentRoute: NavKey?
+        get() = backStack.lastOrNull()
 
-        // If we're at the base of the current route, go back to the start route stack.
-        if (currentRoute == state.topLevelRoute) {
-            state.topLevelRoute = state.startRoute
+    fun navigate(route: NavKey) {
+        backStack.add(route)
+    }
+
+    /**
+     * Replaces the back stack with a synthetic back stack ending at [route]:
+     * `[startRoute]` when [route] is the start route, or `[startRoute, route]` otherwise.
+     * Preserves the existing bottom [startRoute] entry when present.
+     */
+    fun resetTo(route: NavKey) {
+        if (route == startRoute && backStack.size == 1 && backStack.first() == startRoute) {
+            return
+        }
+        if (route != startRoute && backStack.size == 2 &&
+            backStack.first() == startRoute && backStack.last() == route
+        ) {
+            return
+        }
+        if (backStack.isEmpty() || backStack.first() != startRoute) {
+            backStack.clear()
+            backStack.add(startRoute)
         } else {
-            currentStack.removeLastOrNull()
+            while (backStack.size > 1) {
+                backStack.removeLastOrNull()
+            }
+        }
+        if (route != startRoute) {
+            backStack.add(route)
+        }
+    }
+
+    fun goBack() {
+        if (backStack.size > 1) {
+            backStack.removeLastOrNull()
         }
     }
 }

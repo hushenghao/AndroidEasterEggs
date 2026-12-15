@@ -80,6 +80,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.dropUnlessResumed
 import com.dede.android_eggs.color_picker.Checkerboard
 import com.dede.android_eggs.color_picker.ColorPickerDialog
 import com.dede.android_eggs.color_picker.ColorPickerUtilities
@@ -247,7 +248,7 @@ internal fun MyEggEditorScreen(
 
     HazeScaffold(
         title = stringResource(titleRes),
-        onBackClick = navigator::goBack,
+        onBackClick = dropUnlessResumed(block = navigator::goBack),
         actions = {
             if (isEditMode) {
                 IconButton(onClick = { showDeleteDialog = true }) {

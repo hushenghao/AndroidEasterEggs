@@ -5,6 +5,8 @@ agp = "9.5.3"
 # https://github.com/google/dagger
 hilt = "2.61"
 # https://developer.android.com/develop/ui/compose/bom/bom-mapping
+# TODO: When compose-bom includes material3 1.6+, migrate EasterEggsNavHost transitions
+#  to HorizontalSharedAxisNavigationTransitions (and predictiveBackTransform once nav3 1.3+ is stable).
 compose-bom = "2026.12.00"
 # https://google.github.io/accompanist
 accompanist = "0.37.3"

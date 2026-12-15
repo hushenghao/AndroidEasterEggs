@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.dropUnlessResumed
 import com.dede.android_eggs.BuildConfig
 import com.dede.android_eggs.R
 import com.dede.android_eggs.navigation.EasterEggsDestination
@@ -74,7 +75,7 @@ fun AboutGroup() {
                 contentDescription = stringResource(StringsR.string.label_open_source_license),
             ),
             title = stringResource(StringsR.string.label_open_source_license),
-            onClick = {
+            onClick = dropUnlessResumed {
                 navigator.navigate(EasterEggsDestination.LibrariesInfo)
             },
             shape = OptionShapes.lastShape()

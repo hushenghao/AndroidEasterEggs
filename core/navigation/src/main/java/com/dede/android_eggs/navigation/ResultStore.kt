@@ -4,14 +4,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.staticCompositionLocalOf
 import com.dede.android_eggs.local_provider.noLocalProvidedFor
 
-val LocalResultStore = compositionLocalOf<ResultStore> {
+val LocalResultStore = staticCompositionLocalOf<ResultStore> {
     noLocalProvidedFor("LocalResultStore")
 }
 
@@ -29,7 +32,7 @@ fun rememberResultStore(): ResultStore {
 @Stable
 class ResultStore {
 
-    internal val resultStateMap: MutableMap<String, MutableState<Any?>> = mutableMapOf()
+    internal val resultStateMap: MutableMap<String, MutableState<Any?>> = mutableStateMapOf()
 
     @Suppress("UNCHECKED_CAST")
     fun <T> getResultState(resultKey: String): T? {
@@ -66,13 +69,14 @@ private fun resultStoreSaver(): Saver<ResultStore, Any> = mapSaver(
 inline fun <reified T> ResultEffect(
     resultKey: String,
     resultStore: ResultStore = LocalResultStore.current,
-    crossinline onResult: suspend (T) -> Unit,
+    noinline onResult: suspend (T) -> Unit,
 ) {
+    val currentOnResult by rememberUpdatedState(onResult)
     val result = resultStore.getResultState<T>(resultKey)
     LaunchedEffect(result) {
         if (result != null) {
             resultStore.removeResult(resultKey)
-            onResult(result)
+            currentOnResult(result)
         }
     }
 }

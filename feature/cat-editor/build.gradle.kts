@@ -28,8 +28,8 @@ dependencies {
     implementation(libs.androidx.sqlite.framework)
     ksp(libs.androidx.room.compiler)
 
-    implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.compose.lifecycle)
     implementation(libs.androidx.compose.hilt.viewmodel)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)

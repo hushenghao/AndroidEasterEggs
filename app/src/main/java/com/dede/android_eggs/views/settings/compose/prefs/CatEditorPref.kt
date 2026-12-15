@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.NavigateNext
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.dropUnlessResumed
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
 import com.dede.android_eggs.ui.composes.icons.rounded.Cat
@@ -17,7 +18,7 @@ fun CatEditorPref() {
         leadingIcon = Icons.Rounded.Cat,
         title = stringResource(StringR.string.cat_editor),
         trailingContent = Icons.AutoMirrored.Rounded.NavigateNext,
-        onClick = {
+        onClick = dropUnlessResumed {
             navigator.navigate(EasterEggsDestination.CatEditor())
         }
     )

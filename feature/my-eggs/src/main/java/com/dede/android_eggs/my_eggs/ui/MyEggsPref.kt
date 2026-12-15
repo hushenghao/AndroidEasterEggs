@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.dropUnlessResumed
 import com.dede.android_eggs.egg_stats.EggLaunchSource
 import com.dede.android_eggs.egg_stats.EggStatsRepository
 import com.dede.android_eggs.egg_stats.EggStatsSummary
@@ -85,7 +86,7 @@ private fun MyEggsPrefContent(
 ) {
     val context = LocalContext.current
     val navigator = LocalNavigator.current
-    val onCreate = {
+    val onCreate = dropUnlessResumed {
         navigator.navigate(EasterEggsDestination.MyEggEditor())
     }
     val totalCount = eggs.size + 1
@@ -103,7 +104,7 @@ private fun MyEggsPrefContent(
                 onOpen = {
                     MyEggLauncher.launch(context, egg, EggLaunchSource.OTHER)
                 },
-                onEdit = {
+                onEdit = dropUnlessResumed {
                     navigator.navigate(EasterEggsDestination.MyEggEditor(egg.id))
                 },
             )

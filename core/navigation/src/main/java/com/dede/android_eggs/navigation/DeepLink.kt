@@ -1,48 +1,36 @@
 package com.dede.android_eggs.navigation
 
 import androidx.navigation3.runtime.NavKey
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.getAndUpdate
 
 private object PendingDeepLinkStore {
-    private var navKey: NavKey? = null
+    private val _pendingNavKey = MutableStateFlow<NavKey?>(null)
+    val pendingNavKey: StateFlow<NavKey?> = _pendingNavKey.asStateFlow()
 
-    @Synchronized
     fun set(route: NavKey) {
-        navKey = route
+        _pendingNavKey.value = route
     }
 
-    @Synchronized
-    fun peek(): NavKey? = navKey
-
-    @Synchronized
     fun consume(): NavKey? {
-        val pending = navKey
-        navKey = null
-        return pending
-    }
-
-    @Synchronized
-    fun clear() {
-        navKey = null
+        return _pendingNavKey.getAndUpdate { null }
     }
 }
 
 object DeepLink {
 
+    val pendingNavKey: StateFlow<NavKey?>
+        get() = PendingDeepLinkStore.pendingNavKey
+
     fun setNavKey(route: NavKey) {
         PendingDeepLinkStore.set(route)
     }
 
-    fun peekNavKey(): NavKey? {
-        return PendingDeepLinkStore.peek()
-    }
-
-    fun clearNavKey() {
-        PendingDeepLinkStore.clear()
-    }
-
     fun handleNavKey(navigator: Navigator): Boolean {
         val route = PendingDeepLinkStore.consume() ?: return false
-        navigator.navigate(route)
+        navigator.resetTo(route)
         return true
     }
 }

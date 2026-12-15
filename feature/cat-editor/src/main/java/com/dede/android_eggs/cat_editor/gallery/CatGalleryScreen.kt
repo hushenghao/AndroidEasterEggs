@@ -77,6 +77,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewModelScope
 import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.cat_editor.R
@@ -269,7 +270,7 @@ internal fun CatGalleryScreen(
 
     HazeScaffold(
         title = stringResource(StringR.string.cat_gallery),
-        onBackClick = navigator::goBack,
+        onBackClick = dropUnlessResumed(block = navigator::goBack),
     ) { contentPadding ->
         Column(
             modifier = Modifier
@@ -348,7 +349,7 @@ internal fun CatGalleryScreen(
                                 item = item,
                                 actionsVisible = actionsVisible,
                                 modifier = Modifier.animateItem(),
-                                onClick = {
+                                onClick = dropUnlessResumed {
                                     if (actionsVisible) {
                                         activeActionsKey = null
                                     } else if (pickMode) {

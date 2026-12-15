@@ -2,6 +2,7 @@ package com.dede.android_eggs.libraries_info
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.composable.appbar.HazeScaffold
 import com.dede.android_eggs.navigation.EasterEggsDestination
@@ -34,7 +35,7 @@ fun LibrariesInfoScreen() {
     val navigator = LocalNavigator.current
     HazeScaffold(
         title = stringResource(StringsR.string.label_open_source_license),
-        onBackClick = navigator::goBack,
+        onBackClick = dropUnlessResumed(block = navigator::goBack),
     ) {
         LibrariesInfoContent(
             contentPadding = it
