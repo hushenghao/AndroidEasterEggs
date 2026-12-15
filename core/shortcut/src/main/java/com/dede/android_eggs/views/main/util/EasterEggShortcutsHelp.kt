@@ -283,8 +283,10 @@ object EasterEggShortcutsHelp {
                     receiver = PinShortcutReceiver()
                     val intentFilter = IntentFilter(ACTION)
                     val appCtx = context.applicationContext
+                    // The callback is sent through our own PendingIntent, so it arrives with
+                    // this app's UID; keep the receiver private.
                     ContextCompat.registerReceiver(
-                        appCtx, receiver, intentFilter, ContextCompat.RECEIVER_EXPORTED
+                        appCtx, receiver, intentFilter, ContextCompat.RECEIVER_NOT_EXPORTED
                     )
                     Companion.receiver = receiver
                 } else {

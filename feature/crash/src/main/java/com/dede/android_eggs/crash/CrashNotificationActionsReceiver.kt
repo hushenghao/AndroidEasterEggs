@@ -11,7 +11,7 @@ class CrashNotificationActionsReceiver : BroadcastReceiver() {
 
         fun copyActionIntent(context: Context, title: String, details: String): Intent {
             return Intent(ACTION_COPY)
-                .setPackage(context.packageName)
+                .setClass(context, CrashNotificationActionsReceiver::class.java)
                 .putExtra(Utilities.EXTRA_CRASH_TITLE, title)
                 .putExtra(Utilities.EXTRA_CRASH_DETAILS, details)
         }

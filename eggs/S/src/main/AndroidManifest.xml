@@ -47,7 +47,7 @@
         <activity
             android:name=".ComponentActivationActivity"
             android:excludeFromRecents="true"
-            android:exported="true"
+            android:exported="false"
             android:theme="@android:style/Theme.NoDisplay" />
 
         <!-- Android S easter egg bits -->

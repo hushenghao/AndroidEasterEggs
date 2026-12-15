@@ -3,6 +3,7 @@ package com.dede.android_eggs.neko_controls_widget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -53,8 +54,17 @@ class NekoControlsAppWidget : AppWidgetProvider() {
         updateAppWidgetAsync(context, appWidgetManager, appWidgetId)
     }
 
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        ioScope.launch {
+            appWidgetIds.forEach { NekoControlsWidgetState.removeState(context, it) }
+        }
+    }
+}
+
+class NekoControlsWidgetClickReceiver : BroadcastReceiver() {
+
     override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
         if (intent.action != ACTION_ITEM_CLICK) return
 
         val appWidgetId = intent.getIntExtra(EXTRA_WIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
@@ -64,13 +74,6 @@ class NekoControlsAppWidget : AppWidgetProvider() {
         ioScope.launch {
             NekoControlsWidgetState.randomize(context, appWidgetId, item)
             updateAppWidget(context, AppWidgetManager.getInstance(context), appWidgetId)
-        }
-    }
-
-    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
-        super.onDeleted(context, appWidgetIds)
-        ioScope.launch {
-            appWidgetIds.forEach { NekoControlsWidgetState.removeState(context, it) }
         }
     }
 }
@@ -223,7 +226,7 @@ private fun createClickIntent(
     appWidgetId: Int,
     item: WidgetItem,
 ): PendingIntent {
-    val intent = Intent(context, NekoControlsAppWidget::class.java)
+    val intent = Intent(context, NekoControlsWidgetClickReceiver::class.java)
         .setAction(ACTION_ITEM_CLICK)
         .putExtra(EXTRA_WIDGET_ID, appWidgetId)
         .putExtra(EXTRA_ITEM, item.name)
