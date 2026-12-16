@@ -12,14 +12,35 @@ import android.view.Surface
 import androidx.core.content.getSystemService
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import kotlin.math.asin
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
 
 // https://developer.android.google.cn/guide/topics/sensors/sensors_position?hl=zh-cn#sensors-pos-orient
 @Suppress("MemberVisibilityCanBePrivate")
 class OrientationAngleSensor(
-    private val context: Context, private val owner: LifecycleOwner?,
+    private val context: Context,
+    private val owner: LifecycleOwner? = null,
     private val onOrientationAnglesUpdate: OnOrientationAnglesUpdate,
-    private val handleDefaultOffset: Boolean = true
+    private val handleDefaultOffset: Boolean = true,
 ) : SensorEventListener, DefaultLifecycleObserver {
+
+    companion object {
+        private const val LOW_PASS_ALPHA = 0.2f
+        private const val WARMUP_SAMPLE_COUNT = 5
+
+        fun isSupported(context: Context): Boolean {
+            val manager = context.getSystemService<SensorManager>() ?: return false
+            if (manager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR) != null ||
+                manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null
+            ) {
+                return true
+            }
+            return manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) != null &&
+                manager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) != null
+        }
+    }
 
     interface OnOrientationAnglesUpdate {
         fun updateOrientationAngles(zAngle: Float, xAngle: Float, yAngle: Float)
@@ -33,15 +54,18 @@ class OrientationAngleSensor(
 
     private val rotationMatrix = FloatArray(9)
     private val remapRotationMatrix = FloatArray(9)
-    private val orientationAngles = FloatArray(3)
-
-    private val defaultOrientationAngles = FloatArray(3)
+    private var defaultPitch = 0f
+    private var defaultRoll = 0f
+    private var hasDefaultOrientation = false
+    private var warmupSamplesRemaining = WARMUP_SAMPLE_COUNT
+    private var displayRotation: Int = Surface.ROTATION_0
 
     init {
         owner?.lifecycle?.addObserver(this)
     }
 
     override fun onStart(owner: LifecycleOwner) {
+        displayRotation = context.getRotation()
         resetDefaultOrientationAngles()
     }
 
@@ -54,45 +78,50 @@ class OrientationAngleSensor(
     }
 
     fun resetDefaultOrientationAngles() {
-        for (i in defaultOrientationAngles.indices)
-            defaultOrientationAngles[i] = Float.NaN
-    }
-
-    private fun hasDefaultOrientationAngles(): Boolean {
-        return defaultOrientationAngles.all { !it.isNaN() }
+        hasDefaultOrientation = false
+        warmupSamplesRemaining = WARMUP_SAMPLE_COUNT
     }
 
     fun start() {
-        if (sensorManager == null) return
-        // Get updates from the accelerometer and magnetometer at a constant rate.
-        // To make batch operations more efficient and reduce power consumption,
-        // provide support for delaying updates to the application.
-        //
-        // In this example, the sensor reporting delay is small enough such that
-        // the application receives an update before the system checks the sensor
-        // readings again.
-        sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.also { accelerometer ->
-            sensorManager.registerListener(
+        val manager = sensorManager ?: return
+        displayRotation = context.getRotation()
+
+        // Prefer hardware-fused rotation sensors to avoid magnetometer jitter and
+        // accelerometer hand-tremor noise; fall back to raw accel + mag only when unavailable.
+        val rotationVectorSensor =
+            manager.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR)
+                ?: manager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+        if (rotationVectorSensor != null) {
+            manager.registerListener(
+                this,
+                rotationVectorSensor,
+                SensorManager.SENSOR_DELAY_GAME
+            )
+            return
+        }
+
+        manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.also { accelerometer ->
+            manager.registerListener(
                 this,
                 accelerometer,
-                //SensorManager.SENSOR_DELAY_NORMAL,
-                SensorManager.SENSOR_DELAY_UI
+                SensorManager.SENSOR_DELAY_GAME
             )
         }
-        sensorManager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)?.also { magneticField ->
-            sensorManager.registerListener(
+        manager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)?.also { magneticField ->
+            manager.registerListener(
                 this,
                 magneticField,
-                //SensorManager.SENSOR_DELAY_NORMAL,
-                SensorManager.SENSOR_DELAY_UI
+                SensorManager.SENSOR_DELAY_GAME
             )
         }
     }
 
     fun stop() {
-        if (sensorManager == null) return
-        // Don't receive any more updates from either sensor.
-        sensorManager.unregisterListener(this)
+        val manager = sensorManager ?: return
+        // Don't receive any more updates from any sensor.
+        manager.unregisterListener(this)
+        hasAccelerometerReading = false
+        hasMagnetometerReading = false
     }
 
     fun destroy() {
@@ -102,26 +131,32 @@ class OrientationAngleSensor(
         owner?.lifecycle?.removeObserver(this)
     }
 
-    // Get readings from accelerometer and magnetometer. To simplify calculations,
-    // consider storing these readings as unit vectors.
     override fun onSensorChanged(event: SensorEvent) {
         when (event.sensor.type) {
+            Sensor.TYPE_GAME_ROTATION_VECTOR,
+            Sensor.TYPE_ROTATION_VECTOR -> {
+                SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
+                dispatchOrientationFromRotationMatrix()
+            }
             Sensor.TYPE_ACCELEROMETER -> {
-                System.arraycopy(
-                    event.values, 0,
-                    accelerometerReading, 0, accelerometerReading.size
+                applyLowPassFilter(
+                    input = event.values,
+                    output = accelerometerReading,
+                    initialized = hasAccelerometerReading
                 )
                 hasAccelerometerReading = true
+                updateFallbackOrientationAngles()
             }
             Sensor.TYPE_MAGNETIC_FIELD -> {
-                System.arraycopy(
-                    event.values, 0,
-                    magnetometerReading, 0, magnetometerReading.size
+                applyLowPassFilter(
+                    input = event.values,
+                    output = magnetometerReading,
+                    initialized = hasMagnetometerReading
                 )
                 hasMagnetometerReading = true
+                updateFallbackOrientationAngles()
             }
         }
-        updateOrientationAngles()
     }
 
     override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
@@ -129,13 +164,24 @@ class OrientationAngleSensor(
         // You must implement this callback in your code.
     }
 
-    // Compute the three orientation angles based on the most recent readings from
-    // the device's accelerometer and magnetometer.
-    private fun updateOrientationAngles() {
+    private fun applyLowPassFilter(
+        input: FloatArray,
+        output: FloatArray,
+        initialized: Boolean,
+    ) {
+        if (!initialized) {
+            System.arraycopy(input, 0, output, 0, output.size)
+            return
+        }
+        for (i in output.indices) {
+            output[i] += LOW_PASS_ALPHA * (input[i] - output[i])
+        }
+    }
+
+    // Compute the rotation matrix from accelerometer and magnetometer when no fused sensor exists.
+    private fun updateFallbackOrientationAngles() {
         if (!hasAccelerometerReading || !hasMagnetometerReading) return
 
-        // Rotation matrix based on current readings from accelerometer and magnetometer.
-        // Update rotation matrix, which is needed to update orientation angles.
         val success = SensorManager.getRotationMatrix(
             rotationMatrix,
             null,
@@ -144,10 +190,14 @@ class OrientationAngleSensor(
         )
         if (!success) return
 
+        dispatchOrientationFromRotationMatrix()
+    }
+
+    private fun dispatchOrientationFromRotationMatrix() {
         // The Angle is converted according to the device orientation.
         var xAxis = SensorManager.AXIS_X
         var yAxis = SensorManager.AXIS_Y
-        when (val rotation = context.getRotation()) {
+        when (displayRotation) {
             Surface.ROTATION_0 -> {
                 // default
             }
@@ -163,37 +213,48 @@ class OrientationAngleSensor(
                 xAxis = SensorManager.AXIS_MINUS_Y
                 yAxis = SensorManager.AXIS_X
             }
-            else -> throw IllegalArgumentException("Display rotation error: %d".format(rotation))
+            else -> throw IllegalArgumentException("Display rotation error: %d".format(displayRotation))
         }
         SensorManager.remapCoordinateSystem(rotationMatrix, xAxis, yAxis, remapRotationMatrix)
-        // Express the updated rotation matrix as three orientation angles.
-        SensorManager.getOrientation(remapRotationMatrix, orientationAngles)
-        // "mOrientationAngles" now has up-to-date information.
 
-        // Handles the default offset.
+        // Extract gravity direction from the remapped rotation matrix so pitch/roll are
+        // decoupled from horizontal yaw and remain smooth without gimbal-lock jumps.
+        val gx = remapRotationMatrix[6]
+        val gy = remapRotationMatrix[7]
+        val gz = remapRotationMatrix[8]
+        val zAngle = atan2(remapRotationMatrix[1].toDouble(), remapRotationMatrix[4].toDouble()).toFloat()
+        val pitch = atan2(-gy.toDouble(), gz.toDouble()).toFloat()
+        val roll = asin((-gx).coerceIn(-1f, 1f).toDouble()).toFloat()
+
+        var xAngle = pitch
+        var yAngle = roll
         if (handleDefaultOffset) {
-            // take the result of the first callback as the default offset
-            if (!hasDefaultOrientationAngles()) {
-                for (i in orientationAngles.indices) {
-                    defaultOrientationAngles[i] = 0f - orientationAngles[i]
-                }
+            // Skip initial warm-up frames because fused rotation sensors can emit an identity
+            // matrix right after registration before converging to the actual device pose.
+            if (warmupSamplesRemaining > 0) {
+                warmupSamplesRemaining--
+                return
             }
-            for (i in 1 until orientationAngles.size) {
-                // add offset
-                orientationAngles[i] = orientationAngles[i] + defaultOrientationAngles[i]
+            if (!hasDefaultOrientation) {
+                defaultPitch = pitch
+                defaultRoll = roll
+                hasDefaultOrientation = true
             }
+            xAngle = normalizeRadians(pitch - defaultPitch)
+            yAngle = normalizeRadians(roll - defaultRoll)
         }
 
-        val zAngle: Float = orientationAngles[0]
-        val xAngle: Float = orientationAngles[1]
-        val yAngle: Float = orientationAngles[2]
         onOrientationAnglesUpdate.updateOrientationAngles(zAngle, xAngle, yAngle)
+    }
+
+    private fun normalizeRadians(radians: Float): Float {
+        return atan2(sin(radians.toDouble()), cos(radians.toDouble())).toFloat()
     }
 
     private fun Context.getRotation(): Int {
         var currentDisplay: Display? = null
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            currentDisplay = display
+            currentDisplay = runCatching { display }.getOrNull()
         }
         if (currentDisplay == null && this is Activity) {
             @Suppress("DEPRECATION")

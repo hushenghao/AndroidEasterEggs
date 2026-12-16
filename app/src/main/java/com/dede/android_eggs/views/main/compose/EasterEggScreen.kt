@@ -21,7 +21,6 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -33,7 +32,6 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.navigationevent.NavigationEventInfo
@@ -54,9 +52,7 @@ import com.dede.android_eggs.settings_ui.basic.SettingPrefUtil
 import com.dede.android_eggs.ui.composes.ReverseDismissibleNavigationDrawer
 import com.dede.android_eggs.ui.composes.ReverseModalNavigationDrawer
 import com.dede.android_eggs.ui.composes.ReversePermanentNavigationDrawer
-import com.dede.android_eggs.util.OrientationAngleSensor
 import com.dede.android_eggs.util.compose.only
-import com.dede.android_eggs.views.main.util.EasterEggLogoSensorMatrixConvert
 import com.dede.android_eggs.views.settings.SettingsContent
 import com.dede.android_eggs.views.settings.SettingsScreen
 import com.dede.android_eggs.views.settings.compose.options.IconVisualEffectsPrefUtil
@@ -100,26 +96,13 @@ fun EasterEggScreen(
     viewModel: EasterEggViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
-
-    val logoSensor = remember { EasterEggLogoSensorMatrixConvert() }
-    if (IconVisualEffectsPrefUtil.isSupported()) {
-        val lifecycleOwner = LocalLifecycleOwner.current
-        val iconVisualEffectsEnabled =
-            rememberPrefValue(AppSettings.iconVisualEffects) == SettingPrefUtil.ON
-        val privacyPolicyAgreed = rememberPrefValue(AppSettings.privacyPolicyAgreed)
-        DisposableEffect(iconVisualEffectsEnabled, privacyPolicyAgreed) {
-            var orientationAngleSensor: OrientationAngleSensor? = null
-            if (iconVisualEffectsEnabled && privacyPolicyAgreed) {
-                orientationAngleSensor = OrientationAngleSensor(
-                    context, lifecycleOwner, logoSensor
-                )
-            }
-            onDispose {
-                orientationAngleSensor?.destroy()
-                orientationAngleSensor = null
-            }
-        }
-    }
+    val parallaxSupported = remember(context) { IconVisualEffectsPrefUtil.isSupported(context) }
+    val iconVisualEffectsEnabled =
+        rememberPrefValue(AppSettings.iconVisualEffects) == SettingPrefUtil.ON
+    val privacyPolicyAgreed = rememberPrefValue(AppSettings.privacyPolicyAgreed)
+    val logoSensor = rememberEasterEggLogoParallaxOffset(
+        enabled = parallaxSupported && iconVisualEffectsEnabled && privacyPolicyAgreed
+    )
 
     val konfettiController = LocalKonfettiState.current
     val highestCount = rememberPrefValue(AppSettings.highestEggCount)

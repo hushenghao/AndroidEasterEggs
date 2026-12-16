@@ -24,10 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.isIdentity
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -124,7 +124,7 @@ fun AlterableAdaptiveIcon(
     modifier: Modifier = Modifier,
     clipShape: Shape,
     @DrawableRes res: Int,
-    foregroundTransformState: AdaptiveIconForegroundTransformState = rememberAdaptiveIconForegroundTransformState(),
+    foregroundOffsetFraction: (() -> Offset)? = null,
 ) {
     val context = LocalContext.current
     val colorScheme = MaterialTheme.colorScheme
@@ -157,16 +157,27 @@ fun AlterableAdaptiveIcon(
 
         val foreground: Drawable? = childDrawables.getForeground()
         if (foreground != null) {
-            val foregroundTransformModifier = remember(foregroundTransformState) {
-                Modifier.drawWithContent {
-                    val matrix = foregroundTransformState.obtainMatrix()
-                    if (matrix.isIdentity()) {
-                        drawContent()
-                    } else {
-                        withTransform({
-                            transform(matrix)
-                        }) {
-                            this@drawWithContent.drawContent()
+            val foregroundTransformModifier = if (foregroundOffsetFraction == null) {
+                Modifier
+            } else {
+                remember(foregroundOffsetFraction) {
+                    Modifier.drawWithContent {
+                        val offsetFraction = foregroundOffsetFraction.invoke()
+                        if (offsetFraction.x == 0f && offsetFraction.y == 0f) {
+                            drawContent()
+                        } else {
+                            withTransform({
+                                // Foreground child is scaled by DEFAULT_CHILD_SCALE; normalize
+                                // translation against the outer icon bounds.
+                                val baseWidth = size.width / DEFAULT_CHILD_SCALE
+                                val baseHeight = size.height / DEFAULT_CHILD_SCALE
+                                translate(
+                                    left = offsetFraction.x * baseWidth,
+                                    top = offsetFraction.y * baseHeight,
+                                )
+                            }) {
+                                this@drawWithContent.drawContent()
+                            }
                         }
                     }
                 }

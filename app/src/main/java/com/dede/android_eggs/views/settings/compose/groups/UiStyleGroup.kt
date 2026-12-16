@@ -6,7 +6,9 @@ import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Gradient
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.dede.android_eggs.preferences.AppSettings
@@ -53,7 +55,8 @@ fun UiStyleGroup() {
                 }
             },
         )
-        if (IconVisualEffectsPrefUtil.isSupported()) {
+        val context = LocalContext.current
+        if (remember(context) { IconVisualEffectsPrefUtil.isSupported(context) }) {
             IconVisualEffectsOption()
         }
         HighestEggCountOption(
