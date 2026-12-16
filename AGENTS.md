@@ -10,6 +10,15 @@ holds universal rules and a top-level map; domain-specific details live in the s
 - Prefer focused fixes in the module or method named by the task.
 - Use `rg` / `rg --files` (or `grep` / `find` if unavailable) for code search.
 - For Android changes, verify with the most relevant Gradle module task when possible.
+- When changing shared infrastructure (`:core:*`, navigation/result passing, state holders,
+  parsers, or persistence) or fixing a non-trivial bug/regression, add or update JVM unit
+  tests (`src/test/`) in the owning module covering the affected contract (including async
+  suspension, recomposition, and repeated-trigger edge cases for Compose state/effect
+  changes), and run the module's `:testDebugUnitTest` task rather than compile-only
+  checks. Prefer lightweight JUnit 4 tests (`testImplementation(libs.junit)`); Compose
+  runtime effects can be tested directly with `Recomposer` + `BroadcastFrameClock`
+  (enabling `testOptions.unitTests.isReturnDefaultValues = true` in that module if
+  `android.os.Trace` is hit).
 - Every commit must carry a detailed message: a conventional-commit summary line
   (`<type>(<scope>): <subject>`, where `<scope>` is optional) followed by a body that
   explains what changed and why, referencing the affected modules or issue numbers when
