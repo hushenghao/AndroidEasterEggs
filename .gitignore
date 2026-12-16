@@ -15,3 +15,5 @@ key.properties
 /.zcode
 .zcodeignore
 fastlane/report.xml
+/.scratch
+/tmp
