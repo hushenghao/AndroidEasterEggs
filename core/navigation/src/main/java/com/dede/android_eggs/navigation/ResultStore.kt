@@ -11,8 +11,10 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.dede.android_eggs.local_provider.noLocalProvidedFor
+import kotlinx.coroutines.flow.filterNotNull
 
 val LocalResultStore = staticCompositionLocalOf<ResultStore> {
     noLocalProvidedFor("LocalResultStore")
@@ -72,11 +74,12 @@ inline fun <reified T> ResultEffect(
     noinline onResult: suspend (T) -> Unit,
 ) {
     val currentOnResult by rememberUpdatedState(onResult)
-    val result = resultStore.getResultState<T>(resultKey)
-    LaunchedEffect(result) {
-        if (result != null) {
-            resultStore.removeResult(resultKey)
-            currentOnResult(result)
-        }
+    LaunchedEffect(resultStore, resultKey) {
+        snapshotFlow { resultStore.getResultState<T>(resultKey) }
+            .filterNotNull()
+            .collect { result ->
+                resultStore.removeResult(resultKey)
+                currentOnResult(result)
+            }
     }
 }
