@@ -1,7 +1,6 @@
 package com.dede.android_eggs.views.main.compose
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -19,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
+import com.dede.android_eggs.composable.DrawableImage
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.local_provider.currentOutInspectionMode
 import com.dede.android_eggs.views.main.util.EasterEggHelp
@@ -26,7 +26,6 @@ import com.dede.basic.isAdaptiveIconDrawable
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.requireDrawable
 import com.dede.basic.withBackground
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
 
 @Preview(widthDp = 200)
@@ -72,8 +71,8 @@ fun EasterEggLogo(
                 .then(modifier)
                 .clip(shape)
         }
-        Image(
-            painter = rememberDrawablePainter(drawable),
+        DrawableImage(
+            drawable = drawable,
             contentDescription = contentDescription,
             modifier = modifier
         )

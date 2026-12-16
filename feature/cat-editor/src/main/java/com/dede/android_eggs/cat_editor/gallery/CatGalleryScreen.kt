@@ -17,9 +17,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -67,7 +66,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -84,6 +82,8 @@ import com.dede.android_eggs.cat_editor.R
 import com.dede.android_eggs.cat_editor.editor.rememberCatPainter
 import com.dede.android_eggs.cat_editor.editor.renderToBitmap
 import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.only
+import com.dede.android_eggs.composable.plus
 import com.dede.android_eggs.composable.rememberPermissionRequester
 import com.dede.android_eggs.navigation.EasterEggsDestination
 import com.dede.android_eggs.navigation.LocalNavigator
@@ -238,7 +238,6 @@ internal fun CatGalleryScreen(
     val resultStore = LocalResultStore.current
     val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    val layoutDirection = LocalLayoutDirection.current
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -276,9 +275,7 @@ internal fun CatGalleryScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = contentPadding.calculateStartPadding(layoutDirection),
-                    top = contentPadding.calculateTopPadding(),
-                    end = contentPadding.calculateEndPadding(layoutDirection),
+                    contentPadding.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
                 ),
         ) {
             CatGallerySearchBar(
@@ -321,7 +318,7 @@ internal fun CatGalleryScreen(
                         message = emptyMessage,
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(bottom = contentPadding.calculateBottomPadding()),
+                            .padding(contentPadding.only(WindowInsetsSides.Bottom)),
                     )
                 }
 
@@ -329,12 +326,13 @@ internal fun CatGalleryScreen(
                     LazyVerticalGrid(
                         columns = GridCells.Adaptive(minSize = 108.dp),
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            start = 16.dp,
-                            top = 8.dp,
-                            end = 16.dp,
-                            bottom = contentPadding.calculateBottomPadding() + 16.dp,
-                        ),
+                        contentPadding = contentPadding.only(WindowInsetsSides.Bottom) +
+                            PaddingValues(
+                                start = 16.dp,
+                                top = 8.dp,
+                                end = 16.dp,
+                                bottom = 16.dp,
+                            ),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {

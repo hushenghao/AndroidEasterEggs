@@ -29,7 +29,7 @@ import com.dede.android_eggs.composable.currentWindowWidthPane
 import com.dede.android_eggs.egg_stats.EggStatsSummary
 import com.dede.android_eggs.inject.EasterEggModules
 import com.dede.android_eggs.preferences.AppSettings
-import com.dede.android_eggs.util.compose.plus
+import com.dede.android_eggs.composable.plus
 import com.dede.android_eggs.views.main.util.EasterEggHelp
 import com.dede.basic.provider.AndroidVersion
 import com.dede.basic.provider.BaseEasterEgg

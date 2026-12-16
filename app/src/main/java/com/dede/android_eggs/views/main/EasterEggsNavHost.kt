@@ -38,8 +38,8 @@ import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.android_eggs.navigation.rememberResultStore
 import com.dede.android_eggs.preferences.AppSettings
 import com.dede.android_eggs.settings_state.rememberPrefValue
+import com.dede.android_eggs.composable.rememberKonfettiController
 import com.dede.android_eggs.views.main.compose.LocalKonfettiState
-import com.dede.android_eggs.views.main.compose.rememberKonfettiController
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.LocalHazeBlurStyle

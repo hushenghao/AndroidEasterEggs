@@ -2,7 +2,6 @@ package com.android_next.egg
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -21,8 +20,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.composable.ComposeSnapshotProvider
+import com.dede.android_eggs.composable.DrawableImage
 import com.dede.basic.requireDrawable
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.hypot
@@ -123,8 +122,8 @@ class StarfieldSnapshotProvider(@DrawableRes private val platlogo: Int) : Compos
         ) {
             Starfield(modifier = Modifier.fillMaxSize())
 
-            Image(
-                painter = rememberDrawablePainter(drawable),
+            DrawableImage(
+                drawable = drawable,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

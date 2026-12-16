@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -19,11 +17,12 @@ import androidx.compose.material3.DrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.only
+import com.dede.android_eggs.composable.plus
 import com.dede.android_eggs.util.isVivo
 import com.dede.android_eggs.my_eggs.ui.MyEggsPref
 import com.dede.android_eggs.views.settings.compose.basic.SettingDivider
@@ -79,18 +78,14 @@ fun SettingsContent(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
 ) {
-    val layoutDirection = LocalLayoutDirection.current
     Column(
         modifier = Modifier
-            .padding(
-                start = contentPadding.calculateStartPadding(layoutDirection),
-                end = contentPadding.calculateEndPadding(layoutDirection)
-            )// 1. horizontal padding
+            .padding(contentPadding.only(WindowInsetsSides.Horizontal))// 1. horizontal padding
             .verticalScroll(rememberScrollState())// 2. scrollable
-            .padding(// 3. vertical padding
-                top = contentPadding.calculateTopPadding() + 8.dp,
-                bottom = contentPadding.calculateBottomPadding() + 14.dp
-            )
+            .padding(
+                contentPadding.only(WindowInsetsSides.Vertical) +
+                    PaddingValues(top = 8.dp, bottom = 14.dp)
+            )// 3. vertical padding
             .animateContentSize()
             .then(modifier),
         verticalArrangement = Arrangement.spacedBy(8.dp)

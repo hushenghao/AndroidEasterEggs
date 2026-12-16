@@ -3,7 +3,6 @@
 package com.dede.android_eggs.views.timeline
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -52,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.dede.android_eggs.R
+import com.dede.android_eggs.composable.DrawableImage
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
 import com.dede.android_eggs.data.EasterEggRepository
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
@@ -64,7 +64,6 @@ import com.dede.basic.provider.AndroidVersion
 import com.dede.basic.provider.TimelineEvent
 import com.dede.basic.requireDrawable
 import com.dede.basic.withBackground
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Month
 import javax.inject.Inject
@@ -254,8 +253,8 @@ private fun TimelineItem(
                     val drawable = remember(LocalResources.current) {
                         context.requireDrawable(event.androidLogo)
                     }
-                    Image(
-                        painter = rememberDrawablePainter(drawable),
+                    DrawableImage(
+                        drawable = drawable,
                         modifier = Modifier
                             .height(20.dp)
                             .padding(bottom = 3.dp),

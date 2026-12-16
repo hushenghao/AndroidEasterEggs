@@ -6,7 +6,6 @@ import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -45,6 +44,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.android_next.egg.schedule.AndroidScheduleArtist
 import com.dede.android_eggs.alterable_adaptive_icon.AlterableAdaptiveIcon
+import com.dede.android_eggs.composable.DrawableImage
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.navigation.OverlayContentProvider
@@ -52,7 +52,6 @@ import com.dede.android_eggs.navigation.OverlayRoute
 import com.dede.basic.isAdaptiveIconDrawable
 import com.dede.basic.requireDrawable
 import com.dede.basic.withBackground
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -142,8 +141,8 @@ fun AndroidNextTimelineDialog(
                     } else {
                         Modifier.size(42.dp)
                     }
-                    Image(
-                        painter = rememberDrawablePainter(drawable),
+                    DrawableImage(
+                        drawable = drawable,
                         contentDescription = null,
                         modifier = logoModifier,
                     )

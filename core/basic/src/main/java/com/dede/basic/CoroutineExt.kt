@@ -1,4 +1,4 @@
-package com.dede.android_eggs.util
+package com.dede.basic
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

@@ -6,8 +6,8 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import com.dede.android_eggs.util.RatingPromptScheduler
-import com.dede.android_eggs.util.launchCatchable
 import com.dede.android_eggs.views.main.compose.isAgreedPrivacyPolicy
+import com.dede.basic.launchCatchable
 import com.dede.basic.toast
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.GoogleApiAvailabilityLight

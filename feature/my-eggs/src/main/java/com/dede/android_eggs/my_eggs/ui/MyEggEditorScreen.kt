@@ -15,10 +15,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.calculateEndPadding
-import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -75,7 +75,6 @@ import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -85,6 +84,8 @@ import com.dede.android_eggs.color_picker.Checkerboard
 import com.dede.android_eggs.color_picker.ColorPickerDialog
 import com.dede.android_eggs.color_picker.ColorPickerUtilities
 import com.dede.android_eggs.composable.appbar.HazeScaffold
+import com.dede.android_eggs.composable.only
+import com.dede.android_eggs.composable.plus
 import com.dede.android_eggs.composable.egg_stage.EggBackgroundMode
 import com.dede.android_eggs.composable.egg_stage.EggImageCropMode
 import com.dede.android_eggs.composable.egg_stage.EggLogoStage
@@ -297,21 +298,20 @@ internal fun MyEggEditorScreen(
             return@HazeScaffold
         }
 
-        val layoutDirection = LocalLayoutDirection.current
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    start = contentPadding.calculateStartPadding(layoutDirection),
-                    end = contentPadding.calculateEndPadding(layoutDirection),
-                )
+                .padding(contentPadding.only(WindowInsetsSides.Horizontal))
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(
-                    start = 16.dp,
-                    top = contentPadding.calculateTopPadding() + 12.dp,
-                    end = 16.dp,
-                    bottom = contentPadding.calculateBottomPadding() + 88.dp,
+                    contentPadding.only(WindowInsetsSides.Vertical) +
+                        PaddingValues(
+                            start = 16.dp,
+                            top = 12.dp,
+                            end = 16.dp,
+                            bottom = 88.dp,
+                        )
                 ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {

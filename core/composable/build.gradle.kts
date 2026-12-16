@@ -22,6 +22,7 @@ dependencies {
     implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.compose.activity)
+    implementation(libs.google.accompanist.drawablepainter)
 
     implementation(libs.haze.blur)
     implementation(libs.dionsegijn.konfetti)

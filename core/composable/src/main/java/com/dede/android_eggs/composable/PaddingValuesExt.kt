@@ -1,6 +1,6 @@
 @file:Suppress("NOTHING_TO_INLINE")
 
-package com.dede.android_eggs.util.compose
+package com.dede.android_eggs.composable
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.only
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import javax.annotation.concurrent.Immutable
 
 inline operator fun PaddingValues.plus(other: PaddingValues): PaddingValues {
     return OperatorPaddingValues(this, other, OperatorPaddingValues.Plus)
@@ -23,8 +23,8 @@ inline operator fun PaddingValues.minus(other: PaddingValues): PaddingValues {
 }
 
 @Composable
-fun PaddingValues.only(slides: WindowInsetsSides): PaddingValues {
-    return asInsets().only(slides).asPaddingValues()
+fun PaddingValues.only(sides: WindowInsetsSides): PaddingValues {
+    return asInsets().only(sides).asPaddingValues()
 }
 
 private typealias Operator = Dp.(other: Dp) -> Dp
@@ -64,9 +64,9 @@ class OperatorPaddingValues(
         if (this === other) return true
         if (other !is OperatorPaddingValues) return false
 
-        if (that != other.that) return false
-        if (other != other.other) return false
-        if (operator != other.operator) return false
+        if (this.that != other.that) return false
+        if (this.other != other.other) return false
+        if (this.operator != other.operator) return false
 
         return true
     }

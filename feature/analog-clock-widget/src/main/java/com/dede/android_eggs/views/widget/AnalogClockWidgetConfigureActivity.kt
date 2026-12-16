@@ -8,7 +8,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,10 +47,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.lifecycleScope
+import com.dede.android_eggs.composable.DrawableImage
 import com.dede.android_eggs.composable.ScrollableModalBottomSheet
 import com.dede.android_eggs.views.theme.EasterEggsTheme
 import com.dede.basic.requireDrawable
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import kotlinx.coroutines.launch
 
 /**
@@ -298,8 +297,8 @@ private fun DialStyleCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Image(
-                painter = rememberDrawablePainter(previewDrawable),
+            DrawableImage(
+                drawable = previewDrawable,
                 contentDescription = label,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

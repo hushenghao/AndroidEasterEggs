@@ -1,4 +1,4 @@
-package com.dede.android_eggs.views.main.compose
+package com.dede.android_eggs.composable
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -47,7 +47,8 @@ fun Konfetti(
     visible: Boolean,
     onFinished: () -> Unit,
     modifier: Modifier = Modifier,
-    primary: Color = MaterialTheme.colorScheme.primary
+    primary: Color = MaterialTheme.colorScheme.primary,
+    parties: List<Party> = remember(primary) { defaultKonfettiParties(primary.toArgb()) },
 ) {
     if (!visible) {
         return
@@ -55,8 +56,9 @@ fun Konfetti(
     val listener = remember(onFinished) {
         object : OnParticleSystemUpdateListener {
             override fun onParticleSystemEnded(system: PartySystem, activeSystems: Int) {
-                if (activeSystems == 0)
+                if (activeSystems == 0) {
                     onFinished()
+                }
             }
         }
     }
@@ -64,12 +66,12 @@ fun Konfetti(
         modifier = Modifier
             .fillMaxSize()
             .then(modifier),
-        parties = remember { particles(primary.toArgb()) },
-        updateListener = listener
+        parties = parties,
+        updateListener = listener,
     )
 }
 
-private val defaultColors = listOf(
+internal val DefaultKonfettiColors = listOf(
     0xfce18a,
     0x009688,
     0xff726d,
@@ -80,40 +82,47 @@ private val defaultColors = listOf(
     0xFF9800,
     0x0E008A,
 )
-private const val colorBlendFraction = 0.3f
+private const val COLOR_BLEND_FRACTION = 0.3f
 
-private fun particles(primary: Int) = listOf(
-    Party(
-        speed = 0f,
-        maxSpeed = 12f,
-        damping = 0.9f,
-        angle = Angle.BOTTOM,
-        spread = Spread.ROUND,
-        colors = defaultColors.map { it.blend(primary, colorBlendFraction) },
-        emitter = Emitter(duration = 2, TimeUnit.SECONDS).perSecond(80),
-        position = Position.Relative(0.0, 0.0).between(Position.Relative(1.0, 0.0)),
-        shapes = listOf(Shape.Square),
-    ),
-    Party(
-        speed = 10f,
-        maxSpeed = 35f,
-        damping = 0.9f,
-        angle = Angle.RIGHT - 55,
-        spread = 60,
-        colors = defaultColors.map { it.blend(primary, colorBlendFraction) },
-        emitter = Emitter(duration = 2, TimeUnit.SECONDS).perSecond(60),
-        position = Position.Relative(0.0, 1.0),
-        shapes = listOf(Shape.Square),
-    ),
-    Party(
-        speed = 10f,
-        maxSpeed = 35f,
-        damping = 0.9f,
-        angle = Angle.RIGHT - 125,
-        spread = 60,
-        colors = defaultColors.map { it.blend(primary, colorBlendFraction) },
-        emitter = Emitter(duration = 2, TimeUnit.SECONDS).perSecond(60),
-        position = Position.Relative(1.0, 1.0),
-        shapes = listOf(Shape.Square),
+internal fun blendKonfettiColors(primary: Int): List<Int> {
+    return DefaultKonfettiColors.map { it.blend(primary, COLOR_BLEND_FRACTION) }
+}
+
+private fun defaultKonfettiParties(primary: Int): List<Party> {
+    val colors = blendKonfettiColors(primary)
+    return listOf(
+        Party(
+            speed = 0f,
+            maxSpeed = 12f,
+            damping = 0.9f,
+            angle = Angle.BOTTOM,
+            spread = Spread.ROUND,
+            colors = colors,
+            emitter = Emitter(duration = 2, TimeUnit.SECONDS).perSecond(80),
+            position = Position.Relative(0.0, 0.0).between(Position.Relative(1.0, 0.0)),
+            shapes = listOf(Shape.Square),
+        ),
+        Party(
+            speed = 10f,
+            maxSpeed = 35f,
+            damping = 0.9f,
+            angle = Angle.RIGHT - 55,
+            spread = 60,
+            colors = colors,
+            emitter = Emitter(duration = 2, TimeUnit.SECONDS).perSecond(60),
+            position = Position.Relative(0.0, 1.0),
+            shapes = listOf(Shape.Square),
+        ),
+        Party(
+            speed = 10f,
+            maxSpeed = 35f,
+            damping = 0.9f,
+            angle = Angle.RIGHT - 125,
+            spread = 60,
+            colors = colors,
+            emitter = Emitter(duration = 2, TimeUnit.SECONDS).perSecond(60),
+            position = Position.Relative(1.0, 1.0),
+            shapes = listOf(Shape.Square),
+        ),
     )
-)
+}

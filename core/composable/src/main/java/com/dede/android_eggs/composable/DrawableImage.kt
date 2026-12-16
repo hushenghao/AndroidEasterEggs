@@ -1,4 +1,4 @@
-package com.dede.android_eggs.views.main.compose
+package com.dede.android_eggs.composable
 
 import android.graphics.drawable.Drawable
 import androidx.annotation.DrawableRes
@@ -9,19 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
-import com.dede.android_eggs.R
 import com.dede.basic.requireDrawable
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
-
-@Composable
-@Preview
-private fun PreviewImage() {
-    DrawableImage(
-        res = R.mipmap.ic_launcher_17_round,
-        contentDescription = null
-    )
-}
 
 @Composable
 fun DrawableImage(

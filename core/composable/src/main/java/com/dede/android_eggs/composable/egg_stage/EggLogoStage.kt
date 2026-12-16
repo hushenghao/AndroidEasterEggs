@@ -34,30 +34,16 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import com.dede.android_eggs.views.theme.blend
+import com.dede.android_eggs.composable.Konfetti
+import com.dede.android_eggs.composable.blendKonfettiColors
 import kotlinx.coroutines.launch
-import nl.dionsegijn.konfetti.compose.KonfettiView
-import nl.dionsegijn.konfetti.compose.OnParticleSystemUpdateListener
 import nl.dionsegijn.konfetti.core.Angle
 import nl.dionsegijn.konfetti.core.Party
-import nl.dionsegijn.konfetti.core.PartySystem
 import nl.dionsegijn.konfetti.core.Position
 import nl.dionsegijn.konfetti.core.Spread
 import nl.dionsegijn.konfetti.core.emitter.Emitter
 import nl.dionsegijn.konfetti.core.models.Shape as KonfettiShape
 import java.util.concurrent.TimeUnit
-
-private val DefaultKonfettiColors = listOf(
-    0xfce18a,
-    0x009688,
-    0xff726d,
-    0xf4306d,
-    0xb48def,
-    0x95FF82,
-    0x82ECFF,
-    0xFF9800,
-    0x0E008A,
-)
 
 /**
  * Shared stage that renders an Easter egg logo/image centered on a configurable background
@@ -242,29 +228,20 @@ fun EggLogoStage(
         }
 
         if (confettiActive) {
-            val listener = remember {
-                object : OnParticleSystemUpdateListener {
-                    override fun onParticleSystemEnded(system: PartySystem, activeSystems: Int) {
-                        if (activeSystems == 0) {
-                            confettiActive = false
-                        }
-                    }
-                }
-            }
             val parties = remember(primaryColor, tapCount) {
                 buildConfettiParties(primaryColor.toArgb())
             }
-            KonfettiView(
-                modifier = Modifier.fillMaxSize(),
+            Konfetti(
+                visible = true,
+                onFinished = { confettiActive = false },
                 parties = parties,
-                updateListener = listener,
             )
         }
     }
 }
 
 private fun buildConfettiParties(primary: Int): List<Party> {
-    val colors = DefaultKonfettiColors.map { it.blend(primary, 0.3f) }
+    val colors = blendKonfettiColors(primary)
     return listOf(
         Party(
             speed = 10f,

@@ -21,4 +21,6 @@ dependencies {
     implementation(libs.androidx.viewmodel)
     implementation(libs.androidx.startup)
     implementation(libs.androidx.activity)
+
+    testImplementation(libs.junit)
 }

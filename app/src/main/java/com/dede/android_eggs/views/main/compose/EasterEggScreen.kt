@@ -37,11 +37,13 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.dede.android_eggs.composable.Konfetti
 import com.dede.android_eggs.composable.WindowWidthPane
 import com.dede.android_eggs.composable.appbar.HazeScaffold
 import com.dede.android_eggs.composable.appbar.HazeScaffoldDefaults.hazeAppBar
 import com.dede.android_eggs.composable.appbar.LocalHazeState
 import com.dede.android_eggs.composable.currentWindowWidthPane
+import com.dede.android_eggs.composable.only
 import com.dede.android_eggs.data.EasterEggRepository
 import com.dede.android_eggs.egg_stats.EggStatsRepository
 import com.dede.android_eggs.egg_stats.EggStatsSummary
@@ -52,7 +54,6 @@ import com.dede.android_eggs.settings_ui.basic.SettingPrefUtil
 import com.dede.android_eggs.ui.composes.ReverseDismissibleNavigationDrawer
 import com.dede.android_eggs.ui.composes.ReverseModalNavigationDrawer
 import com.dede.android_eggs.ui.composes.ReversePermanentNavigationDrawer
-import com.dede.android_eggs.util.compose.only
 import com.dede.android_eggs.views.settings.SettingsContent
 import com.dede.android_eggs.views.settings.SettingsScreen
 import com.dede.android_eggs.views.settings.compose.options.IconVisualEffectsPrefUtil
