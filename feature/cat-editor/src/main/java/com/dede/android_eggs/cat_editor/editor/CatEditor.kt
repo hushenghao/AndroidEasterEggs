@@ -89,9 +89,6 @@ internal fun CatEditor(
     val scaleAnim by animateFloatAsState(scale)
     val offsetAnim by animateOffsetAsState(offset)
 
-    val colorsVersion by controllerImpl.colorListVersionState
-    val colors = remember(colorsVersion, controllerImpl.colorList) { controllerImpl.colorList }
-
     LaunchedEffect(captureController) {
         captureController.onPerCapture = {
             // set normal state
@@ -162,6 +159,8 @@ internal fun CatEditor(
                 label = "HighlightColorBlend"
             )
 
+            // Read colorList in composition so Canvas and capturable reliably redraw on color updates.
+            val colors = controllerImpl.colorList
             val partColorBlend: (index: Int) -> Color = { index ->
                 var color = colors[index]
                 if (selectedPart == index) {

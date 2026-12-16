@@ -9,7 +9,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.SaverScope
@@ -94,9 +93,7 @@ internal class CatEditorControllerImpl(private val seed: Long) : CatEditorContro
 
     private val gesturesEnabledState = mutableStateOf(true)
 
-    val colorListVersionState = mutableIntStateOf(0)
-
-    private val colorStateList = mutableStateListOf(*CatPartColors.colors(seed))
+    private val colorListState = mutableStateOf(CatPartColors.colors(seed).toList())
 
     override var defaultGraphicsLayerScale: Float = 1f
         set(value) {
@@ -104,10 +101,7 @@ internal class CatEditorControllerImpl(private val seed: Long) : CatEditorContro
             resetGraphicsLayer()
         }
 
-    // color list version is used to track changes in the color list
-    override val colorListVersion: Int by colorListVersionState
-
-    override val colorList: List<Color> = colorStateList
+    override val colorList: List<Color> by colorListState
 
     override var selectPart: Int by selectedPartState
 
@@ -126,16 +120,18 @@ internal class CatEditorControllerImpl(private val seed: Long) : CatEditorContro
         }
 
     override fun updateColors(colors: List<Color>) {
-        colorStateList.clear()
-        colorStateList.addAll(colors.toList())
-        colorListVersionState.intValue += 1
+        colorListState.value = colors.toList()
         resetGraphicsLayer()
     }
 
     override fun setSelectedPartColor(color: Color) {
         if (hasSelectedPart) {
-            colorStateList[selectPart] = color
-            colorListVersionState.intValue += 1
+            val current = colorListState.value
+            if (current[selectPart] != color) {
+                colorListState.value = current.toMutableList().apply {
+                    this[selectPart] = color
+                }
+            }
             selectPart = CatEditorController.UNSELECTED_PART
         }
     }
@@ -164,8 +160,6 @@ internal interface CatEditorController {
     var isGridVisible: Boolean
 
     var isMirrorMode: Boolean
-
-    val colorListVersion: Int
 
     val colorList: List<Color>
 

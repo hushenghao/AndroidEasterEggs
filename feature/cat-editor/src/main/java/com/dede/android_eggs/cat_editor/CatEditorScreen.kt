@@ -181,7 +181,7 @@ internal fun CatEditorScreen(
         }
     }
 
-    LaunchedEffect(catSeed, catEditorController.colorListVersion) {
+    LaunchedEffect(catSeed, catEditorController.colorList) {
         isRememberCatProcessing = true
         try {
             isRememberCat = viewModel.isFavorite(catSeed, catEditorController.colorList)
@@ -270,7 +270,7 @@ internal fun CatEditorScreen(
                 visible = catSvgDialogVisible,
                 cat = remember(
                     catSeed,
-                    catEditorController.colorListVersion,
+                    catEditorController.colorList,
                     catEditorController.isMirrorMode
                 ) {
                     Cat.createCat(
