@@ -15,7 +15,5 @@ dependencies {
     implementation(libs.google.material)
     implementation(libs.material.kolor.material3)
 
-    implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
 }
