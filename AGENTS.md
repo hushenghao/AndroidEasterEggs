@@ -77,14 +77,13 @@ holds universal rules and a top-level map; domain-specific details live in the s
 - Egg modules use **resource prefixes** (`g_`, `h_`, …, `baklava_`, `cinnamon_bun_`, `b_`)
   to prevent cross-module collisions (see [eggs/AGENTS.md](eggs/AGENTS.md)).
 - Localized strings go in `core/resources` unless feature-specific.
-- When adding a new string, add AI translations to every `core/resources` locale directory
-  **except Latin** (`values-la-rLA`). Escape XML special characters (`\'`, `&amp;`,
-  `&lt;`). Insert each translation at the **same position** as in the source `values/`
-  file (after the same preceding key) with **no blank lines or group separators** in
-  `values-*` files (Crowdin exports in source order and strips blank lines). This applies
-  to every source in `crowdin.yml` (`core/resources` `strings.xml` and `languages.xml`,
-  `eggs/AndroidNext`, `eggs/RocketLauncher`, `feature/analog-clock-widget`); Latin is
-  exempt.
+- When adding a new string, add AI translations to every `core/resources` locale directory.
+  Escape XML special characters (`\'`, `&amp;`, `&lt;`). Insert each translation at the
+  **same position** as in the source `values/` file (after the same preceding key) with
+  **no blank lines or group separators** in `values-*` files (Crowdin exports in source
+  order and strips blank lines). This applies to every source in `crowdin.yml`
+  (`core/resources` `strings.xml` and `languages.xml`, `eggs/AndroidNext`,
+  `eggs/RocketLauncher`, `feature/analog-clock-widget`).
 
 ### Comments, Secrets & AOSP-Derived Code
 

@@ -82,7 +82,6 @@ object LanguagePrefUtil {
     private const val SPANISH = 17              // es
     private const val CROATIAN = 18             // hr-HR
     private const val DUTCH = 19                // nl-NL
-    private const val LATIN = 20                // la-LA
     private const val GREEK = 21                // el-GR
     private const val FINNISH = 22              // fi-FI
     private const val VIETNAMESE = 23           // vi-VN
@@ -124,7 +123,6 @@ object LanguagePrefUtil {
         LangOp(FRENCH,              StringsR.string.locale_lang_fr,     Locale.FRENCH),
         LangOp(POLISH,              StringsR.string.locale_lang_pl_PL,  createLocale("pl", "PL")),
         LangOp(DUTCH,               StringsR.string.locale_lang_nl_NL,  createLocale("nl", "NL")),
-        LangOp(LATIN,               StringsR.string.locale_lang_la_LA,  createLocale("la", "LA")),
         LangOp(TURKISH,             StringsR.string.locale_lang_tr_TR,  createLocale("tr", "TR")),
         LangOp(UKRAINIAN,           StringsR.string.locale_lang_uk_UA,  createLocale("uk", "UA")),
         LangOp(JAPANESE,            StringsR.string.locale_lang_ja_JP,  Locale.JAPAN),

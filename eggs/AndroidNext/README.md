@@ -32,4 +32,4 @@ When transitioning `:eggs:AndroidNext` to a new upcoming Android release:
 1. Update `VERSION`, `RELEASE_YEAR`, `BETA_RELEASE_MONTH`, `PLATFORM_STABILITY_MONTH`, `RELEASE_MONTH`, and `TIMELINE_EVENT` in `AndroidNextEasterEgg.kt`.
 2. Update `nickname_android_next` and `url_android_releases` in `src/main/res/values/android_next.xml`.
 3. Replace or update the platlogo drawable (`android_18_platlogo.webp`).
-4. Keep `src/main/res/values/strings.xml` and its Crowdin-managed `values-*/strings.xml` translations (all locales except `values-la-rLA`, matching source key order without blank lines) in sync if copy changes.
+4. Keep `src/main/res/values/strings.xml` and its Crowdin-managed `values-*/strings.xml` translations (matching source key order without blank lines) in sync if copy changes.
