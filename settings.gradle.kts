@@ -30,7 +30,6 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        maven("https://jitpack.io") { name = "JitPack" }
     }
 }
 
