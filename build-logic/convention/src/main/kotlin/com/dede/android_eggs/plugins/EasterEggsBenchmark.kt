@@ -21,7 +21,6 @@ class EasterEggsBenchmark : Plugin<Project> {
 
             android<TestExtension> {
                 compileSdk(Versions.compileSdk)
-                buildToolsVersion = Versions.BUILD_TOOLS
 
                 with(defaultConfig) {
                     // Generating a Baseline Profile needs a rooted API 28+ device or any API 33+ one.

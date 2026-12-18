@@ -10,8 +10,6 @@ object Versions {
         }
     }
 
-    const val BUILD_TOOLS = "37.0.0"
-
     val targetSdk: TargetSdkSpec.() -> Unit = {
         version = release(37)
     }

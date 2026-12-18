@@ -107,7 +107,6 @@ abstract class AbsConfigurablePlugin(
     private fun Project.configureAndroid(configurable: Configurable) {
         android<CommonExtension> {
             compileSdk(Versions.compileSdk)
-            buildToolsVersion = Versions.BUILD_TOOLS
 
             // java.time needs API 26; core library desugaring backports it to
             // minSdk. Declaring it here also makes lint's fatal NewApi check
@@ -116,10 +115,6 @@ abstract class AbsConfigurablePlugin(
 
             with(defaultConfig) {
                 minSdk = Versions.MIN_SDK
-
-                vectorDrawables {
-                    useSupportLibrary = true
-                }
             }
 
             with(buildFeatures) {
@@ -128,10 +123,12 @@ abstract class AbsConfigurablePlugin(
             }
 
             // AGP 9.5 registers GenerateComposePreviewRunfilesTask on every
-            // compose-enabled module; task creation fails unless unit tests
-            // include Android resources. The project has no unit tests, so
-            // this only satisfies that task's resource APK requirement.
-            // Property chain: CommonExtension has no testOptions{} DSL function.
+            // Compose-enabled module and the task requires a resource-enabled
+            // unit test component for every variant. Keep this even though AGP
+            // 9.5.2 fixed the registration crash (#572377862): without it the
+            // preview task fails with "Android resources are excluded from
+            // unit tests". Property chain: CommonExtension has no
+            // testOptions{} DSL function.
             if (configurable.isComposeEnabled) {
                 testOptions.unitTests.isIncludeAndroidResources = true
             }
