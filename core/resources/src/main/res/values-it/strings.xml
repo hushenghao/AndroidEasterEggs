@@ -24,6 +24,7 @@
     <string name="label_contact_me">Contatta lo sviluppatore</string>
     <string name="label_email_title">Mail</string>
     <string name="label_snapshot_preview">Anteprima istantanea</string>
+    <string name="label_egg_unplayable">Non ancora giocabile</string>
     <string name="label_egg_stats">Statistiche degli Easter Egg</string>
     <string name="label_egg_stats_desc">Cronologia di gioco locale per ogni Easter Egg</string>
     <string name="egg_stats_summary_format">Giocati %1$d su %2$d egg · %3$d partite totali</string>

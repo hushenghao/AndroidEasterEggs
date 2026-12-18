@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">В момента не е налично</string>
+    <string name="desc_android_waiting_egg">Това великденско яйце все още не може да се играе. Ще бъде добавено след публичното пускане на изходния код на Android.</string>
     <string name="summary_android_release_pushed">Финалната версия вече е публикувана.</string>
+    <string name="desc_android_released_egg">Android беше официално пуснат. Това великденско яйце ще бъде интегрирано в бъдеща актуализация на приложението.</string>
     <string name="status_android_released">Издадено</string>
     <string name="label_timeline_title">График, етапи и актуализации</string>
     <string name="label_timeline_releases">Версии</string>

@@ -24,6 +24,7 @@
     <string name="label_contact_me">Kontaktujte mě</string>
     <string name="label_email_title">Email</string>
     <string name="label_snapshot_preview">Náhled snapshotu</string>
+    <string name="label_egg_unplayable">Zatím nelze hrát</string>
     <string name="label_egg_stats">Statistiky Easter eggů</string>
     <string name="label_egg_stats_desc">Místní historie hraní pro každý Easter egg</string>
     <string name="egg_stats_summary_format">Hráno %1$d z %2$d vajec · celkem %3$d her</string>

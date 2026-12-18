@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Hiện không khả dụng</string>
+    <string name="desc_android_waiting_egg">Trứng Phục sinh này hiện chưa thể chơi. Tính năng sẽ được bổ sung sau khi mã nguồn Android được phát hành công khai.</string>
     <string name="summary_android_release_pushed">Phiên bản phát hành chính thức cuối cùng đã được ra mắt.</string>
+    <string name="desc_android_released_egg">Android đã được phát hành chính thức. Trứng Phục sinh này sẽ được tích hợp trong bản cập nhật ứng dụng sắp tới.</string>
     <string name="status_android_released">Đã phát hành</string>
     <string name="label_timeline_title">Lịch trình, các cột mốc và cập nhật</string>
     <string name="label_timeline_releases">Các bản phát hành</string>

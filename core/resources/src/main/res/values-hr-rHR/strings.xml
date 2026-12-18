@@ -24,6 +24,7 @@
     <string name="label_contact_me">Kontaktiraj me</string>
     <string name="label_email_title">E-pošta</string>
     <string name="label_snapshot_preview">Pregled snimke</string>
+    <string name="label_egg_unplayable">Još nije igrivo</string>
     <string name="label_egg_stats">Statistika Easter Egga</string>
     <string name="label_egg_stats_desc">Lokalna povijest igranja za svaki Easter Egg</string>
     <string name="egg_stats_summary_format">Igrano %1$d od %2$d jaja · ukupno %3$d igara</string>

@@ -24,6 +24,7 @@
     <string name="label_contact_me">Liên hệ với tôi</string>
     <string name="label_email_title">E-mail</string>
     <string name="label_snapshot_preview">Xem trước ảnh chụp nhanh</string>
+    <string name="label_egg_unplayable">Chưa thể chơi</string>
     <string name="label_egg_stats">Thống kê Trứng Phục sinh</string>
     <string name="label_egg_stats_desc">Lịch sử chơi cục bộ cho từng Trứng Phục sinh</string>
     <string name="egg_stats_summary_format">Đã chơi %1$d trên %2$d trứng · tổng cộng %3$d lần</string>

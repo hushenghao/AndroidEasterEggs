@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">아직 출시하지 않음</string>
+    <string name="desc_android_waiting_egg">이 이스터 에그는 아직 플레이할 수 없습니다. Android 소스 코드가 공식 공개되면 추가될 예정입니다.</string>
     <string name="summary_android_release_pushed">최종 릴리스 버전이 출시되었습니다.</string>
+    <string name="desc_android_released_egg">Android가 공식 출시되었습니다. 이 이스터 에그는 향후 앱 업데이트에서 통합될 예정입니다.</string>
     <string name="status_android_released">출시됨</string>
     <string name="label_timeline_title">안드로이드의 역사, 중요한 단계 및 업데이트</string>
     <string name="label_timeline_releases">릴리스</string>

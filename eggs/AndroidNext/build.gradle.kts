@@ -18,4 +18,6 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:alterable-adaptive-icon"))
     implementation(project(":core:icon-shape"))
+
+    testImplementation(libs.junit)
 }

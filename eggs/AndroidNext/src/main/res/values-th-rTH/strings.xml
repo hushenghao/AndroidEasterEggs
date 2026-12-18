@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">กำลังรอ…</string>
+    <string name="desc_android_waiting_egg">Easter egg นี้ยังไม่สามารถเล่นได้ จะเพิ่มเข้ามาเมื่อซอร์สโค้ดของ Android เผยแพร่อย่างเป็นทางการ</string>
     <string name="summary_android_release_pushed">รุ่นสุดท้ายได้ผลักดันแล้ว</string>
+    <string name="desc_android_released_egg">Android เปิดตัวอย่างเป็นทางการแล้ว Easter egg นี้จะถูกรวมไว้ในการอัปเดตแอปในอนาคต</string>
     <string name="status_android_released">เผยแพร่แล้ว</string>
     <string name="label_timeline_title">ไทม์ไลน์ เหตุการณ์สำคัญ และการอัปเดต</string>
     <string name="label_timeline_releases">ข่าวประชาสัมพันธ์</string>

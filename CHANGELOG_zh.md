@@ -1,5 +1,9 @@
 # 更新日志
 
+### Unreleased
+
+- 在未上线彩蛋卡片底部添加“暂不可玩”标签，并优化 Android 18 时间线弹窗的状态说明与当前里程碑高亮 [#1068](https://github.com/hushenghao/AndroidEasterEggs/issues/1068)
+
 ### v5.8.3 (2026-12-14)
 
 - 为 Android 10 彩蛋添加 Material You 配色，并修复关闭开关时仍跟随系统配色的问题 [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)

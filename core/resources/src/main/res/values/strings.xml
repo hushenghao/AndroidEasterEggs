@@ -26,6 +26,7 @@
     <string name="label_contact_me">Contact me</string>
     <string name="label_email_title">Email</string>
     <string name="label_snapshot_preview">Snapshot preview</string>
+    <string name="label_egg_unplayable">Not yet playable</string>
 
     <string name="label_egg_stats">Easter egg statistics</string>
     <string name="label_egg_stats_desc">Local play history for each Easter egg</string>

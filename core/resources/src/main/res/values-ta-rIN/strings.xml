@@ -24,6 +24,7 @@
     <string name="label_contact_me">என்னை தொடர்பு கொள்க</string>
     <string name="label_email_title">மின்னஞ்சல்</string>
     <string name="label_snapshot_preview">ஸ்னாப்ஷாட் முன்னோட்டம்</string>
+    <string name="label_egg_unplayable">இன்னும் விளையாட முடியாது</string>
     <string name="label_egg_stats">ஈஸ்டர் முட்டை புள்ளிவிவரங்கள்</string>
     <string name="label_egg_stats_desc">ஒவ்வொரு ஈஸ்டர் முட்டைக்கும் உள்ளூர் விளையாட்டு வரலாறு</string>
     <string name="egg_stats_summary_format">%2$d முட்டைகளில் %1$d விளையாடப்பட்டது · மொத்தம் %3$d முறை</string>

@@ -24,6 +24,7 @@
     <string name="label_contact_me">Kapcsolatfelvétel</string>
     <string name="label_email_title">E-mail</string>
     <string name="label_snapshot_preview">Pillanatkép-előnézet</string>
+    <string name="label_egg_unplayable">Még nem játszható</string>
     <string name="label_egg_stats">Húsvéti tojás statisztikák</string>
     <string name="label_egg_stats_desc">Helyi játékelőzmények minden húsvéti tojáshoz</string>
     <string name="egg_stats_summary_format">%1$d / %2$d tojás kipróbálva · összesen %3$d játék</string>

@@ -24,6 +24,7 @@
     <string name="label_contact_me">ငါ့ကိုဆက်သွယ်ပါ</string>
     <string name="label_email_title">အီးမေးလ်</string>
     <string name="label_snapshot_preview">ရိုက်ချက်နမူနာ</string>
+    <string name="label_egg_unplayable">ကစား၍မရသေးပါ</string>
     <string name="label_egg_stats">အီစတာဥ စာရင်းအင်း</string>
     <string name="label_egg_stats_desc">အီစတာဥတစ်ခုစီအတွက် စက်တွင်းကစားမှု မှတ်တမ်း</string>
     <string name="egg_stats_summary_format">ဥ %2$d ခုအနက် %1$d ခု ကစားပြီး · စုစုပေါင်း %3$d ကြိမ်</string>

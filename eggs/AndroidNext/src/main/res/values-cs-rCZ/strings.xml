@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Nyní nedostupné</string>
+    <string name="desc_android_waiting_egg">Toto velikonoční vajíčko zatím nelze hrát. Bude přidáno po veřejném vydání zdrojového kódu Androidu.</string>
     <string name="summary_android_release_pushed">Finální verze byla vydána.</string>
+    <string name="desc_android_released_egg">Android byl oficiálně vydán. Toto velikonoční vajíčko bude integrováno v některé z budoucích aktualizací aplikace.</string>
     <string name="status_android_released">Vydáno</string>
     <string name="label_timeline_title">Časová osa, milníky a aktualizace</string>
     <string name="label_timeline_releases">Vydání</string>

@@ -24,6 +24,7 @@
     <string name="label_contact_me">ຕິດຕໍ່ຂ້ອຍ</string>
     <string name="label_email_title">ອີເມວ</string>
     <string name="label_snapshot_preview">ຕົວຢ່າງພາບຖ່າຍ</string>
+    <string name="label_egg_unplayable">ຍັງບໍ່ສາມາດຫຼິ້ນໄດ້ເທື່ອ</string>
     <string name="label_egg_stats">ສະຖິຕິໄຂ່ອີສເຕີ</string>
     <string name="label_egg_stats_desc">ປະຫວັດການຫຼິ້ນທ້ອງຖິ່ນສຳລັບແຕ່ລະໄຂ່ອີສເຕີ</string>
     <string name="egg_stats_summary_format">ຫຼິ້ນ %1$d ຈາກ %2$d ໄຂ່ · ທັງໝົດ %3$d ຄັ້ງ</string>

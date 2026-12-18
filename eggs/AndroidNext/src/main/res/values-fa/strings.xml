@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">در حال حاضر در دسترس نیست</string>
+    <string name="desc_android_waiting_egg">این ایستر اگ هنوز قابل بازی نیست. پس از انتشار عمومی کد منبع اندروید اضافه خواهد شد.</string>
     <string name="summary_android_release_pushed">نسخه نهایی منتشر شده است.</string>
+    <string name="desc_android_released_egg">اندروید به‌طور رسمی منتشر شده است. این ایستر اگ در یکی از به‌روزرسانی‌های آینده برنامه اضافه خواهد شد.</string>
     <string name="status_android_released">منتشر شد</string>
     <string name="label_timeline_title">خط زمانی، نقاط عطف و به‌روزرسانی‌ها</string>
     <string name="label_timeline_releases">انتشارها</string>

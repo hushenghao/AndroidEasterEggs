@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Odotetaan…</string>
+    <string name="desc_android_waiting_egg">Tämä pääsiäismuna ei ole vielä pelattavissa. Se lisätään, kun Androidin lähdekoodi julkaistaan.</string>
     <string name="summary_android_release_pushed">Lopullinen julkaisuversio on työnnetty</string>
+    <string name="desc_android_released_egg">Android on julkaistu virallisesti. Tämä pääsiäismuna lisätään tulevassa sovelluspäivityksessä.</string>
     <string name="status_android_released">Julkaistu</string>
     <string name="label_timeline_title">Aikajana, virstanpylväät ja päivitykset</string>
     <string name="label_timeline_releases">Julkaisut</string>

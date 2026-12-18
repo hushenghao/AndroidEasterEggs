@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">বর্তমানে পাওয়া যাচ্ছে না</string>
+    <string name="desc_android_waiting_egg">এই ইস্টার এগটি এখনও খেলার যোগ্য নয়। Android সোর্স কোড সর্বজনীনভাবে প্রকাশিত হলে এটি যুক্ত করা হবে।</string>
     <string name="summary_android_release_pushed">চূড়ান্ত রিলিজ সংস্করণ প্রকাশিত হয়েছে</string>
+    <string name="desc_android_released_egg">Android আনুষ্ঠানিকভাবে প্রকাশিত হয়েছে। ভবিষ্যতের অ্যাপ আপডেটে এই ইস্টার এগটি যুক্ত করা হবে।</string>
     <string name="status_android_released">প্রকাশিত</string>
     <string name="label_timeline_title">সময়রেখা, মাইলফলক এবং আপডেট</string>
     <string name="label_timeline_releases">রিলিজ</string>

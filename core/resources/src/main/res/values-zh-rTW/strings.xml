@@ -24,6 +24,7 @@
     <string name="label_contact_me">聯絡我們</string>
     <string name="label_email_title">電子郵件</string>
     <string name="label_snapshot_preview">快照預覽</string>
+    <string name="label_egg_unplayable">暫不可玩</string>
     <string name="label_egg_stats">彩蛋統計</string>
     <string name="label_egg_stats_desc">記錄每個彩蛋的首次開啟、最近遊玩和次數</string>
     <string name="egg_stats_summary_format">已玩 %1$d / %2$d 個 · 共 %3$d 次</string>

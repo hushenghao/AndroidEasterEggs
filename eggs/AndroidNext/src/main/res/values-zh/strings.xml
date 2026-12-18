@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">尚未发布</string>
+    <string name="desc_android_waiting_egg">该彩蛋暂不可玩，待 Android 正式源码公开后将同步接入。</string>
     <string name="summary_android_release_pushed">最终版本已经发布。</string>
+    <string name="desc_android_released_egg">Android 正式版已发布，该彩蛋将在后续应用更新中接入。</string>
     <string name="status_android_released">已发布</string>
     <string name="label_timeline_title">时间表、里程碑和更新</string>
     <string name="label_timeline_releases">版本</string>

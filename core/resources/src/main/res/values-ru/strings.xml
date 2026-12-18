@@ -24,6 +24,7 @@
     <string name="label_contact_me">Связаться со мной</string>
     <string name="label_email_title">Эл. почта</string>
     <string name="label_snapshot_preview">Предпросмотр снимков</string>
+    <string name="label_egg_unplayable">Пока нельзя играть</string>
     <string name="label_egg_stats">Статистика пасхальных яиц</string>
     <string name="label_egg_stats_desc">Локальная история запусков каждого пасхального яйца</string>
     <string name="egg_stats_summary_format">Запущено %1$d из %2$d яиц · всего %3$d раз</string>

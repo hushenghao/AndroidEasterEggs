@@ -24,6 +24,7 @@
     <string name="label_contact_me">Benimle İletişime Geç</string>
     <string name="label_email_title">E-Posta</string>
     <string name="label_snapshot_preview">Anlık görüntü görmesi</string>
+    <string name="label_egg_unplayable">Henüz oynanamıyor</string>
     <string name="label_egg_stats">Paskalya Yumurtası istatistikleri</string>
     <string name="label_egg_stats_desc">Her Paskalya Yumurtası için yerel oynama geçmişi</string>
     <string name="egg_stats_summary_format">%2$d yumurtadan %1$d tanesi oynandı · toplam %3$d oynama</string>

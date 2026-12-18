@@ -61,22 +61,27 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.android_next.egg.AndroidNextEasterEgg
 import com.android_next.egg.R
 import com.android_next.egg.getFixedSize
 import com.android_next.egg.getLocaleFormatMonth
+import java.time.LocalDate
 import java.time.Month
 import kotlin.math.max
 import kotlin.math.min
 
 /**
  * Interactive serpentine Android release schedule with entry growth, idle track shimmer,
- * and tap-to-inspect milestone descriptions.
+ * current-date milestone highlighting, and tap-to-inspect milestone descriptions.
  */
 @Composable
 internal fun AndroidScheduleArtist(
     modifier: Modifier = Modifier,
-    betaReleaseMonth: Month = Month.FEBRUARY,
-    platformStabilityMonth: Month = Month.MARCH,
+    releaseYear: Int = AndroidNextEasterEgg.RELEASE_YEAR,
+    betaReleaseMonth: Month = AndroidNextEasterEgg.BETA_RELEASE_MONTH,
+    platformStabilityMonth: Month = AndroidNextEasterEgg.PLATFORM_STABILITY_MONTH,
+    releaseMonth: Month = AndroidNextEasterEgg.RELEASE_MONTH,
+    currentDate: LocalDate = remember { LocalDate.now() },
 ) {
     val labelBetaRelease = stringResource(R.string.label_timeline_beta_release)
     val labelPlatformStability = stringResource(R.string.label_timeline_platform_stability)
@@ -115,10 +120,52 @@ internal fun AndroidScheduleArtist(
         )
     }
 
+    val currentMilestone = remember(
+        currentDate,
+        releaseYear,
+        betaReleaseMonth,
+        platformStabilityMonth,
+        releaseMonth,
+    ) {
+        resolveCurrentMilestone(
+            currentDate = currentDate,
+            releaseYear = releaseYear,
+            betaReleaseMonth = betaReleaseMonth,
+            platformStabilityMonth = platformStabilityMonth,
+            releaseMonth = releaseMonth,
+        )
+    }
+
     AndroidScheduleArtistContent(
         labels = labels,
         modifier = modifier,
+        initialSelectedMilestone = currentMilestone,
     )
+}
+
+/**
+ * Resolves the active [TimelineMilestone] for [currentDate], accounting for beta or stability
+ * months that fall in the calendar year preceding [releaseYear].
+ */
+internal fun resolveCurrentMilestone(
+    currentDate: LocalDate,
+    releaseYear: Int,
+    betaReleaseMonth: Month,
+    platformStabilityMonth: Month,
+    releaseMonth: Month,
+): TimelineMilestone? {
+    val finalReleaseDate = LocalDate.of(releaseYear, releaseMonth, 1)
+    val stabilityYear = if (platformStabilityMonth > releaseMonth) releaseYear - 1 else releaseYear
+    val platformStabilityDate = LocalDate.of(stabilityYear, platformStabilityMonth, 1)
+    val betaYear = if (betaReleaseMonth > platformStabilityMonth) stabilityYear - 1 else stabilityYear
+    val betaReleaseDate = LocalDate.of(betaYear, betaReleaseMonth, 1)
+
+    return when {
+        !currentDate.isBefore(finalReleaseDate) -> TimelineMilestone.FinalRelease
+        !currentDate.isBefore(platformStabilityDate) -> TimelineMilestone.PlatformStability
+        !currentDate.isBefore(betaReleaseDate) -> TimelineMilestone.BetaReleases
+        else -> null
+    }
 }
 
 @Composable

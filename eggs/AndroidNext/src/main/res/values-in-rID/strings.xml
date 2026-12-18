@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Saat ini tidak tersedia</string>
+    <string name="desc_android_waiting_egg">Easter egg ini belum bisa dimainkan. Fitur ini akan ditambahkan setelah kode sumber Android dirilis secara publik.</string>
     <string name="summary_android_release_pushed">Versi rilis akhir telah diluncurkan.</string>
+    <string name="desc_android_released_egg">Android telah dirilis secara resmi. Easter egg ini akan diintegrasikan pada pembaruan aplikasi mendatang.</string>
     <string name="status_android_released">Dirilis</string>
     <string name="label_timeline_title">Linimasa, Sejarah, dan pembaruan</string>
     <string name="label_timeline_releases">Perilisan</string>

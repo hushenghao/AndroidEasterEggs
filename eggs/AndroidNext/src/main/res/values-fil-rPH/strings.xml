@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Naghihintay…</string>
+    <string name="desc_android_waiting_egg">Hindi pa malalaro ang Easter egg na ito. Idaragdag ito kapag nailabas na sa publiko ang source code ng Android.</string>
     <string name="summary_android_release_pushed">Ang huling bersyon ng paglabas ay inilabas na</string>
+    <string name="desc_android_released_egg">Opisyal nang inilabas ang Android. Isasama ang Easter egg na ito sa isang susunod na update ng app.</string>
     <string name="status_android_released">Inilabas na</string>
     <string name="label_timeline_title">Timeline, milestone, at update</string>
     <string name="label_timeline_releases">Mga release</string>

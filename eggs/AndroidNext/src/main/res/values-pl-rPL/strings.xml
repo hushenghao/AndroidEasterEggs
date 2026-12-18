@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Jescze niedostępny</string>
+    <string name="desc_android_waiting_egg">To jajko wielkanocne nie jest jeszcze grywalne. Zostanie dodane po publicznym udostępnieniu kodu źródłowego Androida.</string>
     <string name="summary_android_release_pushed">Ostateczna wersja wydana</string>
+    <string name="desc_android_released_egg">System Android został oficjalnie wydany. To jajko wielkanocne zostanie zintegrowane w przyszłej aktualizacji aplikacji.</string>
     <string name="status_android_released">Wydano</string>
     <string name="label_timeline_title">Oś czasu, etapy i aktualizacje</string>
     <string name="label_timeline_releases">Wersje</string>

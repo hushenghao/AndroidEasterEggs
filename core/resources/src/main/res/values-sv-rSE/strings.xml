@@ -24,6 +24,7 @@
     <string name="label_contact_me">Kontakta mig</string>
     <string name="label_email_title">E-post</string>
     <string name="label_snapshot_preview">Förhandsvisning av ögonblicksbild</string>
+    <string name="label_egg_unplayable">Inte spelbar ännu</string>
     <string name="label_egg_stats">Påskäggsstatistik</string>
     <string name="label_egg_stats_desc">Lokal spelhistorik för varje påskägg</string>
     <string name="egg_stats_summary_format">Spelade %1$d av %2$d ägg · %3$d spel totalt</string>

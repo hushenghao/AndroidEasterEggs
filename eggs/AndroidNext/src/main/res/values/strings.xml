@@ -1,6 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Currently unavailable</string>
+    <string name="desc_android_waiting_egg">This Easter egg is not yet playable. It will be added once the Android source code is publicly released.</string>
     <string name="summary_android_release_pushed">The final release version has been released.</string>
+    <string name="desc_android_released_egg">Android has been officially released. This Easter egg will be integrated in a future app update.</string>
     <string name="status_android_released">Released</string>
 
     <string name="label_timeline_title">Timeline, milestones, and updates</string>

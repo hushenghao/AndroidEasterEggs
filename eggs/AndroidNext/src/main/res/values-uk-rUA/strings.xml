@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Ще не зроблено</string>
+    <string name="desc_android_waiting_egg">У цю великодню писанку ще не можна грати. Її буде додано після публічного виходу вихідного коду Android.</string>
     <string name="summary_android_release_pushed">Фінальна версія випущена</string>
+    <string name="desc_android_released_egg">Android офіційно вийшов. Цю великодню писанку буде додано в майбутньому оновленні застосунку.</string>
     <string name="status_android_released">Випущено</string>
     <string name="label_timeline_title">Хронологія, віхи та оновлення</string>
     <string name="label_timeline_releases">Релізи</string>

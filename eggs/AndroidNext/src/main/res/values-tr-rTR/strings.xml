@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Henüz yayınlanmadı</string>
+    <string name="desc_android_waiting_egg">Bu Paskalya yumurtası henüz oynanamıyor. Android kaynak kodu herkese açık olarak yayınlandığında eklenecektir.</string>
     <string name="summary_android_release_pushed">Son sürüm yayınlandı.</string>
+    <string name="desc_android_released_egg">Android resmi olarak yayınlandı. Bu Paskalya yumurtası gelecekteki bir uygulama güncellemesinde eklenecektir.</string>
     <string name="status_android_released">Yayınlandı</string>
     <string name="label_timeline_title">Zaman çizelgesi, dönüm noktaları ve güncellemeler</string>
     <string name="label_timeline_releases">Sürümler</string>

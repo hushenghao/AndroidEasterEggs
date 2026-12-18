@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +56,7 @@ import com.dede.basic.provider.AndroidVersion
 import com.dede.basic.provider.BaseEasterEgg
 import com.dede.basic.provider.EasterEgg
 import com.dede.basic.provider.EasterEggGroup
+import com.dede.basic.provider.ReleaseType
 import com.dede.basic.utils.AppLocaleDateFormatter
 import java.time.YearMonth
 import com.dede.android_eggs.resources.R as StringsR
@@ -152,9 +154,13 @@ fun EasterEggSimpleItem(
 }
 
 @Composable
-private fun Chip(text: String) {
+private fun Chip(
+    text: String,
+    colors: CardColors = CardDefaults.cardColors(),
+) {
     Card(
-        shape = CircleShape
+        shape = CircleShape,
+        colors = colors,
     ) {
         Text(
             text = text,
@@ -302,7 +308,15 @@ private fun EasterEggItemContent(
                     if (releaseDate != null) {
                         Chip(text = dateFormat.format(releaseDate))
                     }
-                    if (playCount > 0) {
+                    if (egg.version.releaseType == ReleaseType.DEV) {
+                        Chip(
+                            text = stringResource(StringsR.string.label_egg_unplayable),
+                            colors = CardDefaults.cardColors(
+                                containerColor = colorScheme.secondaryContainer,
+                                contentColor = colorScheme.onSecondaryContainer,
+                            ),
+                        )
+                    } else if (playCount > 0) {
                         Chip(
                             text = stringResource(
                                 StringsR.string.egg_stats_played_count,

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Δεν κυκλοφόρησε ακόμα</string>
+    <string name="desc_android_waiting_egg">Αυτό το Easter egg δεν είναι ακόμα διαθέσιμο για παιχνίδι. Θα προστεθεί μόλις δημοσιευτεί ο πηγαίος κώδικας του Android.</string>
     <string name="summary_android_release_pushed">Η τελική έκδοση έχει κυκλοφορήσει</string>
+    <string name="desc_android_released_egg">Το Android κυκλοφόρησε επίσημα. Αυτό το Easter egg θα ενσωματωθεί σε μελλοντική ενημέρωση της εφαρμογής.</string>
     <string name="status_android_released">Κυκλοφόρησε</string>
     <string name="label_timeline_title">Χρονοδιάγραμμα, ορόσημα και ενημερώσεις</string>
     <string name="label_timeline_releases">Κυκλοφορίες</string>

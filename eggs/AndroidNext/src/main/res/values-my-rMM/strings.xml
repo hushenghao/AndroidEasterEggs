@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">မထုတ်ပြန်သေးပါဘူး။</string>
+    <string name="desc_android_waiting_egg">ဤ Easter egg ကို ကစား၍မရသေးပါ။ Android အရင်းအမြစ်ကုဒ်ကို အများပြည်သူထံ ထုတ်ပြန်ပြီးနောက် ထည့်သွင်းပေးပါမည်။</string>
     <string name="summary_android_release_pushed">နောက်ဆုံးထွက်ဗားရှင်း ထွက်လာပါပြီ။</string>
+    <string name="desc_android_released_egg">Android ကို တရားဝင် ထုတ်ပြန်ပြီးဖြစ်ပါသည်။ ဤ Easter egg ကို အနာဂတ် အက်ပ်အပ်ဒိတ်တွင် ထည့်သွင်းပေးပါမည်။</string>
     <string name="status_android_released">ထုတ်ဝေပြီး</string>
     <string name="label_timeline_title">အချိန်ဇယား၊ မှတ်တိုင်များနှင့် အပ်ဒိတ်များ</string>
     <string name="label_timeline_releases">ထုတ်ဝေသည်။</string>

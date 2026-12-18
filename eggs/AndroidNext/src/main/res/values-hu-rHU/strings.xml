@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Jelenleg nem elérhető</string>
+    <string name="desc_android_waiting_egg">Ez a húsvéti tojás még nem játszható. Akkor kerül hozzáadásra, amikor az Android forráskódja nyilvánossá válik.</string>
     <string name="summary_android_release_pushed">A végleges kiadást már kiadták.</string>
+    <string name="desc_android_released_egg">Az Android hivatalosan is megjelent. Ez a húsvéti tojás egy jövőbeli alkalmazásfrissítésben kerül beépítésre.</string>
     <string name="status_android_released">Kiadva</string>
     <string name="label_timeline_title">Idővonal, mérföldkövek és frissítések</string>
     <string name="label_timeline_releases">Kiadások</string>

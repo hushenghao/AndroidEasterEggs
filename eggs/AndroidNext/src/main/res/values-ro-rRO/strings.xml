@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Indisponibil momentan</string>
+    <string name="desc_android_waiting_egg">Acest Easter egg nu se poate juca încă. Va fi adăugat după ce codul sursă Android va fi lansat public.</string>
     <string name="summary_android_release_pushed">Versiunea finală a fost lansată</string>
+    <string name="desc_android_released_egg">Android a fost lansat oficial. Acest Easter egg va fi integrat într-o actualizare viitoare a aplicației.</string>
     <string name="status_android_released">Lansat</string>
     <string name="label_timeline_title">Cronologie, etape și actualizări</string>
     <string name="label_timeline_releases">Lansări</string>

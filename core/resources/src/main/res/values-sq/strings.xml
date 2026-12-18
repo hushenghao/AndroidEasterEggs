@@ -24,6 +24,7 @@
     <string name="label_contact_me">Më kontakto</string>
     <string name="label_email_title">Email</string>
     <string name="label_snapshot_preview">Parapamje e pamjes</string>
+    <string name="label_egg_unplayable">Ende nuk luhet</string>
     <string name="label_egg_stats">Statistikat e vezëve të Pashkëve</string>
     <string name="label_egg_stats_desc">Historiku lokal i lojës për çdo vezë Pashkësh</string>
     <string name="egg_stats_summary_format">Luajtur %1$d nga %2$d vezë · %3$d lojëra gjithsej</string>

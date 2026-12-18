@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Trenutno nedostupno</string>
+    <string name="desc_android_waiting_egg">Ovo uskršnje jaje još nije igrivo. Bit će dodano čim izvorni kod Androida bude javno objavljen.</string>
     <string name="summary_android_release_pushed">Objavljeno je konačno izdanje</string>
+    <string name="desc_android_released_egg">Android je službeno objavljen. Ovo uskršnje jaje bit će integrirano u budućem ažuriranju aplikacije.</string>
     <string name="status_android_released">Objavljeno</string>
     <string name="label_timeline_title">Vremenska crta, dostignuća i ažuriranja</string>
     <string name="label_timeline_releases">Izdanja</string>

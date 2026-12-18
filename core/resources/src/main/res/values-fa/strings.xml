@@ -24,6 +24,7 @@
     <string name="label_contact_me">تماس با من</string>
     <string name="label_email_title">ایمیل</string>
     <string name="label_snapshot_preview">پیش‌نمایش تصویر</string>
+    <string name="label_egg_unplayable">هنوز قابل بازی نیست</string>
     <string name="label_egg_stats">آمار تخم‌مرغ‌های عید پاک</string>
     <string name="label_egg_stats_desc">تاریخچه بازی محلی برای هر تخم‌مرغ عید پاک</string>
     <string name="egg_stats_summary_format">%1$d از %2$d تخم‌مرغ بازی شده · در مجموع %3$d بار</string>

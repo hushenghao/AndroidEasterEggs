@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Warten…</string>
+    <string name="desc_android_waiting_egg">Dieses Easter Egg ist noch nicht spielbar. Es wird hinzugefügt, sobald der Android-Quellcode öffentlich freigegeben wurde.</string>
     <string name="summary_android_release_pushed">Die Finale Version wurde veröffentlicht</string>
+    <string name="desc_android_released_egg">Android wurde offiziell veröffentlicht. Dieses Easter Egg wird in einem zukünftigen App-Update integriert.</string>
     <string name="status_android_released">Veröffentlicht</string>
     <string name="label_timeline_title">Zeitleiste, Meilensteine und die neusten Aktualisierungen</string>
     <string name="label_timeline_releases">Ausführungen</string>

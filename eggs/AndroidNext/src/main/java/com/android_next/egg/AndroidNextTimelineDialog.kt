@@ -2,7 +2,6 @@
 
 package com.android_next.egg
 
-import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
@@ -98,9 +97,6 @@ fun AndroidNextTimelineDialog(
     )
     val paddingValues = WindowInsets.safeDrawing.asPaddingValues()
     val released = remember { isReleased() }
-    val statusMessage = remember(context, released) {
-        getTimelineMessage(context, released)
-    }
 
     ScrollableModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -168,15 +164,42 @@ fun AndroidNextTimelineDialog(
                         )
                         TimelineStatusChip(
                             isReleased = released,
-                            label = statusMessage,
+                            label = stringResource(
+                                id = if (released) {
+                                    R.string.status_android_released
+                                } else {
+                                    R.string.summary_android_waiting
+                                }
+                            ),
                         )
                     }
                 }
             }
 
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ) {
+                Text(
+                    text = stringResource(
+                        id = if (released) {
+                            R.string.desc_android_released_egg
+                        } else {
+                            R.string.desc_android_waiting_egg
+                        }
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                )
+            }
+
             AndroidScheduleArtist(
+                releaseYear = AndroidNextEasterEgg.RELEASE_YEAR,
                 betaReleaseMonth = AndroidNextEasterEgg.BETA_RELEASE_MONTH,
                 platformStabilityMonth = AndroidNextEasterEgg.PLATFORM_STABILITY_MONTH,
+                releaseMonth = AndroidNextEasterEgg.RELEASE_MONTH,
             )
 
             Row(
@@ -263,12 +286,4 @@ private fun TimelineStatusChip(
 
 private fun isReleased(): Boolean {
     return LocalDate.now().isAfter(getReleaseDate())
-}
-
-private fun getTimelineMessage(context: Context, released: Boolean): String {
-    return if (released) {
-        context.getString(R.string.status_android_released)
-    } else {
-        context.getString(R.string.summary_android_waiting)
-    }
 }

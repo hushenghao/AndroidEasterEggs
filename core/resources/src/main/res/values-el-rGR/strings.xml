@@ -24,6 +24,7 @@
     <string name="label_contact_me">Επικοινωνήστε μαζί μου</string>
     <string name="label_email_title">Email</string>
     <string name="label_snapshot_preview">Προεπισκόπηση στιγμιότυπου</string>
+    <string name="label_egg_unplayable">Δεν παίζεται ακόμα</string>
     <string name="label_egg_stats">Στατιστικά Πασχαλινών Αυγών</string>
     <string name="label_egg_stats_desc">Τοπικό ιστορικό παιχνιδιού για κάθε Πασχαλινό Αυγό</string>
     <string name="egg_stats_summary_format">Παίχτηκαν %1$d από %2$d αυγά · %3$d παιχνίδια συνολικά</string>

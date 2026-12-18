@@ -24,6 +24,7 @@
     <string name="label_contact_me">تواصل معي</string>
     <string name="label_email_title">البريد الإلكتروني</string>
     <string name="label_snapshot_preview">معاينة اللقطة</string>
+    <string name="label_egg_unplayable">غير قابل للعب بعد</string>
     <string name="label_egg_stats">إحصائيات البيض</string>
     <string name="label_egg_stats_desc">سجل اللعب المحلي لكل بيضة</string>
     <string name="egg_stats_summary_format">تم لعب %1$d من %2$d بيضة · إجمالي %3$d مرة</string>

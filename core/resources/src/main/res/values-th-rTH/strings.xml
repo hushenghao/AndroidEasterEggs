@@ -24,6 +24,7 @@
     <string name="label_contact_me">ติดต่อฉัน</string>
     <string name="label_email_title">อีเมล</string>
     <string name="label_snapshot_preview">ตัวอย่างภาพรวม</string>
+    <string name="label_egg_unplayable">ยังไม่สามารถเล่นได้</string>
     <string name="label_egg_stats">สถิติไข่อีสเตอร์</string>
     <string name="label_egg_stats_desc">ประวัติการเล่นในเครื่องสำหรับไข่อีสเตอร์แต่ละฟอง</string>
     <string name="egg_stats_summary_format">เล่นแล้ว %1$d จาก %2$d ฟอง · รวม %3$d ครั้ง</string>

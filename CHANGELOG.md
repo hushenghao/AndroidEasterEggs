@@ -1,5 +1,9 @@
 # Changelog
 
+### Unreleased
+
+- Show a "Not yet playable" chip on unplayable development-stage Easter egg cards and add status details with active milestone highlighting to the Android 18 timeline dialog [#1068](https://github.com/hushenghao/AndroidEasterEggs/issues/1068)
+
 ### v5.8.3 (2026-12-14)
 
 - Add Material You egg colors to Android 10 and fix it following system colors when disabled [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)

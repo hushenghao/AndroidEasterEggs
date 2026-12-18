@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">В настоящее время недоступно</string>
+    <string name="desc_android_waiting_egg">В эту пасхалку пока нельзя играть. Она будет добавлена после публикации исходного кода Android.</string>
     <string name="summary_android_release_pushed">Финальный релиз версии выпущен.</string>
+    <string name="desc_android_released_egg">Android официально вышел. Эта пасхалка будет добавлена в одном из будущих обновлений приложения.</string>
     <string name="status_android_released">Выпущено</string>
     <string name="label_timeline_title">Хронология, вехи и обновления</string>
     <string name="label_timeline_releases">Релизы</string>

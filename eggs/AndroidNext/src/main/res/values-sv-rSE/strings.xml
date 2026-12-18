@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Väntar…</string>
+    <string name="desc_android_waiting_egg">Detta påskägg är inte spelbart ännu. Det läggs till när Androids källkod släpps offentligt.</string>
     <string name="summary_android_release_pushed">Den slutliga versionen har släppts</string>
+    <string name="desc_android_released_egg">Android har släppts officiellt. Detta påskägg kommer att integreras i en framtida appuppdatering.</string>
     <string name="status_android_released">Släppt</string>
     <string name="label_timeline_title">Tidslinje, milstolpar och uppdateringar</string>
     <string name="label_timeline_releases">Släpps</string>

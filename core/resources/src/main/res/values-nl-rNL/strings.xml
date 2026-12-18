@@ -24,6 +24,7 @@
     <string name="label_contact_me">Contact opnemen</string>
     <string name="label_email_title">E-mail</string>
     <string name="label_snapshot_preview">Momentopname-voorbeeld</string>
+    <string name="label_egg_unplayable">Nog niet speelbaar</string>
     <string name="label_egg_stats">Easter egg-statistieken</string>
     <string name="label_egg_stats_desc">Lokale speelgeschiedenis voor elk Easter egg</string>
     <string name="egg_stats_summary_format">%1$d van %2$d eggs gespeeld · %3$d keer totaal</string>

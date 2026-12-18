@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Wachten…</string>
+    <string name="desc_android_waiting_egg">Dit Easter egg is nog niet speelbaar. Het wordt toegevoegd zodra de broncode van Android openbaar is vrijgegeven.</string>
     <string name="summary_android_release_pushed">De definitieve releaseversie is gepusht</string>
+    <string name="desc_android_released_egg">Android is officieel uitgebracht. Dit Easter egg wordt in een toekomstige app-update geïntegreerd.</string>
     <string name="status_android_released">Uitgebracht</string>
     <string name="label_timeline_title">Tijdlijnen, mijlpalen en updates</string>
     <string name="label_timeline_releases">Publicaties</string>

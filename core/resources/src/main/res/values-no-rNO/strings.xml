@@ -24,6 +24,7 @@
     <string name="label_contact_me">Kontakt meg</string>
     <string name="label_email_title">E-post</string>
     <string name="label_snapshot_preview">Øyeblikksbilde-forhåndsvisning</string>
+    <string name="label_egg_unplayable">Ikke spillbar ennå</string>
     <string name="label_egg_stats">Påskeeggstatistikk</string>
     <string name="label_egg_stats_desc">Lokal spillhistorikk for hvert påskeegg</string>
     <string name="egg_stats_summary_format">Spilt %1$d av %2$d egg · %3$d spill totalt</string>

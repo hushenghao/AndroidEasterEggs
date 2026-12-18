@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Venter…</string>
+    <string name="desc_android_waiting_egg">Dette påskeegget er ikke spillbart ennå. Det blir lagt til når Android-kildekoden er offentlig utgitt.</string>
     <string name="summary_android_release_pushed">Den endelige utgivelsesversjonen har presset</string>
+    <string name="desc_android_released_egg">Android er offisielt utgitt. Dette påskeegget vil bli integrert i en fremtidig appoppdatering.</string>
     <string name="status_android_released">Utgitt</string>
     <string name="label_timeline_title">Timeline, milepæler og oppdateringer</string>
     <string name="label_timeline_releases">Utgivelser</string>

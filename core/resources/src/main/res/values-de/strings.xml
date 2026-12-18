@@ -24,6 +24,7 @@
     <string name="label_contact_me">Kontakt aufnehmen</string>
     <string name="label_email_title">E-mail</string>
     <string name="label_snapshot_preview">Snapshot-Vorschau</string>
+    <string name="label_egg_unplayable">Noch nicht spielbar</string>
     <string name="label_egg_stats">Easter-Egg-Statistiken</string>
     <string name="label_egg_stats_desc">Lokaler Spielverlauf für jedes Easter Egg</string>
     <string name="egg_stats_summary_format">Gespielt: %1$d von %2$d Eggs · insgesamt %3$d Spiele</string>

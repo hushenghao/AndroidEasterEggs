@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">Aktualisht i padisponueshëm</string>
+    <string name="desc_android_waiting_egg">Kjo vezë e Pashkëve nuk luhet ende. Do të shtohet sapo kodi burimor i Android të publikohet zyrtarisht.</string>
     <string name="summary_android_release_pushed">Versioni përfundimtar është publikuar.</string>
+    <string name="desc_android_released_egg">Android është publikuar zyrtarisht. Kjo vezë e Pashkëve do të integrohet në një përditësim të ardhshëm të aplikacionit.</string>
     <string name="status_android_released">Publikuar</string>
     <string name="label_timeline_title">Afati kohor, arritjet dhe përditësimet</string>
     <string name="label_timeline_releases">Publikimet</string>

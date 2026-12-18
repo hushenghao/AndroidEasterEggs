@@ -24,6 +24,7 @@
     <string name="label_contact_me">Hubungi saya</string>
     <string name="label_email_title">Email</string>
     <string name="label_snapshot_preview">Pratinjau cuplikan</string>
+    <string name="label_egg_unplayable">Belum bisa dimainkan</string>
     <string name="label_egg_stats">Statistik Easter egg</string>
     <string name="label_egg_stats_desc">Riwayat bermain lokal untuk setiap Easter egg</string>
     <string name="egg_stats_summary_format">%1$d dari %2$d egg dimainkan · total %3$d kali bermain</string>

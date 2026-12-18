@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">لم يتم الاطلاق بعد</string>
+    <string name="desc_android_waiting_egg">بيضة الفصح هذه غير قابلة للعب بعد. ستُضاف بمجرد نشر الشيفرة المصدرية لنظام Android رسميًا.</string>
     <string name="summary_android_release_pushed">لقد دفعت النسخة الإصدار النهائي</string>
+    <string name="desc_android_released_egg">تم إطلاق Android رسميًا. سيتم دمج بيضة الفصح هذه في تحديث مستقبلي للتطبيق.</string>
     <string name="status_android_released">تم الإصدار</string>
     <string name="label_timeline_title">الجدول الزمني والمعالم والتحديثات</string>
     <string name="label_timeline_releases">إطلاق</string>

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">まだリリースされていません</string>
+    <string name="desc_android_waiting_egg">このイースターエッグはまだプレイできません。Android のソースコードが一般公開され次第追加されます。</string>
     <string name="summary_android_release_pushed">新しいバージョンがリリースされました</string>
+    <string name="desc_android_released_egg">Android が正式にリリースされました。このイースターエッグは今後のアプリ更新で統合される予定です。</string>
     <string name="status_android_released">リリース済み</string>
     <string name="label_timeline_title">タイムライン</string>
     <string name="label_timeline_releases">リリース</string>

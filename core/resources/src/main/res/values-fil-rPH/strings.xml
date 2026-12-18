@@ -24,6 +24,7 @@
     <string name="label_contact_me">Makipag-ugnayan sa akin</string>
     <string name="label_email_title">Email</string>
     <string name="label_snapshot_preview">Preview ng snapshot</string>
+    <string name="label_egg_unplayable">Hindi pa malalaro</string>
     <string name="label_egg_stats">Mga estadistika ng Easter egg</string>
     <string name="label_egg_stats_desc">Lokal na kasaysayan ng paglalaro para sa bawat Easter egg</string>
     <string name="egg_stats_summary_format">Nalaruan ang %1$d sa %2$d na egg · %3$d kabuuang paglalaro</string>

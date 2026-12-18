@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="summary_android_waiting">ລໍຖ້າ…</string>
+    <string name="desc_android_waiting_egg">Easter egg ນີ້ຍັງບໍ່ສາມາດຫຼິ້ນໄດ້ເທື່ອ. ມັນຈະຖືກເພີ່ມເຂົ້າເມື່ອລະຫັດແຫຼ່ງ Android ຖືກເຜີຍແຜ່ຢ່າງເປັນທາງການ.</string>
     <string name="summary_android_release_pushed">ສະບັບສຸດທ້າຍໄດ້ຖືກປ່ອຍອອກມາ</string>
+    <string name="desc_android_released_egg">Android ໄດ້ເປີດຕົວຢ່າງເປັນທາງການແລ້ວ. Easter egg ນີ້ຈະຖືກລວມເຂົ້າໃນການອັບເດດແອັບໃນອະນາຄົດ.</string>
     <string name="status_android_released">ເຜີຍແຜ່ແລ້ວ</string>
     <string name="label_timeline_title">ທາມລາຍ, ຈຸດສຳຄັນ ແລະອັບເດດ</string>
     <string name="label_timeline_releases">ການປ່ອຍ</string>
