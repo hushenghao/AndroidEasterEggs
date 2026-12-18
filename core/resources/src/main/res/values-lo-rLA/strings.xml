@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ໄຂ່ Easter</string>
     <string name="title_open_with">ເປີດດ້ວຍ</string>
+    <string name="title_share_with">ແບ່ງປັນດ້ວຍ</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">ກັບຄືນ</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">ອ່ານແລະຕົກລົງເຫັນດີກັບນະໂຍບາຍຄວາມເປັນສ່ວນຕົວຂອງພວກເຮົາເພື່ອສືບຕໍ່.</string>
     <string name="label_welcome">ຍິນດີຕ້ອນຮັບສູ່ລາຍການໄຂ່ Easter 🎉🎉🎉</string>
     <string name="label_share">ແບ່ງປັນ</string>
+    <string name="label_more_options">ຕົວເລືອກເພີ່ມເຕີມ</string>
     <string name="label_search_hint">ຊອກຫາ…</string>
     <string name="label_component_manager">ຜູ້ຈັດການອົງປະກອບ</string>
     <string name="pref_more_settings">ການຕັ້ງຄ່າເພີ່ມເຕີມ</string>

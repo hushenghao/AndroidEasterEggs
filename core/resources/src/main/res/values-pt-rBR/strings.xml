@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs do Android</string>
     <string name="title_open_with">Abrir com</string>
+    <string name="title_share_with">Compartilhar com</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Voltar</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Leia e aceite a nossa Política de Privacidade para continuar.</string>
     <string name="label_welcome">Bem-vindo aos Catálogos do Easter Eggs 🎉🎉🎉</string>
     <string name="label_share">Compartilhar</string>
+    <string name="label_more_options">Mais opções</string>
     <string name="label_search_hint">Pesquisar…</string>
     <string name="label_component_manager">Gerenciador de Componentes</string>
     <string name="pref_more_settings">Mais Configurações</string>

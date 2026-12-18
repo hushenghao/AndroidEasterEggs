@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Påske Egg</string>
     <string name="title_open_with">Åpne med</string>
+    <string name="title_share_with">Del med</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Tilbake</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Les og godta våre retningslinjer for personvern for å fortsette.</string>
     <string name="label_welcome">Velkommen til påskeeggkataloger 🎉🎉🎉</string>
     <string name="label_share">Del</string>
+    <string name="label_more_options">Flere alternativer</string>
     <string name="label_search_hint">Søk…</string>
     <string name="label_component_manager">Komponentbehandling</string>
     <string name="pref_more_settings">Flere innstillinger</string>

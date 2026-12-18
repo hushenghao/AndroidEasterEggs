@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Buksan sa</string>
+    <string name="title_share_with">Ibahagi gamit ang</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Bumalik</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Basahin at sumang-ayon sa aming Patakaran sa Privacy upang magpatuloy.</string>
     <string name="label_welcome">Maligayang pagdating sa Easter Egg Catalogs 🎉🎉🎉</string>
     <string name="label_share">Ibahagi</string>
+    <string name="label_more_options">Higit pang mga opsyon</string>
     <string name="label_search_hint">Maghanap…</string>
     <string name="label_component_manager">Tagapamahala ng mga component</string>
     <string name="pref_more_settings">Higit pang mga setting</string>

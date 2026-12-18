@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Huevos de Pascua</string>
     <string name="title_open_with">Abrir con</string>
+    <string name="title_share_with">Compartir con</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">a</string>
     <string name="label_back">Volver</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Al continuar, aceptas nuestra política de privacidad.</string>
     <string name="label_welcome">¡Bienvenido al Catálogo de Easter Eggs de Android! 🎉</string>
     <string name="label_share">Compartir</string>
+    <string name="label_more_options">Más opciones</string>
     <string name="label_search_hint">Buscar…</string>
     <string name="label_component_manager">Administrador de Componentes</string>
     <string name="pref_more_settings">Más ajustes</string>

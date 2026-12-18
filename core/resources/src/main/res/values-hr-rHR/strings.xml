@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Otvori s</string>
+    <string name="title_share_with">Podijeli putem</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Natrag</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Za nastavak pročitajte i prihvatite našu politiku privatnosti.</string>
     <string name="label_welcome">Dobro došli u katalog uskršnjih jaja🎉🎉🎉</string>
     <string name="label_share">Podijeli</string>
+    <string name="label_more_options">Više opcija</string>
     <string name="label_search_hint">Traži…</string>
     <string name="label_component_manager">Upravitelj komponenti</string>
     <string name="pref_more_settings">Više postavki</string>

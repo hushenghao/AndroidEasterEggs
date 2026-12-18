@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Nyitott</string>
+    <string name="title_share_with">Megosztás ezzel:</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Vissza</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">A folytatáshoz olvassa el és fogadja el Adatvédelmi szabályzatunkat.</string>
     <string name="label_welcome">Üdvözöljük a húsvéti tojás katalógusokban 🎉🎉🎉</string>
     <string name="label_share">Ossza meg</string>
+    <string name="label_more_options">További lehetőségek</string>
     <string name="label_search_hint">Keresés…</string>
     <string name="label_component_manager">Összetevő-kezelő</string>
     <string name="pref_more_settings">További beállítások</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">開啟</string>
+    <string name="title_share_with">分享方式</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">返回</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">閱讀並同意我們的隱私權政策以繼續進行。</string>
     <string name="label_welcome">歡迎使用 Easter Eggs！🎉🎉🎉</string>
     <string name="label_share">分享</string>
+    <string name="label_more_options">更多選項</string>
     <string name="label_search_hint">搜尋…</string>
     <string name="label_component_manager">元件管理員</string>
     <string name="pref_more_settings">更多設定</string>

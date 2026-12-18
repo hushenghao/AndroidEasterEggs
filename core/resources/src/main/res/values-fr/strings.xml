@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Oeufs de Pâques</string>
     <string name="title_open_with">Ouvrir avec le</string>
+    <string name="title_share_with">Partager avec</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Retour</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Lisez et acceptez notre politique de confidentialité pour continuer.</string>
     <string name="label_welcome">Bienvenue dans les catalogues de Easter Egg 🎉🎉🎉</string>
     <string name="label_share">Partager</string>
+    <string name="label_more_options">Plus d\'options</string>
     <string name="label_search_hint">Recherche…</string>
     <string name="label_component_manager">Gestionnaire de composants</string>
     <string name="pref_more_settings">Plus de réglages</string>

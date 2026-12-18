@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Pääsiäismunia</string>
     <string name="title_open_with">Avaa sovelluksessa</string>
+    <string name="title_share_with">Jaa sovelluksella</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Takaisin</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Lue ja hyväksy tietosuojakäytäntömme jatkaaksesi.</string>
     <string name="label_welcome">Tervetuloa pääsiäismunaluetteloihin! 🎉</string>
     <string name="label_share">Jaa</string>
+    <string name="label_more_options">Lisää vaihtoehtoja</string>
     <string name="label_search_hint">Haku…</string>
     <string name="label_component_manager">Komponenttien hallinta</string>
     <string name="pref_more_settings">Lisää asetuksia</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Открыть с помощью</string>
+    <string name="title_share_with">Поделиться через</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Назад</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Продолжая, вы принимаете политику конфиденциальности Easter Eggs.</string>
     <string name="label_welcome">Добро пожаловать в Easter Eggs! 🎉</string>
     <string name="label_share">Поделиться</string>
+    <string name="label_more_options">Ещё</string>
     <string name="label_search_hint">Поиск…</string>
     <string name="label_component_manager">Менеджер компонентов</string>
     <string name="pref_more_settings">Другие настройки</string>

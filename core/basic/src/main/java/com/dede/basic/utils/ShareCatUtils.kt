@@ -3,7 +3,6 @@
 package com.dede.basic.utils
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -15,6 +14,7 @@ import android.util.Log
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresPermission
 import com.dede.basic.MIME_PNG
+import com.dede.basic.R
 import com.dede.basic.createChooser
 import com.dede.basic.launch
 import com.dede.basic.lifecycleCompat
@@ -23,7 +23,6 @@ import com.dede.basic.toast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
-import androidx.appcompat.R as appCompatR
 
 
 /**
@@ -88,8 +87,7 @@ object ShareCatUtils {
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         intent.type = MIME_PNG
 
-        @SuppressLint("PrivateResource")
-        val title = context.getString(appCompatR.string.abc_shareactionprovider_share_with)
+        val title = context.getString(R.string.title_share_with)
         val chooser = context.createChooser(intent, title)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         try {

@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter eggy</string>
     <string name="title_open_with">Otevřít pomocí</string>
+    <string name="title_share_with">Sdílet pomocí</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Zpět</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Přečtěte a odsouhlaste naše Zásady Ochrany aby jste mohli pokračovat.</string>
     <string name="label_welcome">Vítejte v nabídce Easter Eggů! 🎉</string>
     <string name="label_share">Sdílet</string>
+    <string name="label_more_options">Další možnosti</string>
     <string name="label_search_hint">Vyhledat…</string>
     <string name="label_component_manager">Správce komponent</string>
     <string name="pref_more_settings">Více nastavení</string>

@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Deschide cu</string>
+    <string name="title_share_with">Trimiteți prin</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Înapoi</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Continuând, ești de acord cu Politica de confidențialitate a Easter Eggs</string>
     <string name="label_welcome">Bun venit la Easter Eggs! 🎉</string>
     <string name="label_share">Distribuie</string>
+    <string name="label_more_options">Mai multe opțiuni</string>
     <string name="label_search_hint">Caută…</string>
     <string name="label_component_manager">Manager de componente</string>
     <string name="pref_more_settings">Mai multe setări</string>

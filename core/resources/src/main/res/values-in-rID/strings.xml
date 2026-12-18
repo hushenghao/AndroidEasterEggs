@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Buka dengan</string>
+    <string name="title_share_with">Bagikan dengan</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Kembali</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Baca dan setujui Kebijakan Privasi kami untuk melanjutkan.</string>
     <string name="label_welcome">Selamat datang di Easter Eggs 🎉🎉🎉</string>
     <string name="label_share">Bagikan</string>
+    <string name="label_more_options">Opsi lainnya</string>
     <string name="label_search_hint">Temukan…</string>
     <string name="label_component_manager">Pengelola komponen</string>
     <string name="pref_more_settings">Setelah tambahan</string>

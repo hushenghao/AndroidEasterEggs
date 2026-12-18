@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">다음으로 열기</string>
+    <string name="title_share_with">공유 방법</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">뒤로가기</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">계속하려면 개인정보 처리방침을 읽고 동의하세요.</string>
     <string name="label_welcome">Easter Egg에 오신 것을 환영합니다 🎉</string>
     <string name="label_share">공유</string>
+    <string name="label_more_options">옵션 더보기</string>
     <string name="label_search_hint">검색…</string>
     <string name="label_component_manager">구성 요소 관리자</string>
     <string name="pref_more_settings">더 많은 설정</string>

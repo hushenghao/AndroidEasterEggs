@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Великодні яйця</string>
     <string name="title_open_with">Відкрити за допомогою</string>
+    <string name="title_share_with">Поділитися через</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Назад</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Прочитайте і погодьтеся з нашою Політикою конфіденційності для продовження.</string>
     <string name="label_welcome">Ласкаво просимо до Великодніх Яєць 🎉</string>
     <string name="label_share">Поділитись</string>
+    <string name="label_more_options">Інші параметри</string>
     <string name="label_search_hint">Пошук…</string>
     <string name="label_component_manager">Менеджер віджетів</string>
     <string name="pref_more_settings">Додаткові налаштування</string>

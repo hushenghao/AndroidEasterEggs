@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ไข่อีสเตอร์</string>
     <string name="title_open_with">เปิดด้วย</string>
+    <string name="title_share_with">แชร์ด้วย</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">- -</string>
     <string name="label_back">ย้อนกลับ</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">อ่านและยอมรับนโยบายความเป็นส่วนตัวของเราเพื่อดำเนินการต่อ</string>
     <string name="label_welcome">ยินดีต้อนรับสู่แคตตาล็อกไข่อีสเตอร์ 🎉🎉🎉</string>
     <string name="label_share">แบ่งปัน</string>
+    <string name="label_more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="label_search_hint">ค้นหา…</string>
     <string name="label_component_manager">ตัวจัดการส่วนประกอบ</string>
     <string name="pref_more_settings">การตั้งค่าเพิ่มเติม</string>

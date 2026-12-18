@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ইস্টার এগস</string>
     <string name="title_open_with">দিয়ে খুলুন</string>
+    <string name="title_share_with">শেয়ার করুন</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">পিছনে যান</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">চালিয়ে যেতে আমাদের গোপনীয়তা নীতি পড়ুন এবং তাতে সম্মতি জানান।</string>
     <string name="label_welcome">ইস্টার এগসে স্বাগতম! 🎉🎉🎉</string>
     <string name="label_share">শেয়ার করুন</string>
+    <string name="label_more_options">আরও বিকল্প</string>
     <string name="label_search_hint">অনুসন্ধান করুন…</string>
     <string name="label_component_manager">উপাদান ব্যবস্থাপক</string>
     <string name="pref_more_settings">আরও সেটিংস</string>

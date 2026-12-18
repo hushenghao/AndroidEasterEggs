@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Sorprese (Easter Eggs)</string>
     <string name="title_open_with">Apri con</string>
+    <string name="title_share_with">Condividi con</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Indietro</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Leggi e accetta la nostra Informativa sulla privacy per continuare.</string>
     <string name="label_welcome">Benvenuto nei Cataloghi di Easter Egg🎉🎉🎉</string>
     <string name="label_share">Condividi</string>
+    <string name="label_more_options">Altre opzioni</string>
     <string name="label_search_hint">Cerca…</string>
     <string name="label_component_manager">Gestione Componenti</string>
     <string name="pref_more_settings">Maggiori Impostazioni</string>

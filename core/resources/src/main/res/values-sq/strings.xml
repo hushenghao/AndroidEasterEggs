@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Hape me</string>
+    <string name="title_share_with">Ndaj me</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Prapa</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Duke vazhduar ju pajtoheni me politikën e privatësisë së vezës së Pashkëve.</string>
     <string name="label_welcome">Mirë se vini te Easter Eggs! 🎉</string>
     <string name="label_share">Ndaj</string>
+    <string name="label_more_options">Më shumë opsione</string>
     <string name="label_search_hint">Kërko…</string>
     <string name="label_component_manager">Menaxheri i komponentëve</string>
     <string name="pref_more_settings">Më shumë cilësime</string>

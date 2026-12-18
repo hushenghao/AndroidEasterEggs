@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">Openen met</string>
+    <string name="title_share_with">Delen met</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Terug</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Lees en ga akkoord met ons privacybeleid om door te gaan.</string>
     <string name="label_welcome">Welkom bij Easter Egg Catalogi 🎉🎉🎉</string>
     <string name="label_share">Deel</string>
+    <string name="label_more_options">Meer opties</string>
     <string name="label_search_hint">Zoek…</string>
     <string name="label_component_manager">Componentenbeheer</string>
     <string name="pref_more_settings">Meer instellingen</string>

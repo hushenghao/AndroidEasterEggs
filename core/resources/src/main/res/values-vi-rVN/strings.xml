@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Trứng Phục sinh</string>
     <string name="title_open_with">Mở bằng</string>
+    <string name="title_share_with">Chia sẻ bằng</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Quay lại</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Bằng cách tiếp tục, bạn đồng ý với chính sách bảo mật của Trứng Phục sinh.</string>
     <string name="label_welcome">Chào mừng đến với Trứng Phục sinh! 🎉</string>
     <string name="label_share">Chia sẻ</string>
+    <string name="label_more_options">Tùy chọn khác</string>
     <string name="label_search_hint">Tìm kiếm…</string>
     <string name="label_component_manager">Quản lý thành phần</string>
     <string name="pref_more_settings">Cài đặt bổ sung</string>

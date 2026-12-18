@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">ဖြင့်ဖွင့်သည်။</string>
+    <string name="title_share_with">မျှဝေရန်</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">နောက်သို့</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">ဆက်လက်လုပ်ဆောင်ခြင်းဖြင့် သင်သည် Easter Egg ၏ ကိုယ်ရေးအချက်အလက်မူဝါဒကို သဘောတူကြောင်း ဖော်ပြသည်။</string>
     <string name="label_welcome">Easter Eggs မှ ကြိုဆိုပါသည်! 🎉</string>
     <string name="label_share">မျှဝေပါ</string>
+    <string name="label_more_options">နောက်ထပ် ရွေးချယ်စရာများ</string>
     <string name="label_search_hint">ရှာဖွေရန်…</string>
     <string name="label_component_manager">အစိတ်အပိုင်းများ မန်နေဂျာ</string>
     <string name="pref_more_settings">နောက်ထပ် ဆက်တင်များ</string>

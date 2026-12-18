@@ -4,4 +4,5 @@
     <attr name="withBackground" format="boolean" />
 
     <string name="title_open_with">Open with</string>
+    <string name="title_share_with">Share with</string>
 </resources>

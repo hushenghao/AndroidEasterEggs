@@ -23,7 +23,6 @@ dependencies {
 
     implementation(libs.androidx.core)
     implementation(libs.androidx.print)
-    implementation(libs.google.material)
     implementation(libs.androidx.room)
     implementation(libs.androidx.sqlite.framework)
     ksp(libs.androidx.room.compiler)

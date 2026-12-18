@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">فتح باستخدام</string>
+    <string name="title_share_with">مشاركة عبر</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">رجوع</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">اقرأ ووافق على سياسة الخصوصية الخاصة بنا للمتابعة.</string>
     <string name="label_welcome">مرحبًا بك في كتالوج Easter Eggs! 🎉🎉🎉</string>
     <string name="label_share">مشاركة</string>
+    <string name="label_more_options">المزيد من الخيارات</string>
     <string name="label_search_hint">بحث…</string>
     <string name="label_component_manager">مدير المكونات</string>
     <string name="pref_more_settings">المزيد من الإعدادات</string>

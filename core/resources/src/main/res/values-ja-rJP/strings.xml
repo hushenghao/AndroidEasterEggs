@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Easter Eggs</string>
     <string name="title_open_with">アプリで開く</string>
+    <string name="title_share_with">共有方法</string>
     <string name="char_separator">・</string>
     <string name="char_en_dash">~</string>
     <string name="label_back">戻る</string>
@@ -75,6 +76,7 @@
     <string name="summary_browse_privacy_policy">このアプリを使用するには、プライバシーポリシーに同意する必要があります。</string>
     <string name="label_welcome">Easter Eggsへようこそ🎉🎉🎉</string>
     <string name="label_share">共有</string>
+    <string name="label_more_options">その他のオプション</string>
     <string name="label_search_hint">検索…</string>
     <string name="label_component_manager">コンポーネント</string>
     <string name="pref_more_settings">その他の設定</string>

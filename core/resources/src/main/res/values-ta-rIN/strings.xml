@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ஈஸ்டர் முட்டைகள்</string>
     <string name="title_open_with">இதனுடன் திறக்கவும்</string>
+    <string name="title_share_with">இதன் மூலம் பகிர்</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">பின்செல்</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">தொடர, எங்கள் தனியுரிமைக் கொள்கையைப் படித்து ஏற்கவும்.</string>
     <string name="label_welcome">ஈஸ்டர் முட்டை செயலிக்கு வரவேற்கிறோம் 🎉🎉🎉</string>
     <string name="label_share">பகிர்</string>
+    <string name="label_more_options">மேலும் விருப்பங்கள்</string>
     <string name="label_search_hint">தேடு...</string>
     <string name="label_component_manager">கூறுகளின் நிர்வாகம்</string>
     <string name="pref_more_settings">மேலும் அமைப்புகள்</string>

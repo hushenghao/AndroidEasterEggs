@@ -53,7 +53,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.appcompat.R as AppCompatR
 import com.dede.android_eggs.resources.R as StringR
 
 // Space occupied by the adjacent FAB (56dp), the gap between toolbar and FAB (8dp),
@@ -108,9 +107,7 @@ internal fun CatEditorFloatingToolbar(
     val inputSeedLabel = stringResource(StringR.string.cat_editor_input_seed)
     val printLabel = stringResource(StringR.string.cat_editor_action_print)
     val randomLabel = stringResource(StringR.string.cat_editor_action_random)
-    val overflowDescription = @Suppress("PrivateResource") stringResource(
-        AppCompatR.string.abc_action_menu_overflow_description
-    )
+    val overflowDescription = stringResource(StringR.string.label_more_options)
 
     BoxWithConstraints(
         modifier = modifier,

@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Paskalya yumurtaları</string>
     <string name="title_open_with">Şununla aç</string>
+    <string name="title_share_with">Şununla paylaş</string>
     <string name="char_separator">/</string>
     <string name="char_en_dash">-</string>
     <string name="label_back">Geri</string>
@@ -73,6 +74,7 @@
     <string name="summary_browse_privacy_policy">Devam etmek için Gizlilik Politikamızı okuyun ve kabul edin.</string>
     <string name="label_welcome">Paskalya yumurtalarına hoş geldiniz! 🎉</string>
     <string name="label_share">Paylaş</string>
+    <string name="label_more_options">Diğer seçenekler</string>
     <string name="label_search_hint">Ara…</string>
     <string name="label_component_manager">Bileşen Yöneticisi</string>
     <string name="pref_more_settings">Daha Fazla Ayar</string>

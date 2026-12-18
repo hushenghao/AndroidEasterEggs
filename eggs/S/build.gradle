@@ -10,6 +10,5 @@ android {
 dependencies {
     implementation(project(":core:analog-clock"))
     implementation(project(":core:system-colors"))
-    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.recyclerview)
 }
