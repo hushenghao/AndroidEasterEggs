@@ -1,6 +1,5 @@
 @file:Suppress("UnstableApiUsage", "AvoidDuplicateDependencies")
 
-import com.android.build.api.variant.HostTestBuilder
 import com.dede.android_eggs.dls.marketImplementation
 
 plugins {
@@ -72,15 +71,7 @@ android {
             // Enable product only for market build
             variantBuilder.enable = track == "product"
         }
-
-        // The Baseline Profile plugin turns unit tests off on its nonMinified/benchmark variants,
-        // but AGP 9.5's Compose Preview task requires them on every variant. Registered after
-        // the plugin's own callback so that this one wins.
-        beforeVariants { variantBuilder ->
-            variantBuilder.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
-        }
     }
-
 }
 
 baselineProfile {
@@ -113,9 +104,7 @@ dependencies {
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.navigationevent.compose)
-    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.livedata)
-    implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.compose.ui.tooling.preview)
