@@ -1,6 +1,6 @@
 [versions]
 kotlin = "2.5.0"
-ksp = "2.3.15"
+ksp = "2.3.16"
 agp = "9.5.3"
 # https://github.com/google/dagger
 hilt = "2.61"
@@ -15,9 +15,9 @@ activity = "1.13.0"
 room = "3.0.3"
 sqlite = "2.7.1"
 about-libraries = "15.3.0"
-ktor = "3.6.2"
+ktor = "3.6.3"
 nav3 = "1.2.2"
-haze-blur = "2.2.0"
+haze-blur = "2.3.0"
 material-kolor = "6.1.0"
 appfunctions = "1.0.0"
 desugar-jdk-libs = "2.1.5"
@@ -43,7 +43,7 @@ aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "abo
 [libraries]
 kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 androidx-appcompat = "androidx.appcompat:appcompat:1.8.0"
-androidx-core = "androidx.core:core-ktx:1.19.1"
+androidx-core = "androidx.core:core-ktx:1.20.0"
 androidx-exifinterface = "androidx.exifinterface:exifinterface:1.4.2"
 androidx-activity = { module = "androidx.activity:activity-ktx", version.ref = "activity" }
 androidx-lifecycle = { module = "androidx.lifecycle:lifecycle-runtime", version.ref = "lifecycle" }
