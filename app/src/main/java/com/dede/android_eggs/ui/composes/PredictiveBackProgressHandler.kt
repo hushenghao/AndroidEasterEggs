@@ -3,7 +3,7 @@ package com.dede.android_eggs.ui.composes
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
@@ -72,7 +72,7 @@ fun predictiveBackProgressEventState(
     var navEvent by navEventState
 
     val navState = rememberNavigationEventState(NavigationEventInfo.None)
-    LaunchedEffect(navState.transitionState) {
+    SideEffect(navState.transitionState) {
         when (val state = navState.transitionState) {
             is NavigationEventTransitionState.InProgress -> {
                 navEvent = state.latestEvent
@@ -98,7 +98,7 @@ fun predictiveBackProgressEventState(
         },
     )
 
-    LaunchedEffect(enabled) {
+    SideEffect(enabled) {
         if (enabled) {
             navEvent = navEvent.copy(progress = 0f)
         }

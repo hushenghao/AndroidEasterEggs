@@ -365,7 +365,7 @@ private fun LanguageSelectedBottomSheet(
                 bottom = paddingValues.calculateBottomPadding()
             )
         ) {
-            item {
+            item(key = LanguagePrefUtil.SYSTEM, contentType = "lang") {
                 LanguageItem(
                     langOp = LanguagePrefUtil.systemLangOp,
                     selected = selectedLangOp == null || selectedLangOp.value == LanguagePrefUtil.SYSTEM
@@ -390,7 +390,7 @@ private fun LanguageItem(
     onClick: () -> Unit = {}
 ) {
     val context = LocalContext.current
-    val localeContext = remember(langOp) { langOp.toLocalContext(context) }
+    val localeContext = remember(langOp, context) { langOp.toLocalContext(context) }
     Row(
         modifier = Modifier
             .fillMaxWidth()

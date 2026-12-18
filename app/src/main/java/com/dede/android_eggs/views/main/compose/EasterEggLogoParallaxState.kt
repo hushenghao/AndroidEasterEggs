@@ -162,31 +162,29 @@ fun rememberEasterEggLogoParallaxOffset(enabled: Boolean): EasterEggLogoParallax
         }
     }
 
-    DisposableEffect(controller, enabled, context, lifecycleOwner) {
-        if (!enabled) {
-            return@DisposableEffect onDispose {}
-        }
-
-        val sensor = OrientationAngleSensor(
-            context = context,
-            onOrientationAnglesUpdate = controller
-        )
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_START -> sensor.resetDefaultOrientationAngles()
-                Lifecycle.Event.ON_RESUME -> sensor.start()
-                Lifecycle.Event.ON_PAUSE -> {
-                    sensor.stop()
-                    controller.pause()
+    if (enabled) {
+        DisposableEffect(controller, context, lifecycleOwner) {
+            val sensor = OrientationAngleSensor(
+                context = context,
+                onOrientationAnglesUpdate = controller
+            )
+            val observer = LifecycleEventObserver { _, event ->
+                when (event) {
+                    Lifecycle.Event.ON_START -> sensor.resetDefaultOrientationAngles()
+                    Lifecycle.Event.ON_RESUME -> sensor.start()
+                    Lifecycle.Event.ON_PAUSE -> {
+                        sensor.stop()
+                        controller.pause()
+                    }
+                    else -> Unit
                 }
-                else -> Unit
             }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose {
-            lifecycleOwner.lifecycle.removeObserver(observer)
-            sensor.stop()
-            controller.resetToZero()
+            lifecycleOwner.lifecycle.addObserver(observer)
+            onDispose {
+                lifecycleOwner.lifecycle.removeObserver(observer)
+                sensor.stop()
+                controller.resetToZero()
+            }
         }
     }
 

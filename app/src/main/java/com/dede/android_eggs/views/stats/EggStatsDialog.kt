@@ -137,6 +137,9 @@ fun EggStatsDialog(
     val bottomPadding = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val dateFormat = remember(LocalConfiguration.current) {
+        AppLocaleDateFormatter.getInstance("MMM d, yyyy")
+    }
     var showClearDialog by rememberSaveable { mutableStateOf(false) }
 
     ScrollableModalBottomSheet(
@@ -148,7 +151,7 @@ fun EggStatsDialog(
             contentPadding = PaddingValues(bottom = bottomPadding),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            item("header") {
+            item(key = "header", contentType = "header") {
                 EggStatsHeader(
                     playedCount = playedCount,
                     totalCount = rows.size,
@@ -156,7 +159,7 @@ fun EggStatsDialog(
                     onClear = { showClearDialog = true },
                 )
             }
-            item("sort") {
+            item(key = "sort", contentType = "sort") {
                 // FilterChip wraps its 32.dp container in a 48.dp touch target, so the
                 // default 8.dp line spacing would leave a 24.dp visual gap when the chips
                 // wrap. A 40.dp target with zero line spacing keeps an 8.dp visual gap
@@ -186,7 +189,7 @@ fun EggStatsDialog(
                 },
                 contentType = { "egg" },
             ) { row ->
-                EggStatsItem(row = row)
+                EggStatsItem(row = row, dateFormat = dateFormat)
             }
         }
     }
@@ -274,19 +277,19 @@ private fun EggStatsHeader(
 }
 
 @Composable
-private fun EggStatsItem(row: EggStatsRow) {
+private fun EggStatsItem(
+    row: EggStatsRow,
+    dateFormat: AppLocaleDateFormatter,
+) {
     val context = LocalContext.current
     val egg = row.egg
     val stats = row.stats
-    val version = remember(egg.versions) {
+    val version = remember(egg.versions, context) {
         EasterEggHelp.VersionFormatter.create(egg.versions, egg.nicknameRes)
             .format(context)
     }
-    val apiLevel = remember(egg.versions) {
+    val apiLevel = remember(egg.versions, context) {
         EasterEggHelp.ApiLevelFormatter.create(egg.versions).format(context)
-    }
-    val dateFormat = remember(LocalConfiguration.current) {
-        AppLocaleDateFormatter.getInstance("MMM d, yyyy")
     }
     Row(
         modifier = Modifier

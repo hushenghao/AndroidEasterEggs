@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -57,7 +58,6 @@ import com.dede.android_eggs.data.EasterEggRepository
 import com.dede.android_eggs.icon_shape.IconShapePrefUtil
 import com.dede.android_eggs.views.main.compose.EasterEggLogo
 import com.dede.android_eggs.views.timeline.TimelineEventHelp.eventAnnotatedString
-import com.dede.android_eggs.views.timeline.TimelineEventHelp.isNewGroup
 import com.dede.android_eggs.views.timeline.TimelineEventHelp.localMonth
 import com.dede.android_eggs.views.timeline.TimelineEventHelp.localYear
 import com.dede.basic.provider.AndroidVersion
@@ -103,6 +103,9 @@ fun TimelineListDialog(
         return
     }
     val paddingValues = WindowInsets.safeDrawing.asPaddingValues()
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val iconShape = IconShapePrefUtil.getIconShape()
 
     val lazyListState = rememberLazyListState()
     ScrollableModalBottomSheet(
@@ -112,28 +115,31 @@ fun TimelineListDialog(
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val centerX = timelineCenterX
+            val timelines = viewModel.timelines
             LazyColumn(
                 state = lazyListState,
                 contentPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding())
             ) {
-                item {
+                item(key = "header", contentType = "header") {
                     TimelineHeader(centerX)
                 }
-                items(
-                    items = viewModel.timelines,
-                    key = { event ->
+                itemsIndexed(
+                    items = timelines,
+                    key = { _, event ->
                         "${event.version.id}:${event.year}-${event.month}-${event.event}"
                     },
-                    contentType = { "event" },
-                ) {
+                    contentType = { _, _ -> "event" },
+                ) { index, event ->
+                    val isNewGroup = index == 0 || timelines[index - 1].year != event.year
                     TimelineItem(
-                        event = it,
-                        logoRes = viewModel.findAndroidLogoByVersion(it.version),
-                        isNewGroup = it.isNewGroup(viewModel.timelines),
+                        event = event,
+                        logoRes = viewModel.findAndroidLogoByVersion(event.version),
+                        isNewGroup = isNewGroup,
                         centerX = centerX,
+                        iconShape = iconShape,
                     )
                 }
-                item {
+                item(key = "footer", contentType = "footer") {
                     TimelineFooter(centerX)
                 }
             }
@@ -198,8 +204,13 @@ private fun TimelineItem(
     @DrawableRes logoRes: Int = R.mipmap.ic_launcher_17,
     isNewGroup: Boolean = true,
     centerX: Dp = 120.dp,
+    iconShape: Shape = IconShapePrefUtil.getIconShape(),
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
+    val localYear = remember(event.yearMonth) { event.localYear }
+    val localMonth = remember(event.yearMonth) { event.localMonth }
+    val eventAnnotatedString = remember(event.event) { event.eventAnnotatedString }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -218,7 +229,7 @@ private fun TimelineItem(
             ) {
                 if (isNewGroup) {
                     Text(
-                        text = event.localYear,
+                        text = localYear,
                         style = typography.titleLarge,
                         fontWeight = FontWeight.Medium,
                     )
@@ -228,16 +239,17 @@ private fun TimelineItem(
 
             var imageModifier = Modifier
                 .size(logoSize.dp)
-            val withBackground = context.withBackground(logoRes)
+            val withBackground = remember(logoRes, context) { context.withBackground(logoRes) }
             if (!withBackground) {
                 imageModifier = Modifier
-                    .background(colorScheme.secondaryContainer, IconShapePrefUtil.getIconShape())
+                    .background(colorScheme.secondaryContainer, iconShape)
                     .then(imageModifier)
                     .padding((logoSize * .15f).dp)
             }
             EasterEggLogo(
                 res = logoRes,
                 contentDescription = null,
+                iconShape = iconShape,
                 modifier = Modifier.padding(top = 16.dp).then(imageModifier),
             )
 
@@ -245,12 +257,12 @@ private fun TimelineItem(
 
             Column(Modifier.padding(top = 16.dp, end = 16.dp)) {
                 Text(
-                    text = event.localMonth,
+                    text = localMonth,
                     style = typography.titleMedium,
                     fontWeight = FontWeight.Medium,
                 )
                 if (event.androidLogo != -1) {
-                    val drawable = remember(LocalResources.current) {
+                    val drawable = remember(event.androidLogo, resources, context) {
                         context.requireDrawable(event.androidLogo)
                     }
                     DrawableImage(
@@ -262,7 +274,7 @@ private fun TimelineItem(
                     )
                 }
                 Text(
-                    text = event.eventAnnotatedString,
+                    text = eventAnnotatedString,
                     style = typography.bodySmall,
                     modifier = Modifier.padding(bottom = 12.dp),
                 )

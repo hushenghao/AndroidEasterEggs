@@ -211,14 +211,14 @@ private fun EasterEggItemContent(
     val context = LocalContext.current
     val egg = eggState.getEasterEgg()
 
-    val androidVersion = remember(egg.versions) {
+    val androidVersion = remember(egg.versions, context) {
         EasterEggHelp.VersionFormatter.create(egg.versions, egg.nicknameRes)
             .format(context)
     }
-    val apiLevel = remember(egg.versions) {
+    val apiLevel = remember(egg.versions, context) {
         EasterEggHelp.ApiLevelFormatter.create(egg.versions).format(context)
     }
-    val dateFormat = remember(egg, LocalConfiguration.current) {
+    val dateFormat = remember(LocalConfiguration.current) {
         AppLocaleDateFormatter.getInstance("MMM yyyy")
     }
     Box(modifier = modifier) {

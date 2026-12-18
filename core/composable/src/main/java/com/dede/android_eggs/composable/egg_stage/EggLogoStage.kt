@@ -5,7 +5,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -132,20 +132,16 @@ fun EggLogoStage(
 
     val primaryColor = MaterialTheme.colorScheme.primary
     BoxWithConstraints(
-        modifier = modifier.background(backgroundColor),
-        contentAlignment = Alignment.Center,
-    ) {
-        val imageSize = remember(maxWidth, maxHeight) {
-            minOf(maxWidth, maxHeight) * 0.6f
-        }
-
-        if (effect == EggRevealEffect.RIPPLE_PULSE && rippleProgress.value > 0f && rippleProgress.value < 1f) {
-            val progress = rippleProgress.value
-            val fadeIn = (progress / 0.15f).coerceIn(0f, 1f)
-            val fadeOut = (1f - progress) * (1f - progress)
-            val envelope = fadeIn * fadeOut
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                val baseRadius = imageSize.toPx() * 0.5f
+        modifier = modifier
+            .background(backgroundColor)
+            .drawBehind {
+                if (effect != EggRevealEffect.RIPPLE_PULSE) return@drawBehind
+                val progress = rippleProgress.value
+                if (progress <= 0f || progress >= 1f) return@drawBehind
+                val fadeIn = (progress / 0.15f).coerceIn(0f, 1f)
+                val fadeOut = (1f - progress) * (1f - progress)
+                val envelope = fadeIn * fadeOut
+                val baseRadius = minOf(size.width, size.height) * 0.6f * 0.5f
                 val maxRadius = maxOf(size.width, size.height) * 0.55f
                 val radius = baseRadius + (maxRadius - baseRadius) * progress
                 drawCircle(
@@ -178,7 +174,11 @@ fun EggLogoStage(
                         radius = subRadius,
                     )
                 }
-            }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        val imageSize = remember(maxWidth, maxHeight) {
+            minOf(maxWidth, maxHeight) * 0.6f
         }
 
         val stageTargetModifier = Modifier

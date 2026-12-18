@@ -49,7 +49,7 @@ fun EasterEggLogo(
 ) {
     val context = LocalContext.current
     val shape = iconShape ?: IconShapePrefUtil.getIconShape()
-    val isAdaptiveIcon = remember(res) { context.isAdaptiveIconDrawable(res) }
+    val isAdaptiveIcon = remember(res, context) { context.isAdaptiveIconDrawable(res) }
     if (isAdaptiveIcon) {
         val sensorGroup = if (sensor) LocalEasterEggLogoSensor.currentOutInspectionMode else null
         val foregroundOffsetFraction: (() -> Offset)? = remember(sensorGroup) {
@@ -64,7 +64,7 @@ fun EasterEggLogo(
     } else {
         val colorScheme = MaterialTheme.colorScheme
         val drawable = remember(res, context, colorScheme) { context.requireDrawable(res) }
-        val withBackground = remember(res) { context.withBackground(res) }
+        val withBackground = remember(res, context) { context.withBackground(res) }
         var modifier = modifier
         if (withBackground) {
             modifier = Modifier

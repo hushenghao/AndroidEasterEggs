@@ -22,10 +22,12 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -145,27 +147,31 @@ internal fun CatEditor(
                     }
                 }
         ) {
-            val infiniteTransition = rememberInfiniteTransition(label = "CatEditor_SelectedPart")
             val hasSelected by remember {
                 computedStateOf { selectedPart != CatEditorController.UNSELECTED_PART }
             }
-            val blendRatio by infiniteTransition.animateFloat(
-                initialValue = 0f,
-                targetValue = if (hasSelected) 0.5f else 0f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(600, easing = LinearEasing),
-                    repeatMode = RepeatMode.Reverse,
-                ),
-                label = "HighlightColorBlend"
-            )
+            val blendRatioState = if (hasSelected) {
+                val infiniteTransition = rememberInfiniteTransition(label = "CatEditor_SelectedPart")
+                infiniteTransition.animateFloat(
+                    initialValue = 0f,
+                    targetValue = 0.5f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(600, easing = LinearEasing),
+                        repeatMode = RepeatMode.Reverse,
+                    ),
+                    label = "HighlightColorBlend"
+                )
+            } else {
+                null
+            }
 
             // Read colorList in composition so Canvas and capturable reliably redraw on color updates.
             val colors = controllerImpl.colorList
             val partColorBlend: (index: Int) -> Color = { index ->
                 var color = colors[index]
-                if (selectedPart == index) {
+                if (selectedPart == index && blendRatioState != null) {
                     val blend = ColorPickerUtilities.getHighlightColor(color)
-                    color = ColorPickerUtilities.blendColor(color, blend, blendRatio)
+                    color = ColorPickerUtilities.blendColor(color, blend, blendRatioState.value)
                 }
                 color
             }
@@ -178,7 +184,7 @@ internal fun CatEditor(
             var canvasSize by remember { mutableStateOf(Size.Zero) }
             val canvasMatrix = remember(canvasSize) { createCanvasMatrix(canvasSize) }
 
-            LaunchedEffect(canvasSize, editorSize) {
+            SideEffect(canvasSize, editorSize) {
                 if (canvasSize != Size.Zero && editorSize != Size.Zero) {
                     controllerImpl.defaultGraphicsLayerScale =
                         editorSize.minDimension / canvasSize.maxDimension
@@ -191,6 +197,7 @@ internal fun CatEditor(
             val pointMatrix = remember(canvasSize, canvasMatrix) {
                 if (canvasSize == Size.Zero) null else canvasMatrix.toInvert()
             }
+            val currentPointMatrix by rememberUpdatedState(pointMatrix)
             val rotationYAnim by animateFloatAsState(if (controllerImpl.isMirrorMode) 180f else 0f)
 
             val canvasModifier = Modifier
@@ -228,7 +235,7 @@ internal fun CatEditor(
                         detectTapGestures(
                             onDoubleTap = onDoubleTab,
                         ) {
-                            val invertMatrix = pointMatrix ?: return@detectTapGestures
+                            val invertMatrix = currentPointMatrix ?: return@detectTapGestures
                             var handler = false
                             for (i in CatParts.drawOrders.size - 1 downTo 0) {
                                 val pathDraw = CatParts.drawOrders[i]

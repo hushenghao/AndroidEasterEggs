@@ -8,6 +8,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,7 +40,7 @@ fun Wavy(
     waveSpeed: Dp = 0.dp,// still waves
 ) {
     val strokeWidthPx = with(LocalDensity.current) { strokeWidth.toPx() }
-    val stroke = Stroke(width = strokeWidthPx, cap = StrokeCap.Round)
+    val stroke = remember(strokeWidthPx) { Stroke(width = strokeWidthPx, cap = StrokeCap.Round) }
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxWidth()

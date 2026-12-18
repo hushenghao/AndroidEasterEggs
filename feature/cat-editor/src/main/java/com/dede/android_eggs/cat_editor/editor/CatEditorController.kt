@@ -5,11 +5,12 @@ import com.dede.android_eggs.cat_editor.util.Utilities
 
 import android.os.Bundle
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.SaverScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -186,15 +187,18 @@ internal interface CatEditorController {
 
 @Composable
 internal fun rememberCatEditorController(seed: Long = Utilities.randomSeed()): CatEditorController {
+    val appContext = LocalContext.current.applicationContext
     val controller = rememberSaveable(saver = CatEditorControllerImpl.SaverImpl) {
-        CatEditorControllerImpl(seed)
+        CatEditorControllerImpl(seed).apply {
+            isGridVisible = AppSettings.catEditorGridVisible.get(appContext)
+        }
     }
-    val context = LocalContext.current
-    LaunchedEffect(controller) {
-        controller.isGridVisible = AppSettings.catEditorGridVisible.get(context)
-    }
-    LaunchedEffect(controller.isGridVisible) {
-        AppSettings.catEditorGridVisible.set(context, controller.isGridVisible)
+    var lastSavedGridVisible by remember(controller) { mutableStateOf(controller.isGridVisible) }
+    SideEffect(controller.isGridVisible) {
+        if (lastSavedGridVisible != controller.isGridVisible) {
+            lastSavedGridVisible = controller.isGridVisible
+            AppSettings.catEditorGridVisible.set(appContext, controller.isGridVisible)
+        }
     }
     return controller
 }

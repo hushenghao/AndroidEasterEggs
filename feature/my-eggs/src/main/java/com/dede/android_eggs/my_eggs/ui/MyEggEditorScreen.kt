@@ -363,6 +363,7 @@ internal fun MyEggEditorScreen(
                     items(
                         items = MyEggPresetIcons.all,
                         key = { it.key },
+                        contentType = { "preset_icon" },
                     ) { preset ->
                         val selected = presetSource == preset.source && pickedUriString == null
                         Surface(
