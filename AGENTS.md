@@ -97,7 +97,7 @@ holds universal rules and a top-level map; domain-specific details live in the s
 
 ### Sources of Truth
 
-- **SDK / BuildTools / Java versions**: `build-logic/convention/src/main/kotlin/Versions.kt`
+- **SDK / Java versions**: `build-logic/convention/src/main/kotlin/Versions.kt`
 - **Dependencies & toolchain versions**: `gradle/libs.versions.toml`
 - **App ID, versionName, versionCode**: `app/build.gradle.kts`
 - **Registered Gradle modules**: `settings.gradle.kts` (visual graph in [BUILD.md](BUILD.md))

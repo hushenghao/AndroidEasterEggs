@@ -37,7 +37,7 @@ Auto-injected dependencies (do not re-declare per module):
 
 | File | Purpose |
 |------|---------|
-| `src/main/kotlin/Versions.kt` | `compileSdk`, `minSdk`, `targetSdk`, `buildTools`, Java version constants |
+| `src/main/kotlin/Versions.kt` | `compileSdk`, `minSdk`, `targetSdk`, Java version constants |
 | `src/main/kotlin/com/dede/android_eggs/plugins/AbsConfigurablePlugin.kt` | Base plugin class for all convention plugins |
 | `src/main/kotlin/com/dede/android_eggs/plugins/EasterEggsApp.kt` | App plugin: signing, build types, packaging, `AndroidNext` conditional |
 | `src/main/kotlin/com/dede/android_eggs/plugins/EasterEggsLibrary.kt` | Non-Compose library plugin |
@@ -61,9 +61,9 @@ Auto-injected dependencies (do not re-declare per module):
 | `eggs.baselineProfile.connected` | `false` | Runs `:baselineprofile` on the attached device instead of the managed device |
 | `org.gradle.parallel` | `true` | Parallel project execution |
 | `org.gradle.configuration-cache` | `true` | Configuration cache |
-| `android.nonTransitiveRClass` | `true` | Non-transitive R class generation |
-| `android.nonFinalResIds` | `true` | Non-final resource IDs (legacy eggs compatibility) |
-| `android.enableR8.fullMode` | `true` | R8 full mode for minified builds |
+| `org.gradle.configuration-cache.parallel` | `true` | Parallel configuration cache store/load |
+| `org.gradle.caching` | `true` | Build cache for task output reuse |
+| `org.gradle.tooling.parallel` | `true` | Parallel Tooling API model building (IDE sync) |
 | `kotlin.code.style` | `official` | Kotlin coding style |
 
 ## Lint Configuration
