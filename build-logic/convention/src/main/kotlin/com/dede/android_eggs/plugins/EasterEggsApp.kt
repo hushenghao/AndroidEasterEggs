@@ -2,7 +2,7 @@ package com.dede.android_eggs.plugins
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.dede.android_eggs.dls.android
-import com.dede.android_eggs.dls.keyprops
+import com.dede.android_eggs.dls.loadRootProperties
 import com.dede.android_eggs.tasks.CheckManifestPermissionsTask
 import com.dede.android_eggs.tasks.UpdateChangelogsTask
 import com.dede.android_eggs.tasks.UpdateModularizationGraphTask
@@ -16,15 +16,20 @@ class EasterEggsApp : AbsConfigurablePlugin(
 ) {
 
     override fun Project.onApply() {
+        // key.properties lives in the root project directory. Read it through the
+        // isolated root view so Isolated Projects never observes another project's
+        // mutable state.
+        val keyProperties = loadRootProperties("key.properties")
+
         android<ApplicationExtension> {
 
             signingConfigs {
-                if (keyprops.isEmpty) return@signingConfigs
+                if (keyProperties.isEmpty) return@signingConfigs
                 create("release") {
-                    keyAlias = keyprops.getProperty("keyAlias")
-                    keyPassword = keyprops.getProperty("keyPassword")
-                    storeFile = file(keyprops.getProperty("storeFile"))
-                    storePassword = keyprops.getProperty("storePassword")
+                    keyAlias = keyProperties.getProperty("keyAlias")
+                    keyPassword = keyProperties.getProperty("keyPassword")
+                    storeFile = file(keyProperties.getProperty("storeFile"))
+                    storePassword = keyProperties.getProperty("storePassword")
                     enableV3Signing = true
                     enableV4Signing = true
                 }
@@ -77,10 +82,24 @@ class EasterEggsApp : AbsConfigurablePlugin(
 
     private fun Project.registerTasks() {
         UpdateChangelogsTask.register(this)
-        UpdateModularizationGraphTask.register(rootProject)
+        // The modularization graph task reads every project's configurations and
+        // therefore cannot run with Isolated Projects enabled.
+        if (!isIsolatedProjectsEnabled()) {
+            UpdateModularizationGraphTask.register(rootProject)
+        }
         CheckManifestPermissionsTask.register(this)
     }
 
+    private fun Project.isIsolatedProjectsEnabled(): Boolean {
+        return listOf(
+            "org.gradle.isolated-projects",
+            "org.gradle.unsafe.isolated-projects",
+        ).any { property ->
+            val value = providers.systemProperty(property).orNull
+                ?: providers.gradleProperty(property).orNull
+            value?.toBoolean() == true
+        }
+    }
 
     companion object {
         private const val KEY_ENABLE_ANDROID_NEXT = "eggs.androidNext.enable"

@@ -4,7 +4,7 @@ import com.android.build.api.variant.Variant
 import com.dede.android_eggs.dls.EGG_TASK_GROUP
 import com.dede.android_eggs.dls.androidAppComponent
 import com.dede.android_eggs.dls.getBoolean
-import com.dede.android_eggs.dls.loadProperties
+import com.dede.android_eggs.dls.loadRootProperties
 import org.gradle.api.Project
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
@@ -35,8 +35,7 @@ abstract class UpdateChangelogsTask : Exec() {
                     group = EGG_TASK_GROUP
                 }
 
-                val enableDepends = rootProject.loadProperties("local.properties")
-                    .getBoolean(PROPERTY_KEY)
+                val enableDepends = loadRootProperties("local.properties").getBoolean(PROPERTY_KEY)
 
                 if (enableDepends) {
                     val variantNameSet = HashSet<String>()

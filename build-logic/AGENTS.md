@@ -44,9 +44,9 @@ Auto-injected dependencies (do not re-declare per module):
 | `src/main/kotlin/com/dede/android_eggs/plugins/EasterEggsComposeLibrary.kt` | Compose library plugin |
 | `src/main/kotlin/com/dede/android_eggs/plugins/EasterEggsBasicLibrary.kt` | Basic library plugin |
 | `src/main/kotlin/com/dede/android_eggs/plugins/EasterEggsBenchmark.kt` | Standalone test-module plugin for `:baselineprofile` |
-| `src/main/kotlin/com/dede/android_eggs/dls/Dls.kt` | DSL extensions: `keyprops`, `libs`, `marketImplementation()`, `android<>` accessor |
+| `src/main/kotlin/com/dede/android_eggs/dls/Dls.kt` | DSL extensions: `loadProperties()`, `libs`, `marketImplementation()`, `android<>` accessor |
 | `src/main/kotlin/com/dede/android_eggs/tasks/UpdateChangelogsTask.kt` | Runs `script/changelogs/changelogs.py` (`updateChangelogs` task) |
-| `src/main/kotlin/com/dede/android_eggs/tasks/UpdateModularizationGraphTask.kt` | Generates Mermaid modularization graph in `BUILD.md` (`updateModularizationGraph` task) |
+| `src/main/kotlin/com/dede/android_eggs/tasks/UpdateModularizationGraphTask.kt` | Generates Mermaid modularization graph in `BUILD.md` (`updateModularizationGraph` task; requires `-Dorg.gradle.isolated-projects=false`) |
 
 ## Build System & Gradle Properties
 
@@ -64,6 +64,7 @@ Auto-injected dependencies (do not re-declare per module):
 | `org.gradle.configuration-cache.parallel` | `true` | Parallel configuration cache store/load |
 | `org.gradle.caching` | `true` | Build cache for task output reuse |
 | `org.gradle.tooling.parallel` | `true` | Parallel Tooling API model building (IDE sync) |
+| `org.gradle.isolated-projects` | `true` | Gradle Isolated Projects (parallel/incremental project configuration) |
 | `kotlin.code.style` | `official` | Kotlin coding style |
 
 ## Lint Configuration

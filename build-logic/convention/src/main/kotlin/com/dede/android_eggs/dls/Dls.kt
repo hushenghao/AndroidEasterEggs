@@ -1,4 +1,4 @@
-@file:Suppress("SpellCheckingInspection", "ObjectPropertyName")
+@file:Suppress("SpellCheckingInspection", "ObjectPropertyName", "UnstableApiUsage")
 
 package com.dede.android_eggs.dls
 
@@ -14,28 +14,19 @@ import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.kotlin.dsl.getByName
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.io.readProperties
+import java.io.File
 import java.util.Properties
 
-private lateinit var _keyprops: Properties
+fun Project.loadRootProperties(path: String): Properties {
+    return loadProperties(isolated.rootProject.projectDirectory.file(path).asFile)
+}
 
-val Project.keyprops: Properties
-    get() {
-        if (!::_keyprops.isInitialized) {
-            _keyprops = rootProject.loadProperties("key.properties")
-            val stortFilePath = _keyprops.getProperty("storeFile")
-            println("Key store file path: $stortFilePath")
-        }
-        return _keyprops
-    }
-
-fun Project.loadProperties(path: String): Properties {
-    return with(file(path)) {
-        if (exists()) toPath().readProperties() else Properties()
-    }
+fun loadProperties(file: File): Properties {
+    return if (file.exists()) file.toPath().readProperties() else Properties()
 }
 
 fun Properties.getBoolean(key: String, defaultValue: Boolean = false): Boolean {
-    return getProperty(key)?.toBoolean() ?: defaultValue
+    return getProperty(key)?.toBooleanStrictOrNull() ?: defaultValue
 }
 
 val Project.libs: VersionCatalog
