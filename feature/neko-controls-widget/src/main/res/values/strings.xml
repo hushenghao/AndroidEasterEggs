@@ -16,6 +16,7 @@
     <string name="neko_widget_food_full">Full</string>
     <string name="neko_widget_food_mid">Half full</string>
     <string name="neko_widget_food_empty">Empty</string>
+    <string name="neko_widget_food_hint">Tap to refill</string>
 
     <string name="neko_widget_toy_title">Toy</string>
     <string name="neko_widget_toy_chaotic">Chaotic</string>

@@ -142,7 +142,7 @@
                         android:layout_marginTop="2dp"
                         android:textColor="@color/neko_widget_subtitle_color"
                         android:textSize="11sp"
-                        tools:text="@string/r_control_food_subtitle" />
+                        tools:text="@string/neko_widget_food_hint" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
