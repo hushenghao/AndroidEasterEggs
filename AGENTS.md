@@ -116,6 +116,7 @@ Prefer the smallest module-specific command that covers your change:
 ./gradlew :core:local-provider:compileDebugKotlin
 ./gradlew :feature:analog-clock-widget:compileDebugKotlin
 ./gradlew :eggs:Baklava:compileDebugKotlin
+./gradlew testDebugUnitTest        # all library modules; modules without tests pass
 ./gradlew :core:system-colors:testDebugUnitTest
 ./gradlew :app:compileFossProductDebugKotlin
 ./gradlew :app:assembleFossProductRelease

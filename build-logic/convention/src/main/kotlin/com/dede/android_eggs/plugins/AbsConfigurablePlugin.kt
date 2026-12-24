@@ -10,7 +10,9 @@ import com.dede.android_eggs.dls.library
 import com.dede.android_eggs.dls.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidExtension
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 
@@ -54,6 +56,13 @@ abstract class AbsConfigurablePlugin(
             setupToolchains(configurable)
 
             configureAndroid(configurable)
+
+            // Gradle 9 fails a test task that discovers no tests. Compose modules always
+            // get resource-enabled unit test components, so even modules without tests
+            // have candidate classes and would fail here.
+            tasks.withType<Test>().configureEach {
+                failOnNoDiscoveredTests.set(false)
+            }
 
             addDependencies(configurable)
 

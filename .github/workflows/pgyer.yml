@@ -1,18 +1,21 @@
-name: Build Pgyer apk
+name: Unit Tests & Pgyer Build
 
 on:
   push:
+    branches: [ main ]
     paths:
       - 'app/**'
-      - 'eggs/**'
       - 'basic/**'
-      - 'feature/**'
       - 'core/**'
+      - 'eggs/**'
+      - 'feature/**'
       - 'jvm-basic/**'
       - 'build-logic/**'
       - 'gradle/**'
       - '*.kts'
       - 'gradle.properties'
+      - '.github/workflows/pgyer.yml'
+  pull_request:
     branches: [ main ]
   workflow_dispatch:
 
@@ -24,8 +27,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  unit-tests:
+    name: Unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6.3.0
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      # Gradle's task-name selection covers every module exposing these tasks; the
+      # convention plugin lets modules without tests pass instead of failing.
+      - name: Run unit tests
+        run: |
+          chmod +x ./gradlew
+          ./gradlew testDebugUnitTest testFossBetaDebugUnitTest \
+            testFossProductDebugUnitTest testMarketProductDebugUnitTest \
+            --no-daemon --stacktrace
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-reports
+          path: '**/build/reports/tests/'
+          if-no-files-found: ignore
+
+  pgyer:
+    name: Build Pgyer apk
+    needs: unit-tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository

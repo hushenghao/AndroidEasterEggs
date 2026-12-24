@@ -17,3 +17,4 @@ key.properties
 fastlane/report.xml
 /.scratch
 /tmp
+.agent-handoff/
