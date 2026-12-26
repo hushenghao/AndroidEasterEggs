@@ -104,7 +104,7 @@ blurhash = "com.vanniktech:blurhash:0.3.0"
 desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar-jdk-libs" }
 squircle-shape = "com.stoyanvuchev:squircle-shape:5.5.0"
 haze-blur = { module = "dev.chrisbanes.haze:haze-blur-materials", version.ref = "haze-blur" }
-squareup-okio = { module = "com.squareup.okio:okio", version = "3.18.2" }
+squareup-okio = { module = "com.squareup.okio:okio", version = "3.19.0" }
 squareup-leakcanary = "com.squareup.leakcanary:leakcanary-android-startup:2.14"
 nanohttpd = "org.nanohttpd:nanohttpd:2.3.1"
 
