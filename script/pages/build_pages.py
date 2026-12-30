@@ -8,7 +8,7 @@ copies the published pages into pages-docs/ with site-specific adjustments:
 - The Home pages keep the centered badge block (<div align="center">...</div>);
   its Markdown badges are converted to HTML because Python-Markdown passes a
   raw HTML block through untouched.
-- GitHub-hosted images (repo files and GitHub user attachments) are copied
+- Images (repo files and wiki media files) are copied
   into pages-docs/assets/ and rewritten to local links, so the Pages site
   serves them same-origin instead of redirecting through github.com.
 - Absolute GitHub wiki URLs are rewritten to relative .md links so MkDocs
@@ -82,15 +82,14 @@ BADGE_IMAGE = re.compile(
     r"!\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)"
 )
 
-# GitHub-hosted images referenced by the wiki pages. Repo files are copied
-# from the working tree; the user attachments (GitHub's assets/<id>/<uuid>
-# links, which are not part of the checkout) are vendored under
-# assets/image/wiki/ and mapped here.
+# Images referenced by the wiki pages. Repo files are copied from the
+# working tree; wiki-only files under media/ are copied from the wiki
+# submodule (same markup renders on GitHub wiki and on the Pages site).
 GITHUB_IMAGE_URL = re.compile(
-    r"https://github\.com/hushenghao/AndroidEasterEggs/assets/\d+/[0-9a-fA-F-]+"
-    r"""|https://github\.com/hushenghao/AndroidEasterEggs/(?:blob|raw)/main/[^\s)"'<>?]+(?:\?raw=true)?"""
+    r"""https://github\.com/hushenghao/AndroidEasterEggs/(?:blob|raw)/main/[^\s)"'<>?]+(?:\?raw=true)?"""
     r"""|https://raw\.githubusercontent\.com/hushenghao/AndroidEasterEggs/main/[^\s)"'<>?]+"""
 )
+WIKI_MEDIA_URL = re.compile(r"""(?<![\w./-])(?:\./)?media/[^\s)"'<>]+""")
 HTML_IMAGE_TAG = re.compile(r"<(?:img|source)\b[^>]*>")
 
 REPO_URL_PREFIXES = (
@@ -98,14 +97,6 @@ REPO_URL_PREFIXES = (
     "https://github.com/hushenghao/AndroidEasterEggs/raw/main/",
     "https://raw.githubusercontent.com/hushenghao/AndroidEasterEggs/main/",
 )
-
-WIKI_ATTACHMENTS = {
-    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/7c7ef5e2-621c-4c2b-9938-c8c6ec6a7ff6": "assets/image/wiki/sponsor-alipay.jpg",
-    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/38fb7176-b876-44c0-9557-e88feb0a2c80": "assets/image/wiki/sponsor-wxpay.jpg",
-    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/63507fd8-7aec-47c5-bfa2-01eecdd6f270": "assets/image/wiki/uninstall-steps.png",
-    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/2d1c8c1a-d22a-49c4-91f1-25ff20b2ae86": "assets/image/wiki/uninstall-failed.jpg",
-    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/44f909e6-6fa0-4750-9b83-ffa7d904a4af": "assets/image/wiki/cat-share.png",
-}
 
 COPIED_ASSETS: set[str] = set()
 
@@ -490,10 +481,25 @@ def render_badges(text: str) -> str:
                 f'src="{escape(img.group(2))}" />'
             )
 
-        body = BADGE_LINK.sub(image_link, match.group(1))
-        body = BADGE_IMAGE.sub(image, body)
-        body = body.replace("</br>", "<br>")
-        return f'<div align="center">{body}</div>'
+        body = match.group(1)
+        badge_starts = [
+            found.start()
+            for found in (BADGE_LINK.search(body), BADGE_IMAGE.search(body))
+            if found is not None
+        ]
+        if not badge_starts:
+            return f'<div align="center">{body}</div>'
+
+        # GitHub turns the raw HTML above the first Markdown badge into its
+        # own line, then renders the remaining badges as one inline paragraph
+        # that wraps naturally. Mirror that instead of forcing <br> breaks
+        # (the wiki source has an invalid </br> after the install badge).
+        start = min(badge_starts)
+        header = body[:start].strip()
+        badges = body[start:].replace("</br>", "")
+        badges = BADGE_LINK.sub(image_link, badges)
+        badges = BADGE_IMAGE.sub(image, badges)
+        return f'<div align="center">\n{header}\n<p>{badges}</p>\n</div>'
 
     return BADGE_BLOCK.sub(convert_block, text, count=1)
 
@@ -505,11 +511,9 @@ def docs_asset_path(repo_relative_path: str) -> str:
     return posixpath.join("assets/images", repo_relative_path)
 
 
-def copy_repo_asset(repo_relative_path: str) -> str:
-    source = REPO_ROOT / repo_relative_path
+def copy_asset(source: Path, docs_relative_path: str) -> str:
     if not source.is_file():
-        sys.exit(f"missing repo asset referenced by the wiki: {repo_relative_path}")
-    docs_relative_path = docs_asset_path(repo_relative_path)
+        sys.exit(f"missing asset referenced by the wiki: {source}")
     if docs_relative_path not in COPIED_ASSETS:
         destination = DOCS_DIR / docs_relative_path
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -518,11 +522,25 @@ def copy_repo_asset(repo_relative_path: str) -> str:
     return docs_relative_path
 
 
+def copy_repo_asset(repo_relative_path: str) -> str:
+    return copy_asset(
+        REPO_ROOT / repo_relative_path, docs_asset_path(repo_relative_path)
+    )
+
+
+def copy_wiki_asset(wiki_relative_path: str) -> str:
+    docs_relative_path = posixpath.join(
+        "assets/wiki-media", wiki_relative_path[len("media/"):]
+    )
+    return copy_asset(WIKI_DIR / wiki_relative_path, docs_relative_path)
+
+
 def local_asset_for_url(url: str) -> Optional[str]:
-    """Return the docs-relative local copy for a GitHub image URL."""
-    vendored = WIKI_ATTACHMENTS.get(url)
-    if vendored is not None:
-        return copy_repo_asset(vendored)
+    """Return the docs-relative local copy for a wiki image URL."""
+    if url.startswith("./"):
+        url = url[2:]
+    if url.startswith("media/"):
+        return copy_wiki_asset(url)
     for prefix in REPO_URL_PREFIXES:
         if url.startswith(prefix):
             repo_relative_path = url[len(prefix):].split("?", 1)[0]
@@ -544,7 +562,7 @@ def output_relative_url(target_file: str, docs_relative_path: str) -> str:
 
 
 def localize_images(text: str, target_file: str) -> str:
-    """Rewrite GitHub-hosted images to local copies under pages-docs/assets.
+    """Rewrite external and wiki-relative images to local pages-docs assets.
 
     Markdown images are resolved by MkDocs relative to the source page, so
     they get source-relative URLs. Raw HTML <img>/<source> tags are passed
@@ -559,7 +577,8 @@ def localize_images(text: str, target_file: str) -> str:
                 return match.group(0)
             return relative_url(target_file, docs_relative_path)
 
-        return GITHUB_IMAGE_URL.sub(replace, chunk)
+        chunk = GITHUB_IMAGE_URL.sub(replace, chunk)
+        return WIKI_MEDIA_URL.sub(replace, chunk)
 
     text = HTML_IMAGE_TAG.sub(
         lambda match: replace_urls(match.group(0), output_relative_url), text

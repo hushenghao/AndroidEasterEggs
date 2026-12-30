@@ -23,11 +23,11 @@ site.
   raw HTML block through untouched.
 - Repo-hosted images (GitHub `blob/main/...?raw=true` and
   `raw.githubusercontent.com/.../main/...` links) are copied from the working
-  tree into `pages-docs/assets/` and rewritten to local links. GitHub user
-  attachments (`github.com/.../assets/<id>/<uuid>`) are vendored under
-  `assets/image/wiki/` and mapped in `WIKI_ATTACHMENTS` in `build_pages.py`;
-  add the mapping when the wiki introduces a new attachment. The deployed Pages
-  site is then same-origin and no longer follows GitHub's 302 redirects.
+  tree into `pages-docs/assets/` and rewritten to local links. Wiki-only images
+  live in the wiki submodule's `media/` directory and are referenced as
+  `./media/...`; `build_pages.py` copies them into
+  `pages-docs/assets/wiki-media/`. The deployed Pages site is then same-origin
+  and no longer follows GitHub's 302 redirects.
 - The theme logo/favicon (`assets/image/ic_launcher_round.png`) is copied into
   `pages-docs/` by `build_pages.py` and referenced by a docs-relative path in
   `mkdocs.yml`.
