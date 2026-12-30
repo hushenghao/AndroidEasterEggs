@@ -18,8 +18,19 @@ site.
 ## Conversion rules
 
 - English pages at the root, zh-CN pages under `zh/`.
-- The Home pages drop the centered badge block (`<div align="center">...</div>`);
-  everything else (feature graphic, screenshots, star history) is kept.
+- The Home pages keep the centered badge block (`<div align="center">...</div>`).
+  Its Markdown badges are converted to raw HTML because Python-Markdown passes a
+  raw HTML block through untouched.
+- Repo-hosted images (GitHub `blob/main/...?raw=true` and
+  `raw.githubusercontent.com/.../main/...` links) are copied from the working
+  tree into `pages-docs/assets/` and rewritten to local links. GitHub user
+  attachments (`github.com/.../assets/<id>/<uuid>`) are vendored under
+  `assets/image/wiki/` and mapped in `WIKI_ATTACHMENTS` in `build_pages.py`;
+  add the mapping when the wiki introduces a new attachment. The deployed Pages
+  site is then same-origin and no longer follows GitHub's 302 redirects.
+- The theme logo/favicon (`assets/image/ic_launcher_round.png`) is copied into
+  `pages-docs/` by `build_pages.py` and referenced by a docs-relative path in
+  `mkdocs.yml`.
 - Absolute `github.com/.../wiki/<Page>` URLs are rewritten to site-relative links.
   Pages that are not published here (the retired `隐私协议.md` placeholder, `_Sidebar.md`)
   keep their GitHub URL, so links to them still reach the wiki.
@@ -31,8 +42,9 @@ site.
 
 The version tables embed one logo per Android release from
 `assets/image/android-versions/`. The wiki pages use absolute
-`raw.githubusercontent.com` URLs, so the same markup renders on GitHub wiki and on the
-MkDocs site.
+`raw.githubusercontent.com` URLs, so the same markup renders on GitHub wiki;
+`build_pages.py` copies the referenced files into the Pages site and rewrites
+the URLs to local links.
 
 Android drawables cannot be referenced directly from Markdown: browsers only render
 SVG, not VectorDrawable XML (`<vector android:pathData=...>`). Regenerate the exported

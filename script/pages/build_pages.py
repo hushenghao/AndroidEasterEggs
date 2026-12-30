@@ -5,7 +5,12 @@ The wiki submodule stays read-only and keeps serving GitHub wiki. This script
 copies the published pages into pages-docs/ with site-specific adjustments:
 
 - English pages at the root, zh-CN pages under zh/.
-- The Home pages lose the centered badge block (<div align="center">...</div>).
+- The Home pages keep the centered badge block (<div align="center">...</div>);
+  its Markdown badges are converted to HTML because Python-Markdown passes a
+  raw HTML block through untouched.
+- GitHub-hosted images (repo files and GitHub user attachments) are copied
+  into pages-docs/assets/ and rewritten to local links, so the Pages site
+  serves them same-origin instead of redirecting through github.com.
 - Absolute GitHub wiki URLs are rewritten to relative .md links so MkDocs
   resolves them against use_directory_urls. Wiki pages that are not published
   here (e.g. the retired 隐私协议 placeholder) keep their GitHub URL.
@@ -16,7 +21,9 @@ import posixpath
 import re
 import shutil
 import sys
+from html import escape
 from pathlib import Path
+from typing import Optional
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WIKI_DIR = REPO_ROOT / "wiki"
@@ -64,7 +71,43 @@ def build_language_maps():
 
 SOURCES, PAGE_TARGETS = build_language_maps()
 
-BADGE_BLOCK = re.compile(r'<div align="center">.*?</div>\s*', re.DOTALL)
+BADGE_BLOCK = re.compile(r'<div align="center">(.*?)</div>', re.DOTALL)
+# URLs may contain balanced parentheses (e.g. the Crowdin badge query has
+# local-name()), so they cannot be matched with a plain negated ")" class.
+BADGE_LINK = re.compile(
+    r"\[!\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)\]"
+    r"\(((?:[^()\s]|\([^()\s]*\))+)\)"
+)
+BADGE_IMAGE = re.compile(
+    r"!\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)"
+)
+
+# GitHub-hosted images referenced by the wiki pages. Repo files are copied
+# from the working tree; the user attachments (GitHub's assets/<id>/<uuid>
+# links, which are not part of the checkout) are vendored under
+# assets/image/wiki/ and mapped here.
+GITHUB_IMAGE_URL = re.compile(
+    r"https://github\.com/hushenghao/AndroidEasterEggs/assets/\d+/[0-9a-fA-F-]+"
+    r"""|https://github\.com/hushenghao/AndroidEasterEggs/(?:blob|raw)/main/[^\s)"'<>?]+(?:\?raw=true)?"""
+    r"""|https://raw\.githubusercontent\.com/hushenghao/AndroidEasterEggs/main/[^\s)"'<>?]+"""
+)
+HTML_IMAGE_TAG = re.compile(r"<(?:img|source)\b[^>]*>")
+
+REPO_URL_PREFIXES = (
+    "https://github.com/hushenghao/AndroidEasterEggs/blob/main/",
+    "https://github.com/hushenghao/AndroidEasterEggs/raw/main/",
+    "https://raw.githubusercontent.com/hushenghao/AndroidEasterEggs/main/",
+)
+
+WIKI_ATTACHMENTS = {
+    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/7c7ef5e2-621c-4c2b-9938-c8c6ec6a7ff6": "assets/image/wiki/sponsor-alipay.jpg",
+    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/38fb7176-b876-44c0-9557-e88feb0a2c80": "assets/image/wiki/sponsor-wxpay.jpg",
+    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/63507fd8-7aec-47c5-bfa2-01eecdd6f270": "assets/image/wiki/uninstall-steps.png",
+    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/2d1c8c1a-d22a-49c4-91f1-25ff20b2ae86": "assets/image/wiki/uninstall-failed.jpg",
+    "https://github.com/hushenghao/AndroidEasterEggs/assets/28776451/44f909e6-6fa0-4750-9b83-ffa7d904a4af": "assets/image/wiki/cat-share.png",
+}
+
+COPIED_ASSETS: set[str] = set()
 
 # Material renders the theme toggle before the language switcher; flex order
 # swaps them visually (search first, then language, then theme, then repo).
@@ -423,8 +466,105 @@ if (document.readyState === "loading") {
 """
 
 
-def strip_badges(text: str) -> str:
-    return BADGE_BLOCK.sub("", text, count=1)
+def render_badges(text: str) -> str:
+    """Turn the Home badge block's Markdown badges into raw HTML.
+
+    Python-Markdown passes a raw HTML block through untouched, so Markdown
+    image syntax inside <div align="center"> would be printed literally;
+    GitHub's renderer handles it. Emitting HTML keeps both sites identical
+    without enabling Markdown-in-HTML for the whole site.
+    """
+
+    def convert_block(match: re.Match) -> str:
+        def image_link(link: re.Match) -> str:
+            alt, src, href = link.group(1), link.group(2), link.group(3)
+            return (
+                f'<a href="{escape(href)}">'
+                f'<img alt="{escape(alt)}" src="{escape(src)}" />'
+                "</a>"
+            )
+
+        def image(img: re.Match) -> str:
+            return (
+                f'<img alt="{escape(img.group(1))}" '
+                f'src="{escape(img.group(2))}" />'
+            )
+
+        body = BADGE_LINK.sub(image_link, match.group(1))
+        body = BADGE_IMAGE.sub(image, body)
+        body = body.replace("</br>", "<br>")
+        return f'<div align="center">{body}</div>'
+
+    return BADGE_BLOCK.sub(convert_block, text, count=1)
+
+
+def docs_asset_path(repo_relative_path: str) -> str:
+    """Map a repository asset path to its path inside pages-docs."""
+    if repo_relative_path.startswith("assets/"):
+        return repo_relative_path
+    return posixpath.join("assets/images", repo_relative_path)
+
+
+def copy_repo_asset(repo_relative_path: str) -> str:
+    source = REPO_ROOT / repo_relative_path
+    if not source.is_file():
+        sys.exit(f"missing repo asset referenced by the wiki: {repo_relative_path}")
+    docs_relative_path = docs_asset_path(repo_relative_path)
+    if docs_relative_path not in COPIED_ASSETS:
+        destination = DOCS_DIR / docs_relative_path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+        COPIED_ASSETS.add(docs_relative_path)
+    return docs_relative_path
+
+
+def local_asset_for_url(url: str) -> Optional[str]:
+    """Return the docs-relative local copy for a GitHub image URL."""
+    vendored = WIKI_ATTACHMENTS.get(url)
+    if vendored is not None:
+        return copy_repo_asset(vendored)
+    for prefix in REPO_URL_PREFIXES:
+        if url.startswith(prefix):
+            repo_relative_path = url[len(prefix):].split("?", 1)[0]
+            return copy_repo_asset(repo_relative_path)
+    return None
+
+
+def source_relative_url(target_file: str, docs_relative_path: str) -> str:
+    source_dir = posixpath.dirname(target_file) or "."
+    return posixpath.relpath(docs_relative_path, source_dir)
+
+
+def output_relative_url(target_file: str, docs_relative_path: str) -> str:
+    source_dir = posixpath.dirname(target_file)
+    depth = len([part for part in source_dir.split("/") if part])
+    if posixpath.basename(target_file) != "index.md":
+        depth += 1
+    return posixpath.join(*([".."] * depth + [docs_relative_path]))
+
+
+def localize_images(text: str, target_file: str) -> str:
+    """Rewrite GitHub-hosted images to local copies under pages-docs/assets.
+
+    Markdown images are resolved by MkDocs relative to the source page, so
+    they get source-relative URLs. Raw HTML <img>/<source> tags are passed
+    through untouched by MkDocs, so they get URLs relative to the rendered
+    page directory instead.
+    """
+
+    def replace_urls(chunk: str, relative_url) -> str:
+        def replace(match: re.Match) -> str:
+            docs_relative_path = local_asset_for_url(match.group(0))
+            if docs_relative_path is None:
+                return match.group(0)
+            return relative_url(target_file, docs_relative_path)
+
+        return GITHUB_IMAGE_URL.sub(replace, chunk)
+
+    text = HTML_IMAGE_TAG.sub(
+        lambda match: replace_urls(match.group(0), output_relative_url), text
+    )
+    return replace_urls(text, source_relative_url)
 
 
 def rewrite_links(text: str, source_dir: str) -> str:
@@ -450,16 +590,21 @@ def main() -> None:
         target_path = DOCS_DIR / target
         target_path.parent.mkdir(parents=True, exist_ok=True)
         text = source_path.read_text(encoding="utf-8")
-        if target_path.name == "index.md":
-            text = strip_badges(text)
+        text = render_badges(text)
         text = rewrite_links(text, posixpath.dirname(target))
+        text = localize_images(text, target)
         target_path.write_text(text, encoding="utf-8")
         print(f"  {source} -> {target}")
     assets_dir = DOCS_DIR / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     (assets_dir / "site.css").write_text(SITE_CSS, encoding="utf-8")
     (assets_dir / "site.js").write_text(build_site_js(), encoding="utf-8")
-    print("  <site css/js> -> assets/site.css, assets/site.js")
+    # Logo/favicon referenced by mkdocs.yml; copied so the theme stays same-origin.
+    copy_repo_asset("assets/image/ic_launcher_round.png")
+    print(
+        "  <site css/js/logo> -> assets/site.css, "
+        "assets/site.js, assets/image/ic_launcher_round.png"
+    )
 
 
 if __name__ == "__main__":
