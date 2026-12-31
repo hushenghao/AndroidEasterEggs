@@ -133,4 +133,5 @@ Prefer the smallest module-specific command that covers your change:
 | `:eggs:*` | Android version Easter eggs, resource prefixes, AOSP sync workflow | [eggs/AGENTS.md](eggs/AGENTS.md), [sync-android-egg](.agents/skills/sync-android-egg/SKILL.md) |
 | `build-logic/` | Convention plugins, Gradle properties, lint baselines, dependency rules | [build-logic/AGENTS.md](build-logic/AGENTS.md) |
 | `:baselineprofile` | Baseline/Startup Profiles, macrobenchmarks, `SmokeTest` | [baselineprofile/README.md](baselineprofile/README.md) |
+| `DESIGN.md` | Visual tokens, theming, typography, shapes, spacing, and UI conventions | [DESIGN.md](DESIGN.md) |
 | `script/`, `assets/`, `wiki/` | Build/asset scripts, GitHub Pages, Crowdin & Fastlane changelogs | [script/README.md](script/README.md), [script/changelogs/README.md](script/changelogs/README.md) |
