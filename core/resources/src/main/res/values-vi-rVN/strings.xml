@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Mèo ngẫu nhiên</string>
     <string name="cat_editor_action_save">Lưu vào thư viện</string>
     <string name="cat_editor_action_copy_seed">Sao chép hạt</string>
+    <string name="cat_editor_action_copy_share_link">Sao chép liên kết chia sẻ</string>
     <string name="cat_editor_action_export_svg">Xuất SVG</string>
     <string name="cat_editor_action_print">In</string>
     <string name="cat_editor_action_grid">Lưới</string>
     <string name="cat_editor_action_mirror">Lật ngang</string>
     <string name="cat_editor_action_reset_view">Đặt lại chế độ xem</string>
+    <string name="cat_editor_community">Cộng đồng mèo</string>
     <string name="cat_gallery">Bộ sưu tập mèo</string>
     <string name="cat_gallery_search_hint">Tìm theo tên hoặc seed…</string>
     <string name="cat_gallery_filter_all">Tất cả</string>

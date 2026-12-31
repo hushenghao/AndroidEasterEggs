@@ -2,4 +2,5 @@
 <resources>
     <string name="default_cat_name" translatable="false">Cat #%d</string>
     <string name="label_cat_seed" translatable="false">#%d</string>
+    <string name="url_cat_community" translatable="false">https://github.com/hushenghao/AndroidEasterEggs/discussions</string>
 </resources>

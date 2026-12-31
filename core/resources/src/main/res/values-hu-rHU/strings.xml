@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Véletlenszerű macska</string>
     <string name="cat_editor_action_save">Mentés a galériába</string>
     <string name="cat_editor_action_copy_seed">Seed másolása</string>
+    <string name="cat_editor_action_copy_share_link">Megosztási hivatkozás másolása</string>
     <string name="cat_editor_action_export_svg">SVG exportálása</string>
     <string name="cat_editor_action_print">Nyomtatás</string>
     <string name="cat_editor_action_grid">Rács</string>
     <string name="cat_editor_action_mirror">Vízszintes tükrözés</string>
     <string name="cat_editor_action_reset_view">Nézet visszaállítása</string>
+    <string name="cat_editor_community">Macska közösség</string>
     <string name="cat_gallery">Macskagaléria</string>
     <string name="cat_gallery_search_hint">Keresés név vagy seed alapján…</string>
     <string name="cat_gallery_filter_all">Mind</string>

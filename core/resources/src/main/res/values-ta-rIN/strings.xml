@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">சீரற்ற பூனை</string>
     <string name="cat_editor_action_save">கேலரியில் சேமி</string>
     <string name="cat_editor_action_copy_seed">விதையை நகலெடு</string>
+    <string name="cat_editor_action_copy_share_link">பகிர்வு இணைப்பை நகலெடு</string>
     <string name="cat_editor_action_export_svg">SVG ஏற்றுமதி</string>
     <string name="cat_editor_action_print">அச்சிடு</string>
     <string name="cat_editor_action_grid">கட்டம்</string>
     <string name="cat_editor_action_mirror">கிடைமட்டமாகத் திருப்பு</string>
     <string name="cat_editor_action_reset_view">பார்வையை மீட்டமை</string>
+    <string name="cat_editor_community">பூனை சமூகம்</string>
     <string name="cat_gallery">பூனை காட்சியகம்</string>
     <string name="cat_gallery_search_hint">பெயர் அல்லது seed மூலம் தேடு…</string>
     <string name="cat_gallery_filter_all">அனைத்தும்</string>

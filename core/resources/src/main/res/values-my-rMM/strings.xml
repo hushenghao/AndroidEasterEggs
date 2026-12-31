@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">ကျပန်းကြောင်</string>
     <string name="cat_editor_action_save">ပြခန်းတွင် သိမ်းဆည်း</string>
     <string name="cat_editor_action_copy_seed">seed ကူးယူ</string>
+    <string name="cat_editor_action_copy_share_link">မျှဝေလင့်ခ်ကို ကူးယူမည်</string>
     <string name="cat_editor_action_export_svg">SVG ထုတ်ယူ</string>
     <string name="cat_editor_action_print">ပရင့်ထုတ်</string>
     <string name="cat_editor_action_grid">ဂရစ်</string>
     <string name="cat_editor_action_mirror">အလျားလိုက် လှန်</string>
     <string name="cat_editor_action_reset_view">မြင်ကွင်း ပြန်လည်သတ်မှတ်</string>
+    <string name="cat_editor_community">ကြောင်အသိုင်းအဝိုင်း</string>
     <string name="cat_gallery">ကြောင်ပြခန်း</string>
     <string name="cat_gallery_search_hint">အမည် သို့မဟုတ် seed ဖြင့် ရှာရန်…</string>
     <string name="cat_gallery_filter_all">အားလုံး</string>

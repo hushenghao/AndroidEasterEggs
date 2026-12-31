@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Випадковий кіт</string>
     <string name="cat_editor_action_save">Зберегти в галерею</string>
     <string name="cat_editor_action_copy_seed">Копіювати насіння</string>
+    <string name="cat_editor_action_copy_share_link">Копіювати посилання</string>
     <string name="cat_editor_action_export_svg">Експорт SVG</string>
     <string name="cat_editor_action_print">Друк</string>
     <string name="cat_editor_action_grid">Сітка</string>
     <string name="cat_editor_action_mirror">Віддзеркалити горизонтально</string>
     <string name="cat_editor_action_reset_view">Скинути вигляд</string>
+    <string name="cat_editor_community">Спільнота котів</string>
     <string name="cat_gallery">Галерея котів</string>
     <string name="cat_gallery_search_hint">Пошук за іменем або seed…</string>
     <string name="cat_gallery_filter_all">Усі</string>

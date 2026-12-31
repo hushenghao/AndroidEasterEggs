@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">ສຸ່ມແມວ</string>
     <string name="cat_editor_action_save">ບັນທຶກໄປຍັງຄັງຮູບ</string>
     <string name="cat_editor_action_copy_seed">ສຳເນົາ seed</string>
+    <string name="cat_editor_action_copy_share_link">ສຳເນົາລິ້ງແບ່ງປັນ</string>
     <string name="cat_editor_action_export_svg">ສົ່ງອອກ SVG</string>
     <string name="cat_editor_action_print">ພິມ</string>
     <string name="cat_editor_action_grid">ຕາຂ່າຍ</string>
     <string name="cat_editor_action_mirror">ພິກຕາມແນວນອນ</string>
     <string name="cat_editor_action_reset_view">ຣີເຊັດມຸມມອງ</string>
+    <string name="cat_editor_community">ຊຸມຊົນແມວ</string>
     <string name="cat_gallery">ຄັງຮູບແມວ</string>
     <string name="cat_gallery_search_hint">ຄົ້ນຫາຕາມຊື່ ຫຼື seed…</string>
     <string name="cat_gallery_filter_all">ທັງໝົດ</string>

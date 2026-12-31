@@ -103,7 +103,14 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
     private class UriHandler : EggHandler {
 
         private fun filterUri(uri: Uri?): Boolean {
-            return uri != null && uri.scheme == SCHEME && uri.host == HOST
+            if (uri == null) {
+                return false
+            }
+            val isEggScheme = uri.scheme == SCHEME && uri.host == HOST
+            val isWebCatLink = uri.scheme == WEB_SCHEME &&
+                uri.host == WEB_HOST &&
+                uri.path?.startsWith(WEB_CAT_PATH_PREFIX) == true
+            return isEggScheme || isWebCatLink
         }
 
         private fun handleApiPath(eggIntent: EggIntent, uri: Uri): Boolean {
@@ -138,9 +145,18 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
         }
 
         private fun handleCatEditorPath(uri: Uri): Boolean {
-            // egg://easter_egg/cat_editor/12345
+            // egg://easter_egg/cat_editor/12345 or egg://easter_egg/cat_editor/12345?colors=...
             val seed = uri.pathSegments.getOrNull(1)?.toLongOrNull()
-            DeepLink.setNavKey(EasterEggsDestination.CatEditor(seed))
+            val colors = uri.getQueryParameter(QUERY_COLORS)
+            DeepLink.setNavKey(EasterEggsDestination.CatEditor(seed = seed, colors = colors))
+            return true
+        }
+
+        private fun handleWebCatPath(uri: Uri): Boolean {
+            // https://hushenghao.github.io/AndroidEasterEggs/cat/?seed=12345&colors=...
+            val seed = uri.getQueryParameter(QUERY_SEED)?.toLongOrNull()
+            val colors = uri.getQueryParameter(QUERY_COLORS)
+            DeepLink.setNavKey(EasterEggsDestination.CatEditor(seed = seed, colors = colors))
             return true
         }
 
@@ -150,6 +166,9 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
                 return false
             }
             Log.i(TAG, "handleScheme: $uri")
+            if (uri.scheme == WEB_SCHEME && uri.host == WEB_HOST) {
+                return handleWebCatPath(uri)
+            }
             return when (uri.pathSegments.firstOrNull()) {
                 PATH_API_LEVEL -> handleApiPath(eggIntent, uri)
                 PATH_EGG_ID -> handleIdPath(eggIntent, uri)
@@ -180,10 +199,15 @@ class IntentHandler @Inject constructor(@ActivityContext val context: Context) {
     companion object {
         private const val SCHEME = "egg"
         private const val HOST = "easter_egg"
+        private const val WEB_SCHEME = "https"
+        private const val WEB_HOST = "hushenghao.github.io"
+        private const val WEB_CAT_PATH_PREFIX = "/AndroidEasterEggs/cat"
         private const val PATH_API_LEVEL = "api"
         private const val PATH_EGG_ID = "id"
         private const val PATH_ROCKET_LAUNCHER = "rocket_launcher"
         private const val PATH_CAT_EDITOR = "cat_editor"
+        private const val QUERY_SEED = "seed"
+        private const val QUERY_COLORS = "colors"
 
         /** egg://easter_egg/api/34 */
         internal fun createEggUri(apiLevel: Int): Uri {

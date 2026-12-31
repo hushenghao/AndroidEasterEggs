@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">สุ่มแมว</string>
     <string name="cat_editor_action_save">บันทึกลงแกลเลอรี</string>
     <string name="cat_editor_action_copy_seed">คัดลอก seed</string>
+    <string name="cat_editor_action_copy_share_link">คัดลอกลิงก์แชร์</string>
     <string name="cat_editor_action_export_svg">ส่งออก SVG</string>
     <string name="cat_editor_action_print">พิมพ์</string>
     <string name="cat_editor_action_grid">ตาราง</string>
     <string name="cat_editor_action_mirror">พลิกแนวนอน</string>
     <string name="cat_editor_action_reset_view">รีเซ็ตมุมมอง</string>
+    <string name="cat_editor_community">ชุมชนแมว</string>
     <string name="cat_gallery">แกลเลอรีแมว</string>
     <string name="cat_gallery_search_hint">ค้นหาตามชื่อหรือ seed…</string>
     <string name="cat_gallery_filter_all">ทั้งหมด</string>

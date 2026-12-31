@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cat Preview - Android Easter Eggs</title>
+  <meta name="description" content="Preview and open custom Neko cats in the Android Easter Eggs app." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8f7;
+      --card: #ffffff;
+      --text: #16211e;
+      --muted: #5a6b66;
+      --accent: #0f6b53;
+      --accent-text: #ffffff;
+      --border: #dce3e0;
+      --surface: #edf2f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1614;
+        --card: #182320;
+        --text: #e9f1ee;
+        --muted: #9ab0a9;
+        --accent: #3ddc84;
+        --accent-text: #062118;
+        --border: #2a3a35;
+        --surface: #20302b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .cat-stage {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background:
+        linear-gradient(45deg, var(--surface) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--surface) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--surface) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--surface) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border: 1px solid var(--border);
+    }
+    .cat-stage svg {
+      width: 196px;
+      height: 196px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      word-break: break-all;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    a.button, button {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--surface);
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    a.button.primary, button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    a.button:active, button:active { transform: scale(0.98); }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer a { color: var(--muted); }
+    .error {
+      color: #c62828;
+      font-size: 13px;
+      margin: 0 0 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="cat-stage" id="catStage" aria-label="Cat preview"></div>
+    <span class="badge" id="modeBadge">Seed cat</span>
+    <h1 id="catTitle">Cat</h1>
+    <p class="subtitle" id="catSubtitle">Android Easter Eggs · Cat Editor</p>
+    <p class="error" id="errorMsg"></p>
+
+    <div class="actions">
+      <a class="button primary" id="openAppBtn" href="#">Open in Easter Eggs</a>
+      <div class="row">
+        <button type="button" id="copyLinkBtn">Copy link</button>
+        <button type="button" id="downloadSvgBtn">Download SVG</button>
+      </div>
+      <a class="button" href="https://github.com/hushenghao/AndroidEasterEggs/discussions" target="_blank" rel="noopener">Cat Community</a>
+    </div>
+
+    <div class="footer">
+      <a href="/AndroidEasterEggs/">Project Home</a>
+      <a href="https://github.com/hushenghao/AndroidEasterEggs/releases" target="_blank" rel="noopener">Download App</a>
+      <a href="https://play.google.com/store/apps/details?id=com.dede.android_eggs" target="_blank" rel="noopener">Google Play</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const PARTS = [
+        { id: "collar", d: "M9,18.4h30v1.7h-30z" },
+        { id: "left_ear", d: "M15.4,1l5.1000004,5.3l-6.3,2.8000002z" },
+        { id: "left_ear_inside", d: "M15.4,1l3.5,6.2l-4.7,1.9z" },
+        { id: "right_ear", d: "M32.6,1l-5.0999985,5.3l6.299999,2.8000002z" },
+        { id: "right_ear_inside", d: "M33.8,9.1l-4.7,-1.9l3.5,-6.2z" },
+        { id: "head", d: "M9,18.5c0,-8.3 6.8,-15 15,-15s15,6.7 15,15H9z" },
+        { id: "face_spot", d: "M19.5,15.2a4.5,3.2 0,1 0,9 0a4.5,3.2 0,1 0,-9 0z" },
+        { id: "cap", d: "M27.2,3.8c-1,-0.2 -2.1,-0.3 -3.2,-0.3s-2.1,0.1 -3.2,0.3c0.2,1.3 1.5,2.2 3.2,2.2C25.6,6.1 26.9,5.1 27.2,3.8z" },
+        { id: "left_eye", d: "M20.5,11c0,1.7 -3,1.7 -3,0C17.5,9.3 20.5,9.3 20.5,11z" },
+        { id: "right_eye", d: "M30.5,11c0,1.7 -3,1.7 -3,0C27.5,9.3 30.5,9.3 30.5,11z" },
+        { id: "mouth", d: "M29,14.3c-0.4,0.8 -1.3,1.4 -2.3,1.4c-1.4,0 -2.7,-1.3 -2.7,-2.7M24,13c0,1.5 -1.2,2.7 -2.7,2.7c-1,0 -1.9,-0.5 -2.3,-1.4", strokeWidth: 1.2 },
+        { id: "nose", d: "M25.2,13c0,1.3 -2.3,1.3 -2.3,0S25.2,11.7 25.2,13z" },
+        { id: "tail", d: "M35,35.5h5.9c2.1,0 3.8,-1.7 3.8,-3.8v-6.2", strokeWidth: 5 },
+        { id: "tail_cap", d: "M42.2,25.5c0,-1.4 1.1,-2.5 2.5,-2.5s2.5,1.1 2.5,2.5H42.2z" },
+        { id: "tail_shadow", d: "M40,38l0,-5l-1,0l0,5z" },
+        { id: "foot1", d: "M11.5,43m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0z" },
+        { id: "leg1", d: "M9,37h5v6h-5z" },
+        { id: "foot2", d: "M18.5,43m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" },
+        { id: "leg2", d: "M16,37h5v6h-5z" },
+        { id: "foot3", d: "M29.5,43m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" },
+        { id: "leg3", d: "M27,37h5v6h-5z" },
+        { id: "foot4", d: "M36.5,43m-2.5,0a2.5,2.5 0,1 1,5 0a2.5,2.5 0,1 1,-5 0" },
+        { id: "leg4", d: "M34,37h5v6h-5z" },
+        { id: "leg2_shadow", d: "M16,37h5v3h-5z" },
+        { id: "body", d: "M9,20h30v18h-30z" },
+        { id: "belly", d: "M20.5,25c-3.6,0 -6.5,2.9 -6.5,6.5V38h13v-6.5C27,27.9 24.1,25 20.5,25z" },
+        { id: "bowtie", d: "M29,16.8l-10,5l0,-5l10,5z" }
+      ];
+
+      const P_BODY_COLORS = [
+        180, -0xdededf, 180, -0x1, 140, -0x9e9e9f, 140, -0x86aab8,
+        100, -0x6f5b52, 100, -0x63c, 100, -0x7100, 5, -0xd6490a,
+        5, -0x322e, 5, -0x316c28, 4, -0xbc5fb9, 1, 0
+      ];
+      const P_COLLAR_COLORS = [
+        250, -0x1, 250, -0x1000000, 250, -0xbbcca, 50, -0xe6892e,
+        50, -0x227cb, 50, -0x47400, 50, -0xb704f, 50, -0xb350b0
+      ];
+      const P_BELLY_COLORS = [750, 0, 250, -0x1];
+      const P_DARK_SPOT_COLORS = [700, 0, 250, -0xdededf, 50, -0x92b3bf];
+      const P_LIGHT_SPOT_COLORS = [700, 0, 300, -0x1];
+
+      // Exact java.util.Random implementation using BigInt for 48-bit LCG parity.
+      class JavaRandom {
+        constructor(seedBigInt) {
+          this.multiplier = 0x5DEECE66Dn;
+          this.addend = 0xBn;
+          this.mask = (1n << 48n) - 1n;
+          this.seed = (seedBigInt ^ this.multiplier) & this.mask;
+        }
+        next(bits) {
+          this.seed = (this.seed * this.multiplier + this.addend) & this.mask;
+          return Number(this.seed >> BigInt(48 - bits));
+        }
+        nextInt(bound) {
+          if ((bound & -bound) === bound) {
+            return Number((BigInt(bound) * BigInt(this.next(31))) >> 31n);
+          }
+          let bits, val;
+          do {
+            bits = this.next(31);
+            val = bits % bound;
+          } while (bits - val + (bound - 1) < 0);
+          return val;
+        }
+        nextFloat() {
+          return this.next(24) / (1 << 24);
+        }
+      }
+
+      function frandrange(r, a, b) {
+        return (b - a) * r.nextFloat() + a;
+      }
+
+      function chooseP(r, arr) {
+        let pct = r.nextInt(1000);
+        const stop = arr.length - 2;
+        let i = 0;
+        while (i < stop) {
+          pct -= arr[i];
+          if (pct < 0) break;
+          i += 2;
+        }
+        return arr[i + 1] | 0;
+      }
+
+      function hsvToArgb(h, s, v) {
+        const c = v * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = v - c;
+        let rp = 0, gp = 0, bp = 0;
+        if (h < 60) { rp = c; gp = x; }
+        else if (h < 120) { rp = x; gp = c; }
+        else if (h < 180) { gp = c; bp = x; }
+        else if (h < 240) { gp = x; bp = c; }
+        else if (h < 300) { rp = x; bp = c; }
+        else { rp = c; bp = x; }
+        const r = Math.round((rp + m) * 255);
+        const g = Math.round((gp + m) * 255);
+        const b = Math.round((bp + m) * 255);
+        return (0xFF << 24) | (r << 16) | (g << 8) | b;
+      }
+
+      function isDark(argb) {
+        const r = (argb >>> 16) & 0xFF;
+        const g = (argb >>> 8) & 0xFF;
+        const b = argb & 0xFF;
+        return (r + g + b) < 0x80;
+      }
+
+      function colorsFromSeed(seedBigInt) {
+        const nsr = new JavaRandom(seedBigInt);
+        const arr = new Array(27).fill(0);
+        let bodyColor = chooseP(nsr, P_BODY_COLORS);
+        if (bodyColor === 0) {
+          bodyColor = hsvToArgb(
+            nsr.nextFloat() * 360,
+            frandrange(nsr, 0.5, 1.0),
+            frandrange(nsr, 0.5, 1.0)
+          );
+        }
+        const darkBody = isDark(bodyColor);
+        const white = 0xFFFFFFFF | 0;
+        const black = 0xFF000000 | 0;
+        arr[24] = bodyColor;
+        arr[5] = bodyColor;
+        arr[16] = bodyColor;
+        arr[18] = bodyColor;
+        arr[20] = bodyColor;
+        arr[22] = bodyColor;
+        arr[1] = bodyColor;
+        arr[3] = bodyColor;
+        arr[12] = bodyColor;
+        arr[14] = 0x20000000 | 0;
+        arr[23] = 0x20000000 | 0;
+        arr[2] = 0x20000000 | 0;
+        arr[4] = 0x20000000 | 0;
+        arr[8] = darkBody ? white : black;
+        arr[9] = darkBody ? white : black;
+        arr[10] = darkBody ? white : black;
+        arr[11] = darkBody ? white : black;
+        arr[15] = bodyColor;
+        arr[17] = bodyColor;
+        arr[19] = bodyColor;
+        arr[21] = bodyColor;
+
+        arr[25] = chooseP(nsr, P_BELLY_COLORS);
+        // Consume unused `back` draw for AOSP seed parity.
+        chooseP(nsr, P_BELLY_COLORS);
+
+        const faceColor = chooseP(nsr, P_BELLY_COLORS);
+        arr[6] = faceColor;
+        if (!isDark(faceColor)) {
+          arr[10] = black;
+          arr[11] = black;
+        }
+
+        if (nsr.nextFloat() < 0.25) {
+          arr[15] = white; arr[17] = white; arr[19] = white; arr[21] = white;
+        } else if (nsr.nextFloat() < 0.25) {
+          arr[15] = white; arr[19] = white;
+        } else if (nsr.nextFloat() < 0.25) {
+          arr[17] = white; arr[21] = white;
+        } else if (nsr.nextFloat() < 0.1) {
+          const feet = [15, 17, 19, 21];
+          arr[feet[nsr.nextInt(feet.length)]] = white;
+        }
+
+        arr[13] = nsr.nextFloat() < 0.333 ? white : bodyColor;
+        arr[7] = chooseP(nsr, darkBody ? P_LIGHT_SPOT_COLORS : P_DARK_SPOT_COLORS);
+        const collarColor = chooseP(nsr, P_COLLAR_COLORS);
+        arr[0] = collarColor;
+        arr[26] = nsr.nextFloat() < 0.1 ? collarColor : 0;
+        return arr;
+      }
+
+      function decodeBase64UrlColors(encoded) {
+        if (!encoded) return null;
+        const clean = encoded.trim().replace(/-/g, "+").replace(/_/g, "/");
+        if (clean.length % 4 === 1) return null;
+        const padded = clean + "=".repeat((4 - (clean.length % 4)) % 4);
+        let binary;
+        try {
+          binary = atob(padded);
+        } catch (e) {
+          return null;
+        }
+        if (binary.length !== 27 * 4) return null;
+        const colors = [];
+        for (let i = 0; i < 27; i++) {
+          const o = i * 4;
+          const argb =
+            ((binary.charCodeAt(o) & 0xFF) << 24) |
+            ((binary.charCodeAt(o + 1) & 0xFF) << 16) |
+            ((binary.charCodeAt(o + 2) & 0xFF) << 8) |
+            (binary.charCodeAt(o + 3) & 0xFF);
+          colors.push(argb | 0);
+        }
+        return colors;
+      }
+
+      function argbToCss(argb) {
+        const a = ((argb >>> 24) & 0xFF) / 255;
+        const r = (argb >>> 16) & 0xFF;
+        const g = (argb >>> 8) & 0xFF;
+        const b = argb & 0xFF;
+        if (a <= 0) return "transparent";
+        if (a >= 1) {
+          return "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+        }
+        return `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+      }
+
+      function buildSvg(colors, size) {
+        const nodes = PARTS.map((part, i) => {
+          const color = argbToCss(colors[i]);
+          if (part.strokeWidth) {
+            return `  <path id="${part.id}" d="${part.d}" stroke-width="${part.strokeWidth}" stroke="${color}" stroke-linecap="round" fill="none" />`;
+          }
+          return `  <path id="${part.id}" d="${part.d}" fill="${color}" />`;
+        }).join("\n");
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${size}" height="${size}">\n${nodes}\n</svg>`;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawSeed = params.get("seed");
+      const rawColors = params.get("colors");
+      const errorMsg = document.getElementById("errorMsg");
+
+      let seedBigInt = 0n;
+      let validSeed = false;
+      if (rawSeed !== null && /^-?\d+$/.test(rawSeed.trim())) {
+        try {
+          seedBigInt = BigInt(rawSeed.trim());
+          validSeed = true;
+        } catch (e) {
+          validSeed = false;
+        }
+      }
+      if (!validSeed) {
+        seedBigInt = 0n;
+        errorMsg.style.display = "block";
+        errorMsg.textContent = rawSeed
+          ? "Invalid seed parameter. Showing fallback cat #0."
+          : "No seed provided. Showing preview cat #0.";
+      }
+
+      const customColors = decodeBase64UrlColors(rawColors);
+      if (rawColors && !customColors) {
+        errorMsg.style.display = "block";
+        errorMsg.textContent = "Invalid custom color data. Falling back to seed colors.";
+      }
+      const colors = customColors || colorsFromSeed(seedBigInt);
+      const seedStr = seedBigInt.toString();
+
+      document.getElementById("catStage").innerHTML = buildSvg(colors, 196);
+      document.getElementById("catTitle").textContent = "Cat #" + seedStr;
+      document.getElementById("modeBadge").textContent = customColors ? "Custom colors" : "Seed cat";
+      document.title = `Cat #${seedStr} - Android Easter Eggs`;
+
+      const deepLink = customColors
+        ? `egg://easter_egg/cat_editor/${seedStr}?colors=${encodeURIComponent(rawColors.trim())}`
+        : `egg://easter_egg/cat_editor/${seedStr}`;
+      document.getElementById("openAppBtn").href = deepLink;
+
+      const copyBtn = document.getElementById("copyLinkBtn");
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy link"), 1600);
+        } catch (e) {
+          copyBtn.textContent = "Copy failed";
+        }
+      });
+
+      document.getElementById("downloadSvgBtn").addEventListener("click", () => {
+        const blob = new Blob([buildSvg(colors, 512)], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `cat_${seedStr}.svg`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Flip
 import androidx.compose.material.icons.rounded.GridOff
 import androidx.compose.material.icons.rounded.GridOn
+import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Print
@@ -80,6 +81,7 @@ internal fun CatEditorFloatingToolbar(
     onSaveClick: () -> Unit,
     onShareClick: () -> Unit,
     onCopySeedClick: () -> Unit,
+    onCopyShareLinkClick: () -> Unit,
     onExportSvgClick: () -> Unit,
     onPrintClick: () -> Unit,
     isGridVisible: Boolean,
@@ -103,6 +105,7 @@ internal fun CatEditorFloatingToolbar(
     val shareLabel = stringResource(StringR.string.label_share)
     val resetViewLabel = stringResource(StringR.string.cat_editor_action_reset_view)
     val copySeedLabel = stringResource(StringR.string.cat_editor_action_copy_seed)
+    val copyShareLinkLabel = stringResource(StringR.string.cat_editor_action_copy_share_link)
     val exportSvgLabel = stringResource(StringR.string.cat_editor_action_export_svg)
     val inputSeedLabel = stringResource(StringR.string.cat_editor_input_seed)
     val printLabel = stringResource(StringR.string.cat_editor_action_print)
@@ -296,6 +299,17 @@ internal fun CatEditorFloatingToolbar(
                         Icon(
                             imageVector = Icons.Rounded.ContentCopy,
                             contentDescription = copySeedLabel,
+                        )
+                    }
+
+                    actionItem(
+                        onClick = onCopyShareLinkClick,
+                        label = copyShareLinkLabel,
+                        tooltipShape = tooltipShape,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Link,
+                            contentDescription = copyShareLinkLabel,
                         )
                     }
 

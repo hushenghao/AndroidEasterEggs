@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -43,6 +45,7 @@ import com.dede.android_eggs.cat_editor.ui.CatSvgCodeDialog
 import com.dede.android_eggs.cat_editor.ui.ZoomHapticFeedback
 import com.dede.android_eggs.cat_editor.ui.ZoomValuePopup
 import com.dede.android_eggs.cat_editor.util.CaptureControllerDelegate.Companion.rememberCaptureControllerDelegate
+import com.dede.android_eggs.cat_editor.util.CatShareCode
 import com.dede.android_eggs.cat_editor.util.Utilities
 import com.dede.android_eggs.cat_editor.util.rememberPrintCatAction
 import com.dede.android_eggs.cat_editor.util.rememberSaveCatAction
@@ -76,6 +79,7 @@ object CatEditorScreen : EasterEggsDestination, EasterEggsDestination.Provider {
         CatEditorScreen(
             initialSeed = editorRoute?.seed,
             initialFavoriteId = editorRoute?.favoriteId,
+            initialColors = editorRoute?.colors,
         )
     }
 
@@ -110,12 +114,15 @@ internal class CatEditorViewModel @Inject constructor(
 internal fun CatEditorScreen(
     initialSeed: Long? = null,
     initialFavoriteId: Long? = null,
+    initialColors: String? = null,
     viewModel: CatEditorViewModel = hiltViewModel(),
 ) {
     val captureController = rememberCaptureControllerDelegate()
 
     val navigator = LocalNavigator.current
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val communityUrl = stringResource(R.string.url_cat_community)
 
     val catSeedState = rememberSaveable {
         mutableLongStateOf(initialSeed ?: Utilities.randomSeed())
@@ -125,7 +132,17 @@ internal fun CatEditorScreen(
 
     var colorPaletteVisible by rememberSaveable { mutableStateOf(false) }
 
-    val catEditorRecords = rememberCatEditorRecords(firstRecord = CatEditorRecords.seed(catSeed))
+    val decodedInitialColors = remember(initialColors) {
+        CatShareCode.decodeColors(initialColors)
+    }
+    val initialRecord = remember(catSeed, decodedInitialColors) {
+        if (decodedInitialColors != null) {
+            CatEditorRecords.colors(decodedInitialColors, catSeed)
+        } else {
+            CatEditorRecords.seed(catSeed)
+        }
+    }
+    val catEditorRecords = rememberCatEditorRecords(firstRecord = initialRecord)
     // split with cat seed
     val catEditorController = rememberCatEditorController(catSeed)
 
@@ -152,6 +169,14 @@ internal fun CatEditorScreen(
         } else {
             catEditorController.updateColors(colors)
             catEditorRecords.addRecord(CatEditorRecords.colors(colors, catSeed))
+        }
+    }
+
+    var initialColorsApplied by rememberSaveable(initialColors) { mutableStateOf(false) }
+    LaunchedEffect(initialColors) {
+        if (decodedInitialColors != null && !initialColorsApplied) {
+            initialColorsApplied = true
+            catEditorController.updateColors(decodedInitialColors)
         }
     }
 
@@ -193,7 +218,13 @@ internal fun CatEditorScreen(
     var catSvgDialogVisible by remember { mutableStateOf(false) }
     var catSvgText by remember { mutableStateOf("") }
 
-    val saveCatAction = rememberSaveCatAction(catName, captureController)
+    val saveCatAction = rememberSaveCatAction(
+        catName = catName,
+        captureController = captureController,
+        shareTextProvider = {
+            CatShareCode.encode(catSeed, catEditorController.colorList)
+        },
+    )
     val printCatAction = rememberPrintCatAction(catName, captureController)
 
     HazeScaffold(
@@ -201,6 +232,17 @@ internal fun CatEditorScreen(
         subtitle = stringResource(R.string.label_cat_seed, catSeed),
         onBackClick = dropUnlessResumed(block = navigator::goBack),
         actions = {
+            IconButton(
+                onClick = dropUnlessResumed {
+                    uriHandler.openUri(communityUrl)
+                },
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Forum,
+                    contentDescription = stringResource(StringR.string.cat_editor_community),
+                    tint = colorScheme.onSurface
+                )
+            }
             IconButton(
                 onClick = dropUnlessResumed {
                     navigator.navigate(EasterEggsDestination.CatGallery(pickMode = true))
@@ -246,12 +288,14 @@ internal fun CatEditorScreen(
                         return@ColorPickerDialog
                     }
 
+                    val partIndex = catEditorController.selectPart
+                    val oldColor = catEditorController.getSelectedPartColor(Color.White)
                     catEditorController.setSelectedPartColor(color)
-                    catEditorRecords.addRecord(
-                        CatEditorRecords.colors(
-                            catEditorController.colorList,
-                            catSeed
-                        )
+                    catEditorRecords.addColorChange(
+                        partIndex = partIndex,
+                        oldColor = oldColor,
+                        newColor = color,
+                        seed = catSeed,
                     )
                 },
                 isColorStrawEnabled = remember { ColorPickerUtilities.isEyeDropperSupported(context) },
@@ -260,8 +304,8 @@ internal fun CatEditorScreen(
 
             CatSeedInputDialog(
                 visible = inputSeedDialogVisible,
-                onConfirm = { seed ->
-                    updateCatSeed(seed)
+                onConfirm = { seed, colors ->
+                    updateCatSeed(seed, colors)
                 },
                 onDismiss = { inputSeedDialogVisible = false }
             )
@@ -332,6 +376,10 @@ internal fun CatEditorScreen(
                 onShareClick = saveCatAction.share,
                 onCopySeedClick = {
                     context.copy(catSeed.toString())
+                },
+                onCopyShareLinkClick = {
+                    val shareLink = CatShareCode.encode(catSeed, catEditorController.colorList)
+                    context.copy(shareLink)
                 },
                 onExportSvgClick = {
                     catSvgText = CatParts.toSvg(

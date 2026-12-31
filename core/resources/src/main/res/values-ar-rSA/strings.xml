@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">قطة عشوائية</string>
     <string name="cat_editor_action_save">حفظ في المعرض</string>
     <string name="cat_editor_action_copy_seed">نسخ البذرة</string>
+    <string name="cat_editor_action_copy_share_link">نسخ رابط المشاركة</string>
     <string name="cat_editor_action_export_svg">تصدير SVG</string>
     <string name="cat_editor_action_print">طباعة</string>
     <string name="cat_editor_action_grid">الشبكة</string>
     <string name="cat_editor_action_mirror">قلب أفقي</string>
     <string name="cat_editor_action_reset_view">إعادة تعيين العرض</string>
+    <string name="cat_editor_community">مجتمع القطط</string>
     <string name="cat_gallery">معرض القطط</string>
     <string name="cat_gallery_search_hint">ابحث بالاسم أو البذرة…</string>
     <string name="cat_gallery_filter_all">الكل</string>

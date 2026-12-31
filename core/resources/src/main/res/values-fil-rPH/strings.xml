@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Random na pusa</string>
     <string name="cat_editor_action_save">I-save sa gallery</string>
     <string name="cat_editor_action_copy_seed">Kopyahin ang seed</string>
+    <string name="cat_editor_action_copy_share_link">Kopyahin ang share link</string>
     <string name="cat_editor_action_export_svg">I-export ang SVG</string>
     <string name="cat_editor_action_print">I-print</string>
     <string name="cat_editor_action_grid">Grid</string>
     <string name="cat_editor_action_mirror">I-flip nang pahalang</string>
     <string name="cat_editor_action_reset_view">I-reset ang view</string>
+    <string name="cat_editor_community">Komunidad ng pusa</string>
     <string name="cat_gallery">Gallery ng pusa</string>
     <string name="cat_gallery_search_hint">Maghanap ayon sa pangalan o seed…</string>
     <string name="cat_gallery_filter_all">Lahat</string>

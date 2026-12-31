@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Náhodná kočka</string>
     <string name="cat_editor_action_save">Uložit do galerie</string>
     <string name="cat_editor_action_copy_seed">Kopírovat kód</string>
+    <string name="cat_editor_action_copy_share_link">Kopírovat odkaz ke sdílení</string>
     <string name="cat_editor_action_export_svg">Exportovat SVG</string>
     <string name="cat_editor_action_print">Tisknout</string>
     <string name="cat_editor_action_grid">Mřížka</string>
     <string name="cat_editor_action_mirror">Překlopit vodorovně</string>
     <string name="cat_editor_action_reset_view">Obnovit zobrazení</string>
+    <string name="cat_editor_community">Kočičí komunita</string>
     <string name="cat_gallery">Galerie koček</string>
     <string name="cat_gallery_search_hint">Hledat podle jména nebo seedu…</string>
     <string name="cat_gallery_filter_all">Vše</string>

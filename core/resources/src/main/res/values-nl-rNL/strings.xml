@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Willekeurige kat</string>
     <string name="cat_editor_action_save">Opslaan in galerij</string>
     <string name="cat_editor_action_copy_seed">Seed kopiëren</string>
+    <string name="cat_editor_action_copy_share_link">Deellink kopiëren</string>
     <string name="cat_editor_action_export_svg">SVG exporteren</string>
     <string name="cat_editor_action_print">Afdrukken</string>
     <string name="cat_editor_action_grid">Raster</string>
     <string name="cat_editor_action_mirror">Horizontaal spiegelen</string>
     <string name="cat_editor_action_reset_view">Weergave resetten</string>
+    <string name="cat_editor_community">Kattencommunity</string>
     <string name="cat_gallery">Kattengalerij</string>
     <string name="cat_gallery_search_hint">Zoeken op naam of seed…</string>
     <string name="cat_gallery_filter_all">Alle</string>

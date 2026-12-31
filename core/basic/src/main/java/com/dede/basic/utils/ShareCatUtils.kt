@@ -80,10 +80,18 @@ object ShareCatUtils {
         }
     }
 
-    fun shareCatOnly(context: Context, uri: Uri, catName: String) {
+    fun shareCatOnly(
+        context: Context,
+        uri: Uri,
+        catName: String,
+        shareText: String? = null,
+    ) {
         val intent = Intent(Intent.ACTION_SEND)
         intent.putExtra(Intent.EXTRA_STREAM, uri)
         intent.putExtra(Intent.EXTRA_SUBJECT, catName)
+        if (!shareText.isNullOrBlank()) {
+            intent.putExtra(Intent.EXTRA_TEXT, shareText)
+        }
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         intent.type = MIME_PNG
 

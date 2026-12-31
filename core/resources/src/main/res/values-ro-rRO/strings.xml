@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Pisică aleatorie</string>
     <string name="cat_editor_action_save">Salvează în galerie</string>
     <string name="cat_editor_action_copy_seed">Copiază seed-ul</string>
+    <string name="cat_editor_action_copy_share_link">Copiază linkul de distribuire</string>
     <string name="cat_editor_action_export_svg">Exportă SVG</string>
     <string name="cat_editor_action_print">Imprimă</string>
     <string name="cat_editor_action_grid">Grilă</string>
     <string name="cat_editor_action_mirror">Oglindește orizontal</string>
     <string name="cat_editor_action_reset_view">Resetează vizualizarea</string>
+    <string name="cat_editor_community">Comunitatea pisicilor</string>
     <string name="cat_gallery">Galerie de pisici</string>
     <string name="cat_gallery_search_hint">Caută după nume sau seed…</string>
     <string name="cat_gallery_filter_all">Toate</string>

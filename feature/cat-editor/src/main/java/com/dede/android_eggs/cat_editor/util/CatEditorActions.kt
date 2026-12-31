@@ -27,6 +27,7 @@ internal class SaveCatAction(
 internal fun rememberSaveCatAction(
     catName: String,
     captureController: CaptureControllerDelegate,
+    shareTextProvider: (() -> String)? = null,
 ): SaveCatAction {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -63,16 +64,17 @@ internal fun rememberSaveCatAction(
     val currentShare: () -> Unit = {
         if (!isSaving) {
             permissionRequester.request {
+                val shareText = shareTextProvider?.invoke()
                 executeSave { _, uri, name ->
                     if (uri != null) {
-                        ShareCatUtils.shareCatOnly(context, uri, name)
+                        ShareCatUtils.shareCatOnly(context, uri, name, shareText)
                     }
                 }
             }
         }
     }
 
-    return remember(catName, captureController, isSaving) {
+    return remember(catName, captureController, shareTextProvider, isSaving) {
         SaveCatAction(save = currentSave, share = currentShare)
     }
 }

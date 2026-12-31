@@ -93,6 +93,19 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
+            <intent-filter android:autoVerify="true">
+                <!-- https://hushenghao.github.io/AndroidEasterEggs/cat/?seed=12345&colors=... -->
+                <data
+                    android:host="hushenghao.github.io"
+                    android:pathPrefix="/AndroidEasterEggs/cat"
+                    android:scheme="https" />
+
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

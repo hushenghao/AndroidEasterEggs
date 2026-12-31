@@ -110,11 +110,13 @@
     <string name="cat_editor_action_random">Random cat</string>
     <string name="cat_editor_action_save">Save to gallery</string>
     <string name="cat_editor_action_copy_seed">Copy seed</string>
+    <string name="cat_editor_action_copy_share_link">Copy share link</string>
     <string name="cat_editor_action_export_svg">Export SVG</string>
     <string name="cat_editor_action_print">Print</string>
     <string name="cat_editor_action_grid">Grid</string>
     <string name="cat_editor_action_mirror">Flip horizontally</string>
     <string name="cat_editor_action_reset_view">Reset view</string>
+    <string name="cat_editor_community">Cat community</string>
 
     <string name="cat_gallery">Cat gallery</string>
     <string name="cat_gallery_search_hint">Search by name or seed…</string>

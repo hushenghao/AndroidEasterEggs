@@ -1,6 +1,7 @@
 package com.dede.android_eggs.cat_editor.ui
 
 import com.dede.android_eggs.cat_editor.R
+import com.dede.android_eggs.cat_editor.util.CatShareCode
 import com.dede.android_eggs.cat_editor.util.Utilities
 
 import androidx.compose.animation.AnimatedVisibility
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -40,13 +42,13 @@ import com.dede.android_eggs.ui.composes.icons.rounded.Cat
 import com.dede.android_eggs.resources.R as StringR
 
 /**
- * A dialog for inputting a cat seed.
+ * A dialog for inputting a cat seed or pasting a cat share link.
  */
 @Composable
 fun CatSeedInputDialog(
     modifier: Modifier = Modifier,
     visible: Boolean,
-    onConfirm: (seed: Long) -> Unit,
+    onConfirm: (seed: Long, colors: List<Color>?) -> Unit,
     onDismiss: () -> Unit = {},
 ) {
     if (!visible) {
@@ -68,8 +70,13 @@ fun CatSeedInputDialog(
             return
         }
 
-        val seed = Utilities.string2Seed(inputSeedText)
-        onConfirm(seed)
+        val share = CatShareCode.decode(inputSeedText)
+        if (share != null) {
+            onConfirm(share.seed, share.colors)
+        } else {
+            val seed = Utilities.string2Seed(inputSeedText)
+            onConfirm(seed, null)
+        }
         dismiss()
     }
 
@@ -123,10 +130,12 @@ fun CatSeedInputDialog(
                         enter = fadeIn() + slideInVertically(),
                         exit = fadeOut() + slideOutVertically(),
                     ) {
+                        val previewSeed = CatShareCode.decode(inputSeedText)?.seed
+                            ?: Utilities.string2Seed(inputSeedText)
                         Text(
                             text = stringResource(
                                 R.string.label_cat_seed,
-                                Utilities.string2Seed(inputSeedText)
+                                previewSeed
                             )
                         )
                     }

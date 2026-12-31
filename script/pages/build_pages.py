@@ -28,6 +28,7 @@ from typing import Optional
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WIKI_DIR = REPO_ROOT / "wiki"
 DOCS_DIR = Path(__file__).resolve().parent / "pages-docs"
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 WIKI_URL_PREFIX = "https://github.com/hushenghao/AndroidEasterEggs/wiki/"
 
@@ -620,6 +621,14 @@ def main() -> None:
     (assets_dir / "site.js").write_text(build_site_js(), encoding="utf-8")
     # Logo/favicon referenced by mkdocs.yml; copied so the theme stays same-origin.
     copy_repo_asset("assets/image/ic_launcher_round.png")
+    if STATIC_DIR.is_dir():
+        for static_file in sorted(STATIC_DIR.rglob("*")):
+            if static_file.is_file():
+                rel = static_file.relative_to(STATIC_DIR)
+                dest = DOCS_DIR / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(static_file, dest)
+                print(f"  static/{rel} -> {rel}")
     print(
         "  <site css/js/logo> -> assets/site.css, "
         "assets/site.js, assets/image/ic_launcher_round.png"

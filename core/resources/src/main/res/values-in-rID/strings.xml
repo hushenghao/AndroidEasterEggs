@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Kucing acak</string>
     <string name="cat_editor_action_save">Simpan ke galeri</string>
     <string name="cat_editor_action_copy_seed">Salin benih</string>
+    <string name="cat_editor_action_copy_share_link">Salin tautan berbagi</string>
     <string name="cat_editor_action_export_svg">Ekspor SVG</string>
     <string name="cat_editor_action_print">Cetak</string>
     <string name="cat_editor_action_grid">Kisi</string>
     <string name="cat_editor_action_mirror">Balik secara horizontal</string>
     <string name="cat_editor_action_reset_view">Atur ulang tampilan</string>
+    <string name="cat_editor_community">Komunitas kucing</string>
     <string name="cat_gallery">Galeri kucing</string>
     <string name="cat_gallery_search_hint">Cari berdasarkan nama atau seed…</string>
     <string name="cat_gallery_filter_all">Semua</string>

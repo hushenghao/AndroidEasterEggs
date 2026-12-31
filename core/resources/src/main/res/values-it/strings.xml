@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Gatto casuale</string>
     <string name="cat_editor_action_save">Salva nella galleria</string>
     <string name="cat_editor_action_copy_seed">Copia seed</string>
+    <string name="cat_editor_action_copy_share_link">Copia link di condivisione</string>
     <string name="cat_editor_action_export_svg">Esporta SVG</string>
     <string name="cat_editor_action_print">Stampa</string>
     <string name="cat_editor_action_grid">Griglia</string>
     <string name="cat_editor_action_mirror">Capovolgi orizzontalmente</string>
     <string name="cat_editor_action_reset_view">Reimposta vista</string>
+    <string name="cat_editor_community">Comunità dei gatti</string>
     <string name="cat_gallery">Galleria dei gatti</string>
     <string name="cat_gallery_search_hint">Cerca per nome o seed…</string>
     <string name="cat_gallery_filter_all">Tutti</string>

@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">এলোমেলো বিড়াল</string>
     <string name="cat_editor_action_save">গ্যালারিতে সংরক্ষণ করুন</string>
     <string name="cat_editor_action_copy_seed">সিড কপি করুন</string>
+    <string name="cat_editor_action_copy_share_link">শেয়ার লিংক কপি করুন</string>
     <string name="cat_editor_action_export_svg">SVG এক্সপোর্ট করুন</string>
     <string name="cat_editor_action_print">প্রিন্ট</string>
     <string name="cat_editor_action_grid">গ্রিড</string>
     <string name="cat_editor_action_mirror">অনুভূমিকভাবে ফ্লিপ করুন</string>
     <string name="cat_editor_action_reset_view">ভিউ রিসেট করুন</string>
+    <string name="cat_editor_community">বিড়াল কমিউনিটি</string>
     <string name="cat_gallery">বিড়ালের গ্যালারি</string>
     <string name="cat_gallery_search_hint">নাম বা সিড দিয়ে খুঁজুন…</string>
     <string name="cat_gallery_filter_all">সব</string>

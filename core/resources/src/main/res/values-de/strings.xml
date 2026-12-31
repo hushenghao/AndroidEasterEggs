@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Zufällige Katze</string>
     <string name="cat_editor_action_save">In Galerie speichern</string>
     <string name="cat_editor_action_copy_seed">Seed kopieren</string>
+    <string name="cat_editor_action_copy_share_link">Teilen-Link kopieren</string>
     <string name="cat_editor_action_export_svg">SVG exportieren</string>
     <string name="cat_editor_action_print">Drucken</string>
     <string name="cat_editor_action_grid">Raster</string>
     <string name="cat_editor_action_mirror">Horizontal spiegeln</string>
     <string name="cat_editor_action_reset_view">Ansicht zurücksetzen</string>
+    <string name="cat_editor_community">Katzen-Community</string>
     <string name="cat_gallery">Katzengalerie</string>
     <string name="cat_gallery_search_hint">Nach Name oder Seed suchen…</string>
     <string name="cat_gallery_filter_all">Alle</string>

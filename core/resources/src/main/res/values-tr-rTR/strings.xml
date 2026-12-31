@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Rastgele kedi</string>
     <string name="cat_editor_action_save">Galeriye kaydet</string>
     <string name="cat_editor_action_copy_seed">Tohumu kopyala</string>
+    <string name="cat_editor_action_copy_share_link">Paylaşım bağlantısını kopyala</string>
     <string name="cat_editor_action_export_svg">SVG dışa aktar</string>
     <string name="cat_editor_action_print">Yazdır</string>
     <string name="cat_editor_action_grid">Izgara</string>
     <string name="cat_editor_action_mirror">Yatay çevir</string>
     <string name="cat_editor_action_reset_view">Görünümü sıfırla</string>
+    <string name="cat_editor_community">Kedi topluluğu</string>
     <string name="cat_gallery">Kedi galerisi</string>
     <string name="cat_gallery_search_hint">Ada veya seed\'e göre ara…</string>
     <string name="cat_gallery_filter_all">Tümü</string>

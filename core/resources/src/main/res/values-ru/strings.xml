@@ -100,11 +100,13 @@
     <string name="cat_editor_action_random">Случайная кошка</string>
     <string name="cat_editor_action_save">Сохранить в галерею</string>
     <string name="cat_editor_action_copy_seed">Копировать сид</string>
+    <string name="cat_editor_action_copy_share_link">Копировать ссылку</string>
     <string name="cat_editor_action_export_svg">Экспорт SVG</string>
     <string name="cat_editor_action_print">Печать</string>
     <string name="cat_editor_action_grid">Сетка</string>
     <string name="cat_editor_action_mirror">Отразить по горизонтали</string>
     <string name="cat_editor_action_reset_view">Сбросить вид</string>
+    <string name="cat_editor_community">Сообщество котиков</string>
     <string name="cat_gallery">Галерея котов</string>
     <string name="cat_gallery_search_hint">Поиск по имени или seed…</string>
     <string name="cat_gallery_filter_all">Все</string>

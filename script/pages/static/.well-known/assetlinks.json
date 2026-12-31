@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dede.android_eggs",
+      "sha256_cert_fingerprints": [
+        "2E:9E:0C:E7:C3:7D:05:02:AA:51:73:AE:9F:96:A1:90:00:50:99:F1:AD:B9:F8:9C:68:D0:CA:01:F6:3F:A6:1D",
+        "30:29:EF:B3:F3:E2:EE:D9:C1:E7:F8:9F:86:1F:35:78:09:BB:92:EA:76:4A:87:D4:6B:24:6E:70:4C:51:C5:A2"
+      ]
+    }
+  }
+]
