@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cat Preview - Android Easter Eggs</title>
   <meta name="description" content="Preview and open custom Neko cats in the Android Easter Eggs app." />
+  <link rel="icon" type="image/png" href="../assets/image/ic_launcher_round.png" />
+  <link rel="apple-touch-icon" href="../assets/image/ic_launcher_round.png" />
   <style>
     :root {
       color-scheme: light dark;
@@ -83,6 +85,15 @@
       margin: 0 0 20px;
       color: var(--muted);
       font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .subtitle img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
     }
     .badge {
       display: inline-block;
@@ -145,15 +156,19 @@
     <div class="cat-stage" id="catStage" aria-label="Cat preview"></div>
     <span class="badge" id="modeBadge">Seed cat</span>
     <h1 id="catTitle">Cat</h1>
-    <p class="subtitle" id="catSubtitle">Android Easter Eggs · Cat Editor</p>
+    <p class="subtitle" id="catSubtitle">
+      <img src="../assets/image/ic_launcher_round.png" alt="" />
+      <span>Android Easter Eggs · Cat Editor</span>
+    </p>
     <p class="error" id="errorMsg"></p>
 
     <div class="actions">
       <a class="button primary" id="openAppBtn" href="#">Open in Easter Eggs</a>
       <div class="row">
-        <button type="button" id="copyLinkBtn">Copy link</button>
+        <button type="button" id="downloadPngBtn">Download PNG</button>
         <button type="button" id="downloadSvgBtn">Download SVG</button>
       </div>
+      <button type="button" id="copyLinkBtn">Copy link</button>
       <a class="button" href="https://github.com/hushenghao/AndroidEasterEggs/discussions" target="_blank" rel="noopener">Cat Community</a>
     </div>
 
@@ -451,6 +466,56 @@
         a.download = `cat_${seedStr}.svg`;
         a.click();
         URL.revokeObjectURL(url);
+      });
+
+      const downloadPngBtn = document.getElementById("downloadPngBtn");
+      downloadPngBtn.addEventListener("click", () => {
+        const pngSize = 512;
+        const svgBlob = new Blob([buildSvg(colors, pngSize)], { type: "image/svg+xml;charset=utf-8" });
+        const svgUrl = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        const resetLabel = () => {
+          downloadPngBtn.disabled = false;
+          downloadPngBtn.textContent = "Download PNG";
+        };
+        const showError = () => {
+          URL.revokeObjectURL(svgUrl);
+          downloadPngBtn.textContent = "Export failed";
+          setTimeout(resetLabel, 1600);
+        };
+
+        downloadPngBtn.disabled = true;
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = pngSize;
+            canvas.height = pngSize;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              showError();
+              return;
+            }
+            ctx.drawImage(img, 0, 0, pngSize, pngSize);
+            canvas.toBlob((pngBlob) => {
+              URL.revokeObjectURL(svgUrl);
+              if (!pngBlob) {
+                showError();
+                return;
+              }
+              const pngUrl = URL.createObjectURL(pngBlob);
+              const a = document.createElement("a");
+              a.href = pngUrl;
+              a.download = `cat_${seedStr}.png`;
+              a.click();
+              URL.revokeObjectURL(pngUrl);
+              resetLabel();
+            }, "image/png");
+          } catch (e) {
+            showError();
+          }
+        };
+        img.onerror = showError;
+        img.src = svgUrl;
       });
     })();
   </script>
