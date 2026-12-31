@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">قلب أفقي</string>
     <string name="cat_editor_action_reset_view">إعادة تعيين العرض</string>
     <string name="cat_editor_community">مجتمع القطط</string>
+    <string name="cat_editor_action_post_community">نشر في المجتمع</string>
     <string name="cat_gallery">معرض القطط</string>
     <string name="cat_gallery_search_hint">ابحث بالاسم أو البذرة…</string>
     <string name="cat_gallery_filter_all">الكل</string>

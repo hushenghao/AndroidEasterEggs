@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Οριζόντια αναστροφή</string>
     <string name="cat_editor_action_reset_view">Επαναφορά προβολής</string>
     <string name="cat_editor_community">Κοινότητα γατών</string>
+    <string name="cat_editor_action_post_community">Δημοσίευση στην κοινότητα</string>
     <string name="cat_gallery">Συλλογή γατών</string>
     <string name="cat_gallery_search_hint">Αναζήτηση με όνομα ή seed…</string>
     <string name="cat_gallery_filter_all">Όλες</string>

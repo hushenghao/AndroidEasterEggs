@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">قرینه افقی</string>
     <string name="cat_editor_action_reset_view">بازنشانی نما</string>
     <string name="cat_editor_community">انجمن گربه‌ها</string>
+    <string name="cat_editor_action_post_community">ارسال در انجمن</string>
     <string name="cat_gallery">گالری گربه‌ها</string>
     <string name="cat_gallery_search_hint">جستجو بر اساس نام یا سید…</string>
     <string name="cat_gallery_filter_all">همه</string>

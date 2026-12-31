@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Horizontal spiegeln</string>
     <string name="cat_editor_action_reset_view">Ansicht zurücksetzen</string>
     <string name="cat_editor_community">Katzen-Community</string>
+    <string name="cat_editor_action_post_community">In der Community posten</string>
     <string name="cat_gallery">Katzengalerie</string>
     <string name="cat_gallery_search_hint">Nach Name oder Seed suchen…</string>
     <string name="cat_gallery_filter_all">Alle</string>

@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">水平翻转</string>
     <string name="cat_editor_action_reset_view">重置视角</string>
     <string name="cat_editor_community">猫咪社区</string>
+    <string name="cat_editor_action_post_community">发布到社区</string>
     <string name="cat_gallery">猫咪图鉴</string>
     <string name="cat_gallery_search_hint">按名称或 seed 搜索…</string>
     <string name="cat_gallery_filter_all">全部</string>

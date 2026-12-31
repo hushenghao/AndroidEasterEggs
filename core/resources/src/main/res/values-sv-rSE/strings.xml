@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Vänd horisontellt</string>
     <string name="cat_editor_action_reset_view">Återställ vy</string>
     <string name="cat_editor_community">Kattcommunity</string>
+    <string name="cat_editor_action_post_community">Publicera i communityn</string>
     <string name="cat_gallery">Kattgalleri</string>
     <string name="cat_gallery_search_hint">Sök efter namn eller seed…</string>
     <string name="cat_gallery_filter_all">Alla</string>

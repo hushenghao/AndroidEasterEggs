@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Oglindește orizontal</string>
     <string name="cat_editor_action_reset_view">Resetează vizualizarea</string>
     <string name="cat_editor_community">Comunitatea pisicilor</string>
+    <string name="cat_editor_action_post_community">Postează în comunitate</string>
     <string name="cat_gallery">Galerie de pisici</string>
     <string name="cat_gallery_search_hint">Caută după nume sau seed…</string>
     <string name="cat_gallery_filter_all">Toate</string>

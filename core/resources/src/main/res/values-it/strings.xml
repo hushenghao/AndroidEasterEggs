@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Capovolgi orizzontalmente</string>
     <string name="cat_editor_action_reset_view">Reimposta vista</string>
     <string name="cat_editor_community">Comunità dei gatti</string>
+    <string name="cat_editor_action_post_community">Pubblica nella community</string>
     <string name="cat_gallery">Galleria dei gatti</string>
     <string name="cat_gallery_search_hint">Cerca per nome o seed…</string>
     <string name="cat_gallery_filter_all">Tutti</string>

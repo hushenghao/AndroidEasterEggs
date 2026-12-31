@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Lật ngang</string>
     <string name="cat_editor_action_reset_view">Đặt lại chế độ xem</string>
     <string name="cat_editor_community">Cộng đồng mèo</string>
+    <string name="cat_editor_action_post_community">Đăng lên cộng đồng</string>
     <string name="cat_gallery">Bộ sưu tập mèo</string>
     <string name="cat_gallery_search_hint">Tìm theo tên hoặc seed…</string>
     <string name="cat_gallery_filter_all">Tất cả</string>

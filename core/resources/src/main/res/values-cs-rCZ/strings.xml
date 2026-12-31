@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Překlopit vodorovně</string>
     <string name="cat_editor_action_reset_view">Obnovit zobrazení</string>
     <string name="cat_editor_community">Kočičí komunita</string>
+    <string name="cat_editor_action_post_community">Zveřejnit v komunitě</string>
     <string name="cat_gallery">Galerie koček</string>
     <string name="cat_gallery_search_hint">Hledat podle jména nebo seedu…</string>
     <string name="cat_gallery_filter_all">Vše</string>

@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Vízszintes tükrözés</string>
     <string name="cat_editor_action_reset_view">Nézet visszaállítása</string>
     <string name="cat_editor_community">Macska közösség</string>
+    <string name="cat_editor_action_post_community">Közzététel a közösségben</string>
     <string name="cat_gallery">Macskagaléria</string>
     <string name="cat_gallery_search_hint">Keresés név vagy seed alapján…</string>
     <string name="cat_gallery_filter_all">Mind</string>

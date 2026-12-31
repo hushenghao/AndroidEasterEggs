@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Vend horisontalt</string>
     <string name="cat_editor_action_reset_view">Tilbakestill visning</string>
     <string name="cat_editor_community">Kattesamfunn</string>
+    <string name="cat_editor_action_post_community">Legg ut i fellesskapet</string>
     <string name="cat_gallery">Kattegalleri</string>
     <string name="cat_gallery_search_hint">Søk etter navn eller seed…</string>
     <string name="cat_gallery_filter_all">Alle</string>

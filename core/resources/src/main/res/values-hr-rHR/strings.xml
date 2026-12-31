@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Zrcali vodoravno</string>
     <string name="cat_editor_action_reset_view">Ponovno postavi prikaz</string>
     <string name="cat_editor_community">Zajednica mačaka</string>
+    <string name="cat_editor_action_post_community">Objavi u zajednici</string>
     <string name="cat_gallery">Galerija mačaka</string>
     <string name="cat_gallery_search_hint">Pretraži po imenu ili seedu…</string>
     <string name="cat_gallery_filter_all">Sve</string>

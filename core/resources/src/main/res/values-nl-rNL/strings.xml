@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Horizontaal spiegelen</string>
     <string name="cat_editor_action_reset_view">Weergave resetten</string>
     <string name="cat_editor_community">Kattencommunity</string>
+    <string name="cat_editor_action_post_community">Plaatsen in community</string>
     <string name="cat_gallery">Kattengalerij</string>
     <string name="cat_gallery_search_hint">Zoeken op naam of seed…</string>
     <string name="cat_gallery_filter_all">Alle</string>

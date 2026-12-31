@@ -5,6 +5,8 @@
 
 package com.dede.android_eggs.cat_editor.gallery
 
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Parcel
 import android.os.Parcelable
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -34,7 +36,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Search
@@ -67,7 +68,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.print.PrintHelper
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,6 +84,10 @@ import androidx.navigation3.runtime.NavKey
 import com.dede.android_eggs.cat_editor.R
 import com.dede.android_eggs.cat_editor.editor.rememberCatPainter
 import com.dede.android_eggs.cat_editor.editor.renderToBitmap
+import com.dede.android_eggs.cat_editor.ui.CatShareSheet
+import com.dede.android_eggs.cat_editor.util.CatShareCode
+import com.dede.android_eggs.cat_editor.util.Utilities.toPrintBitmap
+import com.dede.android_eggs.cat_editor.util.buildCommunityPostUrl
 import com.dede.android_eggs.composable.appbar.HazeScaffold
 import com.dede.android_eggs.composable.only
 import com.dede.android_eggs.composable.plus
@@ -243,7 +250,8 @@ internal fun CatGalleryScreen(
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var selectedFilterKey by rememberSaveable(initialFilter) { mutableStateOf(initialFilter) }
     var activeActionsKey by remember { mutableStateOf<String?>(null) }
-    val shareCat = rememberShareGalleryCatAction()
+    var shareSheetTarget by remember { mutableStateOf<NekoGalleryCat?>(null) }
+    val exportActions = rememberGalleryCatExportActions()
 
     LaunchedEffect(activeActionsKey) {
         if (activeActionsKey != null) {
@@ -371,15 +379,16 @@ internal fun CatGalleryScreen(
                                     }
                                 },
                                 onLongClick = {
-                                    activeActionsKey = if (actionsVisible) null else itemKey
+                                    if (item.favoriteId != null) {
+                                        activeActionsKey = if (actionsVisible) null else itemKey
+                                    } else {
+                                        activeActionsKey = null
+                                        shareSheetTarget = item
+                                    }
                                 },
                                 onShareClick = {
                                     activeActionsKey = null
-                                    shareCat(item)
-                                },
-                                onCopySeedClick = {
-                                    activeActionsKey = null
-                                    context.copy(item.seed.toString())
+                                    shareSheetTarget = item
                                 },
                                 onDeleteClick = item.favoriteId?.let { favoriteId ->
                                     {
@@ -393,6 +402,27 @@ internal fun CatGalleryScreen(
                 }
             }
         }
+    }
+
+    val target = shareSheetTarget
+    if (target != null) {
+        CatShareSheet(
+            visible = true,
+            cat = target.cat,
+            catName = target.name,
+            onDismiss = { shareSheetTarget = null },
+            onShareClick = { exportActions.share(target) },
+            onSaveClick = { exportActions.save(target) },
+            onPostToCommunityClick = { exportActions.postToCommunity(target) },
+            onCopyShareLinkClick = {
+                val shareLink = CatShareCode.encode(target.seed, target.cat.colors)
+                context.copy(shareLink)
+            },
+            onCopySeedClick = {
+                context.copy(target.seed.toString())
+            },
+            onPrintClick = { exportActions.print(target) },
+        )
     }
 }
 
@@ -519,17 +549,29 @@ private fun CatGalleryFilterRow(
     }
 }
 
-@Composable
-private fun rememberShareGalleryCatAction(): (NekoGalleryCat) -> Unit {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var isSharing by remember { mutableStateOf(false) }
+private class GalleryCatExportActions(
+    val save: (NekoGalleryCat) -> Unit,
+    val share: (NekoGalleryCat) -> Unit,
+    val postToCommunity: (NekoGalleryCat) -> Unit,
+    val print: (NekoGalleryCat) -> Unit,
+)
 
-    fun executeShare(item: NekoGalleryCat) {
-        if (isSharing) {
+@Composable
+private fun rememberGalleryCatExportActions(): GalleryCatExportActions {
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val newDiscussionUrl = context.getString(R.string.url_cat_community_new)
+    val scope = rememberCoroutineScope()
+    var isProcessing by remember { mutableStateOf(false) }
+
+    fun executeSave(
+        item: NekoGalleryCat,
+        onCatSaved: ((uri: Uri, item: NekoGalleryCat) -> Unit)? = null,
+    ) {
+        if (isProcessing) {
             return
         }
-        isSharing = true
+        isProcessing = true
         scope.launch {
             try {
                 val bitmap = withContext(Dispatchers.Default) {
@@ -537,12 +579,13 @@ private fun rememberShareGalleryCatAction(): (NekoGalleryCat) -> Unit {
                 }
                 val uri = ShareCatUtils.saveCat(context, bitmap, item.name)
                 if (uri != null) {
-                    ShareCatUtils.shareCatOnly(context, uri, item.name)
+                    context.toast("🐱")
+                    onCatSaved?.invoke(uri, item)
                 } else {
                     context.toast("🚫")
                 }
             } finally {
-                isSharing = false
+                isProcessing = false
             }
         }
     }
@@ -553,10 +596,61 @@ private fun rememberShareGalleryCatAction(): (NekoGalleryCat) -> Unit {
         onDenied = { context.toast("🚫") },
     )
 
-    return { item ->
-        if (!isSharing) {
-            permissionRequester.request { executeShare(item) }
+    fun runAfterSave(
+        item: NekoGalleryCat,
+        onCatSaved: ((uri: Uri, item: NekoGalleryCat) -> Unit)? = null,
+    ) {
+        if (!isProcessing) {
+            permissionRequester.request { executeSave(item, onCatSaved) }
         }
+    }
+
+    val currentPrint: (NekoGalleryCat) -> Unit = { item ->
+        if (!isProcessing) {
+            if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_PRINTING)) {
+                context.toast("🚫")
+            } else {
+                isProcessing = true
+                scope.launch {
+                    try {
+                        val bitmap = withContext(Dispatchers.Default) {
+                            item.cat.renderToBitmap(EXPORT_BITMAP_SIZE).toPrintBitmap()
+                        }
+                        PrintHelper(context).apply {
+                            scaleMode = PrintHelper.SCALE_MODE_FIT
+                        }.printBitmap(item.name, bitmap)
+                    } catch (_: RuntimeException) {
+                        context.toast("🚫")
+                    } finally {
+                        isProcessing = false
+                    }
+                }
+            }
+        }
+    }
+
+    return remember(context, uriHandler, newDiscussionUrl, isProcessing) {
+        GalleryCatExportActions(
+            save = { item -> runAfterSave(item) },
+            share = { item ->
+                val shareLink = CatShareCode.encode(item.seed, item.cat.colors)
+                runAfterSave(item) { uri, target ->
+                    ShareCatUtils.shareCatOnly(context, uri, target.name, shareLink)
+                }
+            },
+            postToCommunity = { item ->
+                val shareLink = CatShareCode.encode(item.seed, item.cat.colors)
+                runAfterSave(item) { _, target ->
+                    val postUrl = buildCommunityPostUrl(
+                        baseUrl = newDiscussionUrl,
+                        catName = target.name,
+                        shareLink = shareLink,
+                    )
+                    uriHandler.openUri(postUrl)
+                }
+            },
+            print = currentPrint,
+        )
     }
 }
 
@@ -568,7 +662,6 @@ private fun CatGalleryCard(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onShareClick: () -> Unit,
-    onCopySeedClick: () -> Unit,
     onDeleteClick: (() -> Unit)? = null,
 ) {
     val cardShape = RoundedCornerShape(16.dp)
@@ -637,48 +730,36 @@ private fun CatGalleryCard(
                         }
                     }
                 }
-                if (actionsVisible) {
+                if (actionsVisible && onDeleteClick != null) {
                     Surface(
                         modifier = Modifier.align(Alignment.BottomCenter),
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = colorScheme.surfaceContainerHighest.copy(alpha = 0.92f),
                     ) {
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             IconButton(
                                 onClick = onShareClick,
-                                modifier = Modifier.size(34.dp),
+                                modifier = Modifier.size(40.dp),
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Share,
                                     contentDescription = stringResource(StringR.string.label_share),
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(22.dp),
                                 )
                             }
                             IconButton(
-                                onClick = onCopySeedClick,
-                                modifier = Modifier.size(34.dp),
+                                onClick = onDeleteClick,
+                                modifier = Modifier.size(40.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.ContentCopy,
-                                    contentDescription = stringResource(StringR.string.cat_editor_action_copy_seed),
-                                    modifier = Modifier.size(18.dp),
+                                    imageVector = Icons.Rounded.DeleteOutline,
+                                    contentDescription = stringResource(StringR.string.cat_editor_action_unfavorite),
+                                    tint = colorScheme.error,
+                                    modifier = Modifier.size(22.dp),
                                 )
-                            }
-                            if (onDeleteClick != null) {
-                                IconButton(
-                                    onClick = onDeleteClick,
-                                    modifier = Modifier.size(34.dp),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.DeleteOutline,
-                                        contentDescription = stringResource(StringR.string.cat_editor_action_unfavorite),
-                                        tint = colorScheme.error,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
                             }
                         }
                     }

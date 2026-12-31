@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Balik secara horizontal</string>
     <string name="cat_editor_action_reset_view">Atur ulang tampilan</string>
     <string name="cat_editor_community">Komunitas kucing</string>
+    <string name="cat_editor_action_post_community">Posting ke komunitas</string>
     <string name="cat_gallery">Galeri kucing</string>
     <string name="cat_gallery_search_hint">Cari berdasarkan nama atau seed…</string>
     <string name="cat_gallery_filter_all">Semua</string>

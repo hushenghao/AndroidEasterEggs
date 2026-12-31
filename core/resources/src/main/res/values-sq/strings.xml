@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Kthe horizontalisht</string>
     <string name="cat_editor_action_reset_view">Rivendos pamjen</string>
     <string name="cat_editor_community">Komuniteti i maceve</string>
+    <string name="cat_editor_action_post_community">Posto në komunitet</string>
     <string name="cat_gallery">Galeria e maceve</string>
     <string name="cat_gallery_search_hint">Kërko sipas emrit ose seed…</string>
     <string name="cat_gallery_filter_all">Të gjitha</string>

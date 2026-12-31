@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Отразить по горизонтали</string>
     <string name="cat_editor_action_reset_view">Сбросить вид</string>
     <string name="cat_editor_community">Сообщество котиков</string>
+    <string name="cat_editor_action_post_community">Опубликовать в сообществе</string>
     <string name="cat_gallery">Галерея котов</string>
     <string name="cat_gallery_search_hint">Поиск по имени или seed…</string>
     <string name="cat_gallery_filter_all">Все</string>

@@ -87,7 +87,8 @@
 
 ### 4.2 图标遮罩形状（`:core:icon-shape`）
 
-- 统一通过 `IconShapePrefUtil.getIconShape()` 获取用户当前选择的遮罩形状（应用于桌面图标预览、设置项前置图标 `SettingPrefIcon`、卡片快捷方式按钮等）。
+- 统一通过 `IconShapePrefUtil.getIconShape()` 获取用户当前选择的遮罩形状（应用于桌面图标预览、设置项前置图标 `SettingPrefIcon`、卡片快捷方式按钮，以及新建或重构的弹窗/底部面板中的图标底托与头像/缩略图容器，如 `CatShareSheet` 等），不得在图标容器上硬编码 `CircleShape`。
+- 文字胶囊标签（如状态 `Chip`、种子号标签）仍使用 `CircleShape`，与图标遮罩容器区分。
 - **`shapeSpecs` 列表只允许在末尾追加**：当前选中的形状以列表下标形式持久化在 `AppSettings.iconShape`（`pref_key_override_icon_shape`），在中间插入新形状会导致后续索引漂移，静默改变已有用户安装的图标形状。
 
 ---

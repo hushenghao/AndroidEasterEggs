@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Retourner horizontalement</string>
     <string name="cat_editor_action_reset_view">Réinitialiser la vue</string>
     <string name="cat_editor_community">Communauté des chats</string>
+    <string name="cat_editor_action_post_community">Publier dans la communauté</string>
     <string name="cat_gallery">Galerie de chats</string>
     <string name="cat_gallery_search_hint">Rechercher par nom ou seed…</string>
     <string name="cat_gallery_filter_all">Tous</string>

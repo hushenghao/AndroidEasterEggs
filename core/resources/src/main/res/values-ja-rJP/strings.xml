@@ -109,6 +109,7 @@
     <string name="cat_editor_action_mirror">左右反転</string>
     <string name="cat_editor_action_reset_view">表示をリセット</string>
     <string name="cat_editor_community">猫コミュニティ</string>
+    <string name="cat_editor_action_post_community">コミュニティに投稿</string>
     <string name="cat_gallery">ネコギャラリー</string>
     <string name="cat_gallery_search_hint">名前またはシードで検索…</string>
     <string name="cat_gallery_filter_all">すべて</string>

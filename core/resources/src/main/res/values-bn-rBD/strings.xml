@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">অনুভূমিকভাবে ফ্লিপ করুন</string>
     <string name="cat_editor_action_reset_view">ভিউ রিসেট করুন</string>
     <string name="cat_editor_community">বিড়াল কমিউনিটি</string>
+    <string name="cat_editor_action_post_community">কমিউনিটিতে পোস্ট করুন</string>
     <string name="cat_gallery">বিড়ালের গ্যালারি</string>
     <string name="cat_gallery_search_hint">নাম বা সিড দিয়ে খুঁজুন…</string>
     <string name="cat_gallery_filter_all">সব</string>

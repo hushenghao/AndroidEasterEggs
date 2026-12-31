@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Yatay çevir</string>
     <string name="cat_editor_action_reset_view">Görünümü sıfırla</string>
     <string name="cat_editor_community">Kedi topluluğu</string>
+    <string name="cat_editor_action_post_community">Toplulukta paylaş</string>
     <string name="cat_gallery">Kedi galerisi</string>
     <string name="cat_gallery_search_hint">Ada veya seed\'e göre ara…</string>
     <string name="cat_gallery_filter_all">Tümü</string>

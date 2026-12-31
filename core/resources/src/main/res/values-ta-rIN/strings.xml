@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">கிடைமட்டமாகத் திருப்பு</string>
     <string name="cat_editor_action_reset_view">பார்வையை மீட்டமை</string>
     <string name="cat_editor_community">பூனை சமூகம்</string>
+    <string name="cat_editor_action_post_community">சமூகத்தில் இடுகையிடு</string>
     <string name="cat_gallery">பூனை காட்சியகம்</string>
     <string name="cat_gallery_search_hint">பெயர் அல்லது seed மூலம் தேடு…</string>
     <string name="cat_gallery_filter_all">அனைத்தும்</string>

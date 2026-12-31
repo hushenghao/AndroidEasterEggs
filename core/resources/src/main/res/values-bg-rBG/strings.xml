@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">Хоризонтално обръщане</string>
     <string name="cat_editor_action_reset_view">Нулиране на изгледа</string>
     <string name="cat_editor_community">Общност за котки</string>
+    <string name="cat_editor_action_post_community">Публикуване в общността</string>
     <string name="cat_gallery">Галерия с котки</string>
     <string name="cat_gallery_search_hint">Търсене по име или seed…</string>
     <string name="cat_gallery_filter_all">Всички</string>

@@ -1,12 +1,11 @@
 package com.dede.android_eggs.cat_editor
 
-import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Pets
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme.colorScheme
@@ -38,10 +37,9 @@ import com.dede.android_eggs.cat_editor.editor.CatEditorRecords
 import com.dede.android_eggs.cat_editor.editor.CatEditorRecords.Companion.rememberCatEditorRecords
 import com.dede.android_eggs.cat_editor.editor.rememberCatEditorController
 import com.dede.android_eggs.cat_editor.gallery.CatGalleryResult
-import com.dede.android_eggs.cat_editor.model.CatParts
 import com.dede.android_eggs.cat_editor.ui.CatEditorFloatingToolbar
 import com.dede.android_eggs.cat_editor.ui.CatSeedInputDialog
-import com.dede.android_eggs.cat_editor.ui.CatSvgCodeDialog
+import com.dede.android_eggs.cat_editor.ui.CatShareSheet
 import com.dede.android_eggs.cat_editor.ui.ZoomHapticFeedback
 import com.dede.android_eggs.cat_editor.ui.ZoomValuePopup
 import com.dede.android_eggs.cat_editor.util.CaptureControllerDelegate.Companion.rememberCaptureControllerDelegate
@@ -215,8 +213,7 @@ internal fun CatEditorScreen(
         }
     }
 
-    var catSvgDialogVisible by remember { mutableStateOf(false) }
-    var catSvgText by remember { mutableStateOf("") }
+    var shareSheetVisible by remember { mutableStateOf(false) }
 
     val saveCatAction = rememberSaveCatAction(
         catName = catName,
@@ -234,12 +231,12 @@ internal fun CatEditorScreen(
         actions = {
             IconButton(
                 onClick = dropUnlessResumed {
-                    uriHandler.openUri(communityUrl)
+                    shareSheetVisible = true
                 },
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Forum,
-                    contentDescription = stringResource(StringR.string.cat_editor_community),
+                    imageVector = Icons.Rounded.Share,
+                    contentDescription = stringResource(StringR.string.label_share),
                     tint = colorScheme.onSurface
                 )
             }
@@ -310,21 +307,34 @@ internal fun CatEditorScreen(
                 onDismiss = { inputSeedDialogVisible = false }
             )
 
-            CatSvgCodeDialog(
-                visible = catSvgDialogVisible,
-                cat = remember(
+            val currentCat = remember(
+                catSeed,
+                catEditorController.colorList,
+                catEditorController.isMirrorMode
+            ) {
+                Cat.createCat(
                     catSeed,
                     catEditorController.colorList,
                     catEditorController.isMirrorMode
-                ) {
-                    Cat.createCat(
-                        catSeed,
-                        catEditorController.colorList,
-                        catEditorController.isMirrorMode
-                    )
+                )
+            }
+
+            CatShareSheet(
+                visible = shareSheetVisible,
+                cat = currentCat,
+                catName = catName,
+                onDismiss = { shareSheetVisible = false },
+                onShareClick = saveCatAction.share,
+                onSaveClick = saveCatAction.save,
+                onPostToCommunityClick = saveCatAction.postToCommunity,
+                onCopyShareLinkClick = {
+                    val shareLink = CatShareCode.encode(catSeed, catEditorController.colorList)
+                    context.copy(shareLink)
                 },
-                svg = catSvgText,
-                onDismiss = { catSvgDialogVisible = false },
+                onCopySeedClick = {
+                    context.copy(catSeed.toString())
+                },
+                onPrintClick = printCatAction,
             )
 
             CatEditorFloatingToolbar(
@@ -372,23 +382,9 @@ internal fun CatEditorScreen(
                 onRefreshClick = {
                     updateCatSeed(Utilities.randomSeed())
                 },
-                onSaveClick = saveCatAction.save,
-                onShareClick = saveCatAction.share,
-                onCopySeedClick = {
-                    context.copy(catSeed.toString())
+                onCommunityClick = {
+                    uriHandler.openUri(communityUrl)
                 },
-                onCopyShareLinkClick = {
-                    val shareLink = CatShareCode.encode(catSeed, catEditorController.colorList)
-                    context.copy(shareLink)
-                },
-                onExportSvgClick = {
-                    catSvgText = CatParts.toSvg(
-                        catEditorController.colorList, catEditorController.isMirrorMode
-                    )
-                    Log.i("CatEditor", "\n" + catSvgText)
-                    catSvgDialogVisible = true
-                },
-                onPrintClick = printCatAction,
                 isGridVisible = catEditorController.isGridVisible,
                 onToggleGridClick = {
                     catEditorController.isGridVisible = !catEditorController.isGridVisible

@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">พลิกแนวนอน</string>
     <string name="cat_editor_action_reset_view">รีเซ็ตมุมมอง</string>
     <string name="cat_editor_community">ชุมชนแมว</string>
+    <string name="cat_editor_action_post_community">โพสต์ไปยังชุมชน</string>
     <string name="cat_gallery">แกลเลอรีแมว</string>
     <string name="cat_gallery_search_hint">ค้นหาตามชื่อหรือ seed…</string>
     <string name="cat_gallery_filter_all">ทั้งหมด</string>

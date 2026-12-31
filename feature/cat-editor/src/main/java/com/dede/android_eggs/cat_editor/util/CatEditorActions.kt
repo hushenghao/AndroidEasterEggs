@@ -11,17 +11,44 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.core.net.toUri
 import androidx.print.PrintHelper
+import com.dede.android_eggs.cat_editor.R
 import com.dede.android_eggs.cat_editor.util.Utilities.toPrintBitmap
 import com.dede.android_eggs.composable.rememberPermissionRequester
 import com.dede.basic.toast
 import com.dede.basic.utils.ShareCatUtils
 import kotlinx.coroutines.launch
 
+private const val COMMUNITY_DISCUSSION_CATEGORY = "cat-showcase"
+
 internal class SaveCatAction(
     val save: () -> Unit,
     val share: () -> Unit,
+    val postToCommunity: () -> Unit,
 )
+
+internal fun buildCommunityPostUrl(
+    baseUrl: String,
+    catName: String,
+    shareLink: String,
+    category: String = COMMUNITY_DISCUSSION_CATEGORY,
+): String {
+    val body = buildString {
+        if (shareLink.isNotBlank()) {
+            append(shareLink)
+            append("\n\n")
+        }
+        append("<!-- Attach your saved cat image from the Cats album here -->")
+    }
+    return baseUrl.toUri().buildUpon()
+        .appendQueryParameter("category", category)
+        .appendQueryParameter("title", catName)
+        .appendQueryParameter("body", body)
+        .build()
+        .toString()
+}
 
 @Composable
 internal fun rememberSaveCatAction(
@@ -30,6 +57,8 @@ internal fun rememberSaveCatAction(
     shareTextProvider: (() -> String)? = null,
 ): SaveCatAction {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val newDiscussionUrl = context.getString(R.string.url_cat_community_new)
     val scope = rememberCoroutineScope()
     var isSaving by remember { mutableStateOf(false) }
 
@@ -55,27 +84,43 @@ internal fun rememberSaveCatAction(
         onDenied = { context.toast("🚫") },
     )
 
-    val currentSave: () -> Unit = {
+    fun runAfterSave(onCatSaved: ((bitmap: Bitmap, uri: Uri?, catName: String) -> Unit)? = null) {
         if (!isSaving) {
-            permissionRequester.request { executeSave() }
+            permissionRequester.request { executeSave(onCatSaved) }
         }
     }
 
+    val currentSave: () -> Unit = {
+        runAfterSave()
+    }
+
     val currentShare: () -> Unit = {
-        if (!isSaving) {
-            permissionRequester.request {
-                val shareText = shareTextProvider?.invoke()
-                executeSave { _, uri, name ->
-                    if (uri != null) {
-                        ShareCatUtils.shareCatOnly(context, uri, name, shareText)
-                    }
-                }
+        val shareText = shareTextProvider?.invoke()
+        runAfterSave { _, uri, name ->
+            if (uri != null) {
+                ShareCatUtils.shareCatOnly(context, uri, name, shareText)
             }
         }
     }
 
-    return remember(catName, captureController, shareTextProvider, isSaving) {
-        SaveCatAction(save = currentSave, share = currentShare)
+    val currentPostToCommunity: () -> Unit = {
+        val shareLink = shareTextProvider?.invoke().orEmpty()
+        runAfterSave { _, _, name ->
+            val postUrl = buildCommunityPostUrl(
+                baseUrl = newDiscussionUrl,
+                catName = name,
+                shareLink = shareLink,
+            )
+            uriHandler.openUri(postUrl)
+        }
+    }
+
+    return remember(catName, captureController, shareTextProvider, newDiscussionUrl, isSaving) {
+        SaveCatAction(
+            save = currentSave,
+            share = currentShare,
+            postToCommunity = currentPostToCommunity,
+        )
     }
 }
 

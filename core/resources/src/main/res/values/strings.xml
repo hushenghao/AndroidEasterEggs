@@ -117,6 +117,7 @@
     <string name="cat_editor_action_mirror">Flip horizontally</string>
     <string name="cat_editor_action_reset_view">Reset view</string>
     <string name="cat_editor_community">Cat community</string>
+    <string name="cat_editor_action_post_community">Post to community</string>
 
     <string name="cat_gallery">Cat gallery</string>
     <string name="cat_gallery_search_hint">Search by name or seed…</string>

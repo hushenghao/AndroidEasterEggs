@@ -13,21 +13,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CenterFocusWeak
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Draw
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Flip
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.GridOff
 import androidx.compose.material.icons.rounded.GridOn
-import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Print
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AppBarRow
 import androidx.compose.material3.AppBarScope
 import androidx.compose.material3.DropdownMenuItem
@@ -78,12 +73,7 @@ internal fun CatEditorFloatingToolbar(
     isFavoriteProcessing: Boolean,
     onFavoriteClick: () -> Unit,
     onRefreshClick: () -> Unit,
-    onSaveClick: () -> Unit,
-    onShareClick: () -> Unit,
-    onCopySeedClick: () -> Unit,
-    onCopyShareLinkClick: () -> Unit,
-    onExportSvgClick: () -> Unit,
-    onPrintClick: () -> Unit,
+    onCommunityClick: () -> Unit,
     isGridVisible: Boolean,
     onToggleGridClick: () -> Unit,
     onResetViewClick: () -> Unit,
@@ -99,16 +89,11 @@ internal fun CatEditorFloatingToolbar(
             StringR.string.cat_editor_action_favorite
         }
     )
-    val saveLabel = stringResource(StringR.string.cat_editor_action_save)
     val mirrorLabel = stringResource(StringR.string.cat_editor_action_mirror)
     val gridLabel = stringResource(StringR.string.cat_editor_action_grid)
-    val shareLabel = stringResource(StringR.string.label_share)
+    val communityLabel = stringResource(StringR.string.cat_editor_community)
     val resetViewLabel = stringResource(StringR.string.cat_editor_action_reset_view)
-    val copySeedLabel = stringResource(StringR.string.cat_editor_action_copy_seed)
-    val copyShareLinkLabel = stringResource(StringR.string.cat_editor_action_copy_share_link)
-    val exportSvgLabel = stringResource(StringR.string.cat_editor_action_export_svg)
     val inputSeedLabel = stringResource(StringR.string.cat_editor_input_seed)
-    val printLabel = stringResource(StringR.string.cat_editor_action_print)
     val randomLabel = stringResource(StringR.string.cat_editor_action_random)
     val overflowDescription = stringResource(StringR.string.label_more_options)
 
@@ -228,17 +213,6 @@ internal fun CatEditorFloatingToolbar(
                     }
 
                     actionItem(
-                        onClick = onSaveClick,
-                        label = saveLabel,
-                        tooltipShape = tooltipShape,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Save,
-                            contentDescription = saveLabel,
-                        )
-                    }
-
-                    actionItem(
                         onClick = onMirrorClick,
                         label = mirrorLabel,
                         tooltipShape = tooltipShape,
@@ -270,17 +244,6 @@ internal fun CatEditorFloatingToolbar(
                     }
 
                     actionItem(
-                        onClick = onShareClick,
-                        label = shareLabel,
-                        tooltipShape = tooltipShape,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Share,
-                            contentDescription = shareLabel,
-                        )
-                    }
-
-                    actionItem(
                         onClick = onResetViewClick,
                         label = resetViewLabel,
                         tooltipShape = tooltipShape,
@@ -288,39 +251,6 @@ internal fun CatEditorFloatingToolbar(
                         Icon(
                             imageVector = Icons.Rounded.CenterFocusWeak,
                             contentDescription = resetViewLabel,
-                        )
-                    }
-
-                    actionItem(
-                        onClick = onCopySeedClick,
-                        label = copySeedLabel,
-                        tooltipShape = tooltipShape,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = copySeedLabel,
-                        )
-                    }
-
-                    actionItem(
-                        onClick = onCopyShareLinkClick,
-                        label = copyShareLinkLabel,
-                        tooltipShape = tooltipShape,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Link,
-                            contentDescription = copyShareLinkLabel,
-                        )
-                    }
-
-                    actionItem(
-                        onClick = onExportSvgClick,
-                        label = exportSvgLabel,
-                        tooltipShape = tooltipShape,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Code,
-                            contentDescription = exportSvgLabel,
                         )
                     }
 
@@ -336,13 +266,13 @@ internal fun CatEditorFloatingToolbar(
                     }
 
                     actionItem(
-                        onClick = onPrintClick,
-                        label = printLabel,
+                        onClick = onCommunityClick,
+                        label = communityLabel,
                         tooltipShape = tooltipShape,
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Print,
-                            contentDescription = printLabel,
+                            imageVector = Icons.Rounded.Forum,
+                            contentDescription = communityLabel,
                         )
                     }
                 }

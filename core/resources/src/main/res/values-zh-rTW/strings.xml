@@ -107,6 +107,7 @@
     <string name="cat_editor_action_mirror">水平翻轉</string>
     <string name="cat_editor_action_reset_view">重設檢視</string>
     <string name="cat_editor_community">貓咪社群</string>
+    <string name="cat_editor_action_post_community">發佈到社群</string>
     <string name="cat_gallery">貓咪圖鑑</string>
     <string name="cat_gallery_search_hint">依名稱或 seed 搜尋…</string>
     <string name="cat_gallery_filter_all">全部</string>
