@@ -8,7 +8,6 @@ import androidx.room3.ColumnTypeConverter
 import androidx.room3.ColumnTypeConverters
 import androidx.room3.Dao
 import androidx.room3.Database
-import androidx.room3.Delete
 import androidx.room3.Entity
 import androidx.room3.Ignore
 import androidx.room3.Insert
@@ -76,8 +75,8 @@ internal class CatRepository @Inject constructor(
 
     suspend fun forget(seed: Long, colors: List<Color>? = null) {
         withContext(Dispatchers.IO) {
-            val cat = createCat(seed, colors)
-            db.catDao().forget(cat)
+            val resolvedColors = colors ?: CatPartColors.colors(seed).toList()
+            db.catDao().forget(seed, resolvedColors)
         }
     }
 
@@ -159,8 +158,8 @@ internal interface CatDao {
     @Query("DELETE FROM remember_cats WHERE id = :id")
     suspend fun forgetById(id: Long)
 
-    @Delete
-    suspend fun forget(cat: Cat)
+    @Query("DELETE FROM remember_cats WHERE seed = :seed AND colors = :colors")
+    suspend fun forget(seed: Long, colors: List<Color>)
 
     @Query("SELECT EXISTS(SELECT * FROM remember_cats WHERE seed = :seed AND colors = :colors LIMIT 1)")
     suspend fun isFavorite(seed: Long, colors: List<Color>?): Boolean
@@ -184,6 +183,18 @@ internal class CatColorsConverter {
 
     @ColumnTypeConverter
     fun stringToColors(string: String?): List<Color>? {
-        return string?.split(",")?.map { Color(it.toInt()) }
+        if (string.isNullOrBlank()) {
+            return null
+        }
+        val parts = string.split(",")
+        if (parts.size != CatPartColors.COLOR_SIZE) {
+            return null
+        }
+        val colors = ArrayList<Color>(parts.size)
+        for (part in parts) {
+            val argb = part.trim().toIntOrNull() ?: return null
+            colors.add(Color(argb))
+        }
+        return colors
     }
 }

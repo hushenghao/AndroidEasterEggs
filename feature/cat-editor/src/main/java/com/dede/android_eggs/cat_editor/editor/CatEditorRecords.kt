@@ -62,6 +62,10 @@ internal class CatEditorRecords(private val maxSize: Int, recordIndex: Int = 0) 
             return ColorsRecord(ArrayList(colors), seed)
         }
 
+        fun colorPatch(partIndex: Int, oldColor: Color, newColor: Color, seed: Long): Record {
+            return ColorPatchRecord(partIndex, oldColor.toArgb(), newColor.toArgb(), seed)
+        }
+
         @Composable
         fun rememberCatEditorRecords(maxSize: Int = 50, firstRecord: Record? = null): CatEditorRecords {
             return rememberSaveable(saver = SaverImpl) {
@@ -86,7 +90,7 @@ internal class CatEditorRecords(private val maxSize: Int, recordIndex: Int = 0) 
         abstract fun restore(controller: CatEditorController, seedState: MutableLongState)
     }
 
-    private class ColorsRecord(private val colors: List<Color>, seed: Long) : Record(seed) {
+    internal class ColorsRecord(internal val colors: List<Color>, seed: Long) : Record(seed) {
         override fun restore(controller: CatEditorController, seedState: MutableLongState) {
             seedState.longValue = seed
             controller.updateColors(colors)
@@ -119,6 +123,57 @@ internal class CatEditorRecords(private val maxSize: Int, recordIndex: Int = 0) 
             }
 
             override fun newArray(size: Int): Array<ColorsRecord?> {
+                return arrayOfNulls(size)
+            }
+        }
+    }
+
+    /**
+     * Compact incremental record for a single part color edit.
+     * Stores only the slot index and ARGB delta instead of duplicating all 27 colors.
+     */
+    internal class ColorPatchRecord(
+        val partIndex: Int,
+        val oldArgb: Int,
+        val newArgb: Int,
+        seed: Long,
+    ) : Record(seed) {
+        override fun restore(controller: CatEditorController, seedState: MutableLongState) {
+            seedState.longValue = seed
+            // Standalone restore should not normally be called; CatEditorRecords resolves patches
+            // into full ColorsRecord snapshots before returning from goBack()/goNext().
+            val colors = controller.colorList.toMutableList()
+            if (partIndex in colors.indices) {
+                colors[partIndex] = Color(newArgb)
+                controller.updateColors(colors)
+            }
+        }
+
+        override fun toString(): String {
+            return "ColorPatchRecord(partIndex=$partIndex, old=${Integer.toHexString(oldArgb)}, new=${Integer.toHexString(newArgb)}, seed=$seed)"
+        }
+
+        override fun describeContents(): Int {
+            return 0
+        }
+
+        override fun writeToParcel(dest: Parcel, flags: Int) {
+            dest.writeInt(partIndex)
+            dest.writeInt(oldArgb)
+            dest.writeInt(newArgb)
+            dest.writeLong(seed)
+        }
+
+        companion object CREATOR : Parcelable.Creator<ColorPatchRecord> {
+            override fun createFromParcel(parcel: Parcel): ColorPatchRecord {
+                val partIndex = parcel.readInt()
+                val oldArgb = parcel.readInt()
+                val newArgb = parcel.readInt()
+                val seed = parcel.readLong()
+                return ColorPatchRecord(partIndex, oldArgb, newArgb, seed)
+            }
+
+            override fun newArray(size: Int): Array<ColorPatchRecord?> {
                 return arrayOfNulls(size)
             }
         }
@@ -162,6 +217,8 @@ internal class CatEditorRecords(private val maxSize: Int, recordIndex: Int = 0) 
 
     val recordCount: Int get() = records.size
 
+    internal fun rawRecordAt(index: Int): Record? = records.getOrNull(index)
+
     fun canGoBack(): Boolean {
         return recordIndex > 0
     }
@@ -174,16 +231,56 @@ internal class CatEditorRecords(private val maxSize: Int, recordIndex: Int = 0) 
         return records.getOrNull(index)
     }
 
+    private fun resolveRecord(index: Int): Record? {
+        val target = records.getOrNull(index) ?: return null
+        if (target !is ColorPatchRecord) {
+            return target
+        }
+        var snapshotIndex = index
+        while (snapshotIndex > 0 && records[snapshotIndex] is ColorPatchRecord) {
+            snapshotIndex--
+        }
+        val base = records[snapshotIndex]
+        val colors = when (base) {
+            is ColorsRecord -> base.colors.toMutableList()
+            is SeedRecord -> CatPartColors.colors(base.seed).toMutableList()
+            else -> CatPartColors.colors(target.seed).toMutableList()
+        }
+        for (i in (snapshotIndex + 1)..index) {
+            val step = records[i]
+            if (step is ColorPatchRecord && step.partIndex in colors.indices) {
+                colors[step.partIndex] = Color(step.newArgb)
+            }
+        }
+        return ColorsRecord(colors, target.seed)
+    }
+
     fun goBack(): Record? {
-        return getRecord(--recordIndex).apply {
+        if (!canGoBack()) {
+            return null
+        }
+        return resolveRecord(--recordIndex).apply {
             Log.i(TAG, "goBack, index: $recordIndex, count: $recordCount")
         }
     }
 
     fun goNext(): Record? {
-        return getRecord(++recordIndex).apply {
+        if (!canGoNext()) {
+            return null
+        }
+        return resolveRecord(++recordIndex).apply {
             Log.i(TAG, "goNext, index: $recordIndex, count: $recordCount")
         }
+    }
+
+    fun addColorChange(partIndex: Int, oldColor: Color, newColor: Color, seed: Long) {
+        if (oldColor.toArgb() == newColor.toArgb()) {
+            return
+        }
+        if (records.isEmpty()) {
+            addRecord(SeedRecord(seed))
+        }
+        addRecord(colorPatch(partIndex, oldColor, newColor, seed))
     }
 
     fun addRecord(record: Record) {
@@ -196,6 +293,13 @@ internal class CatEditorRecords(private val maxSize: Int, recordIndex: Int = 0) 
         records.addLast(record)
 
         while (records.size > maxSize) {
+            // Keep index 0 as a full snapshot so remaining patch records always have a base.
+            if (records.size > 1 && records[1] is ColorPatchRecord) {
+                val materialized = resolveRecord(1)
+                if (materialized != null) {
+                    records[1] = materialized
+                }
+            }
             records.removeFirst()
         }
         recordIndex = records.size - 1

@@ -9,6 +9,10 @@ android {
     room3 {
         schemaDirectory("$projectDir/schemas")
     }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
