@@ -2,6 +2,7 @@
 # -*- coding: UTF-8 -*-
 
 import re
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -118,15 +119,19 @@ def output_fastlane_changelog(changelog_md: str, output_dir: str) -> None:
 
     if version_name != changelog_version_name:
         raise ValueError(
-            f"Not found App changelog, App version_name: {version_name}, "
-            f"Changelog version_name: {changelog_version_name}"
+            f"Version mismatch in {getpath(changelog_md)}: "
+            f"app versionName={version_name}, changelog version={changelog_version_name}"
         )
     if not changelog:
-        raise ValueError("Changelog isEmpty!")
+        raise ValueError(f"Changelog is empty for version {version_name}: {getpath(changelog_md)}")
     if len(changelog) > MAX_CHANGELOG_LENGTH:
+        line_details = "\n".join(
+            f"  ({len(line)} chars) {line}" for line in changelog.splitlines()
+        )
         raise ValueError(
-            f"Changelog length: {len(changelog)}, exceeds the max limit {MAX_CHANGELOG_LENGTH}, "
-            f"Google Play will reject the release notes, please shorten it: {changelog_md}"
+            f"Changelog length {len(changelog)} exceeds the max limit {MAX_CHANGELOG_LENGTH} "
+            f"(+{len(changelog) - MAX_CHANGELOG_LENGTH} chars) in {getpath(changelog_md)}.\n"
+            f"Google Play will reject the release notes, please shorten it:\n{line_details}"
         )
 
     output_path = output_changelog_txt(getpath(output_dir), version_code, changelog)
@@ -134,8 +139,12 @@ def output_fastlane_changelog(changelog_md: str, output_dir: str) -> None:
 
 
 def main():
-    output_fastlane_changelog(CHANGELOG_MD_EN, OUTPUT_DIR_EN)
-    output_fastlane_changelog(CHANGELOG_MD_ZH, OUTPUT_DIR_ZH)
+    try:
+        output_fastlane_changelog(CHANGELOG_MD_EN, OUTPUT_DIR_EN)
+        output_fastlane_changelog(CHANGELOG_MD_ZH, OUTPUT_DIR_ZH)
+    except (ValueError, AssertionError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr, flush=True)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

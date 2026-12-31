@@ -1,14 +1,13 @@
 # 更新日志
 
-### Unreleased
-
-- 在未上线彩蛋卡片底部添加“暂不可玩”标签，并优化 Android 18 时间线弹窗的状态说明与当前里程碑高亮 [#1068](https://github.com/hushenghao/AndroidEasterEggs/issues/1068)
-
 ### v5.8.3 (2026-12-14)
 
-- 为 Android 10 彩蛋添加 Material You 配色，并修复关闭开关时仍跟随系统配色的问题 [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
-- 为 Android 11-13 猫咪控件的饮水碗添加点击随机水位功能 [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)
-- 修复 Android 7.1 及以下版本在设备时区查询年份无夏令时切换时崩溃的问题 [#1067](https://github.com/hushenghao/AndroidEasterEggs/issues/1067)
+- 为 Android 10 添加 Material You 配色并修复关闭开关仍跟随系统配色 [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
+- 为 Android 11-13 猫咪控件饮水碗添加点击随机水位 [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)
+- 未上线彩蛋添加“暂不可玩”标签，优化 Android 18 时间线弹窗 [#1068](https://github.com/hushenghao/AndroidEasterEggs/issues/1068)
+- 猫咪编辑器与图鉴新增统一分享面板，支持网页链接、社区发帖、内联 SVG 与打印
+- 修复 Android 7.1 及以下无夏令时切换时区的崩溃 [#1067](https://github.com/hushenghao/AndroidEasterEggs/issues/1067)
+- 修复猫咪编辑器取消收藏失败，优化颜色解析容错与增量撤销记录
 
 ### v5.8.2 (2026-12-11)
 

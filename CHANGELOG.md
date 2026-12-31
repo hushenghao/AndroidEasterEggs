@@ -1,14 +1,13 @@
 # Changelog
 
-### Unreleased
-
-- Show a "Not yet playable" chip on unplayable development-stage Easter egg cards and add status details with active milestone highlighting to the Android 18 timeline dialog [#1068](https://github.com/hushenghao/AndroidEasterEggs/issues/1068)
-
 ### v5.8.3 (2026-12-14)
 
-- Add Material You egg colors to Android 10 and fix it following system colors when disabled [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
-- Add tap-to-randomize water level to the Android 11-13 Cat Controls water bowl [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)
-- Fix a crash on Android 7.1 and below when the device time zone has no DST transitions in the queried year [#1067](https://github.com/hushenghao/AndroidEasterEggs/issues/1067)
+- Add Material You colors to Android 10 and fix system color fallback [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
+- Add tap-to-randomize water level in Android 11-13 Cat Controls [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)
+- Show "Not yet playable" chips and enhance Android 18 timeline details [#1068](https://github.com/hushenghao/AndroidEasterEggs/issues/1068)
+- Add unified Cat share sheet with links, community posting, SVG view & print
+- Fix DST crash on Android 7.1 and below [#1067](https://github.com/hushenghao/AndroidEasterEggs/issues/1067)
+- Fix Cat editor unfavorite, color parsing, and undo history
 
 ### v5.8.2 (2026-12-11)
 
