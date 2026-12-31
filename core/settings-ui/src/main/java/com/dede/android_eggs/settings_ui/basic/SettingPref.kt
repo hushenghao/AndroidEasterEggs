@@ -47,7 +47,7 @@ fun SettingPref(
             Icon(
                 modifier = Modifier.padding(end = 12.dp),
                 imageVector = trailingContent,
-                contentDescription = title,
+                contentDescription = null,
             )
         },
         onClick = onClick,
@@ -74,7 +74,7 @@ fun SettingPref(
         leadingIcon = {
             SettingPrefIcon(
                 icon = leadingIcon,
-                contentDescription = title,
+                contentDescription = null,
                 modifier = Modifier.padding(start = 12.dp),
             )
         },
@@ -142,6 +142,81 @@ fun SettingPref(
     shape: Shape = MaterialTheme.shapes.medium,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
+    SettingPrefCard(
+        modifier = modifier,
+        colors = colors,
+        leadingIcon = leadingIcon,
+        title = title,
+        desc = desc,
+        trailingContent = trailingContent,
+        shape = shape,
+        rowModifier = if (interactive) {
+            Modifier.clickable(onClick = onClick)
+        } else {
+            Modifier
+        },
+        content = content,
+    )
+}
+
+@Composable
+internal fun SettingPref(
+    leadingIcon: ImageVector,
+    title: String,
+    desc: String? = null,
+    trailingContent: @Composable () -> Unit,
+    rowModifier: Modifier,
+    modifier: Modifier = Modifier,
+    colors: CardColors? = null,
+    shape: Shape = MaterialTheme.shapes.medium,
+    content: @Composable ColumnScope.() -> Unit = {},
+) {
+    SettingPrefCard(
+        modifier = modifier,
+        colors = colors,
+        leadingIcon = {
+            SettingPrefIcon(
+                icon = leadingIcon,
+                contentDescription = null,
+                modifier = Modifier.padding(start = 12.dp),
+            )
+        },
+        title = {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Medium
+            )
+        },
+        desc = {
+            if (desc != null) {
+                Text(
+                    text = desc,
+                    style = MaterialTheme.typography.bodySmall,
+                    maxLines = 5,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        },
+        trailingContent = trailingContent,
+        shape = shape,
+        rowModifier = rowModifier,
+        content = content,
+    )
+}
+
+@Composable
+internal fun SettingPrefCard(
+    modifier: Modifier = Modifier,
+    colors: CardColors? = null,
+    leadingIcon: (@Composable () -> Unit)? = null,
+    title: @Composable () -> Unit = {},
+    desc: @Composable () -> Unit = {},
+    trailingContent: (@Composable () -> Unit)? = null,
+    shape: Shape = MaterialTheme.shapes.medium,
+    rowModifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit = {},
+) {
     val cardColors = colors ?: CardDefaults.cardColors(
         containerColor = MaterialTheme.colorScheme.surfaceColorAtElevation(4.dp),
         contentColor = MaterialTheme.colorScheme.onSurface,
@@ -158,16 +233,10 @@ fun SettingPref(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .defaultMinSize(minHeight = 60.dp)
-                // clip before clickable bounds the ripple to the card shape;
+                // clip before clickable/toggleable bounds the ripple to the card shape;
                 // the expanded content() below stays outside the click target
                 .clip(shape)
-                .let {
-                    if (interactive) {
-                        it.clickable(onClick = onClick)
-                    } else {
-                        it
-                    }
-                },
+                .then(rowModifier),
         ) {
             if (leadingIcon != null) {
                 leadingIcon()

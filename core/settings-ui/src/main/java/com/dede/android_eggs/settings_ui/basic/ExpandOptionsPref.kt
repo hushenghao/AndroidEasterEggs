@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.NavigateNext
@@ -44,12 +47,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -238,7 +244,11 @@ fun imageVectorIconBlock(
 @Composable
 fun radioButtonBlock(selected: Boolean): @Composable () -> Unit {
     return {
-        RadioButton(selected = selected, onClick = null)
+        RadioButton(
+            selected = selected,
+            onClick = null,
+            modifier = Modifier.clearAndSetSemantics {},
+        )
     }
 }
 
@@ -275,15 +285,17 @@ fun <T : Any> RadioOption(
     onOptionClick: (value: T) -> Unit,
     trailingContent: @Composable () -> Unit = radioButtonBlock(currentValue == value),
 ) {
-    Option(
+    OptionCard(
         leadingIcon = leadingIcon,
         title = title,
         desc = desc,
         trailingContent = trailingContent,
         shape = shape,
-        onClick = {
-            onOptionClick(value)
-        }
+        rowModifier = Modifier.selectable(
+            selected = currentValue == value,
+            role = Role.RadioButton,
+            onClick = { onOptionClick(value) },
+        ),
     )
 }
 
@@ -296,7 +308,7 @@ fun SwitchOption(
     checked: Boolean = false,
     onCheckedChange: (checked: Boolean) -> Unit
 ) {
-    Option(
+    OptionCard(
         shape = shape,
         leadingIcon = leadingIcon,
         title = title,
@@ -304,12 +316,15 @@ fun SwitchOption(
         trailingContent = {
             Switch(
                 checked = checked,
-                onCheckedChange = onCheckedChange,
+                onCheckedChange = null,
+                modifier = Modifier.clearAndSetSemantics {},
             )
         },
-        onClick = {
-            onCheckedChange(!checked)
-        }
+        rowModifier = Modifier.toggleable(
+            value = checked,
+            role = Role.Switch,
+            onValueChange = onCheckedChange,
+        ),
     )
 }
 
@@ -320,14 +335,36 @@ fun Option(
     title: String,
     desc: String? = null,
     trailingContent: (@Composable () -> Unit)? = {
-        Icon(imageVector = Icons.AutoMirrored.Rounded.NavigateNext, contentDescription = title)
+        Icon(imageVector = Icons.AutoMirrored.Rounded.NavigateNext, contentDescription = null)
     },
     shape: Shape = OptionShapes.defaultShape,
     colors: CardColors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
     onClick: () -> Unit = {},
 ) {
+    OptionCard(
+        modifier = modifier,
+        leadingIcon = leadingIcon,
+        title = title,
+        desc = desc,
+        trailingContent = trailingContent,
+        shape = shape,
+        colors = colors,
+        rowModifier = Modifier.clickable(onClick = onClick),
+    )
+}
+
+@Composable
+internal fun OptionCard(
+    modifier: Modifier = Modifier,
+    leadingIcon: (@Composable () -> Unit)?,
+    title: String,
+    desc: String? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
+    shape: Shape = OptionShapes.defaultShape,
+    colors: CardColors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    rowModifier: Modifier = Modifier,
+) {
     Card(
-        onClick = onClick,
         shape = shape,
         colors = colors,
         modifier = modifier
@@ -336,6 +373,8 @@ fun Option(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .defaultMinSize(minHeight = 48.dp)
+                .clip(shape)
+                .then(rowModifier)
                 .padding(start = 12.dp, top = 8.dp, end = 12.dp, bottom = 8.dp)
         ) {
             if (leadingIcon != null) {
