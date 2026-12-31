@@ -25,10 +25,14 @@ fun UiDevice.startApp() {
 }
 
 fun UiDevice.startEgg(apiLevel: Int) {
+    startDeepLink("egg://easter_egg/api/$apiLevel")
+}
+
+fun UiDevice.startDeepLink(uri: String) {
     val output = executeShellCommand(
-        "am start -W -p $PACKAGE_NAME -a android.intent.action.VIEW -d egg://easter_egg/api/$apiLevel"
+        "am start -W -p $PACKAGE_NAME -a android.intent.action.VIEW -d $uri"
     )
-    check("Error" !in output) { "Could not open the egg of api/$apiLevel: $output" }
+    check("Error" !in output) { "Could not open deep link $uri: $output" }
 }
 
 /** The resumed Activity as `package/Activity`, or null when it can't be read. */

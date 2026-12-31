@@ -3,7 +3,10 @@ package com.dede.android_eggs.baselineprofile
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -17,6 +20,16 @@ import org.junit.runner.RunWith
 private const val ENABLED_RULES = "androidx.benchmark.enabledRules"
 private const val APP_FUNCTION_SERVICE =
     "com.dede.android_eggs.appfunctions.BaseEasterEggAppFunctionService"
+private const val ROCKET_LAUNCHER_ACTIVITY =
+    "$PACKAGE_NAME/com.android.launcher2.RocketLauncher"
+private const val DESC_SETTINGS = "Settings"
+private const val DESC_SHARE = "Share"
+private const val DESC_CAT_GALLERY = "Cat gallery"
+private const val TEXT_SETTINGS = "Settings"
+private const val TEXT_ABOUT = "About"
+private const val TEXT_OPEN_SOURCE_LICENSE = "Open source license"
+private const val TEXT_COPY_SHARE_LINK = "Copy share link"
+private const val TEXT_CAT_GALLERY_SEARCH_HINT = "Search by name or seed…"
 
 /**
  * Black-box smoke test of the minified `benchmarkRelease` build. What only breaks after R8
@@ -156,6 +169,112 @@ class SmokeTest {
         assertTrue("missing apiLevel/eggId returned the wrong error code", "1001" in error)
 
         assertNoCrash("app functions")
+    }
+
+    @Test
+    fun rocketLauncherOpensFromDeepLink() {
+        device.clearCrashLog()
+        device.startDeepLink("egg://easter_egg/rocket_launcher")
+        assertEquals(
+            "Deep link rocket_launcher opened another Activity",
+            ROCKET_LAUNCHER_ACTIVITY,
+            device.awaitResumedActivity(ROCKET_LAUNCHER_ACTIVITY),
+        )
+        assertNoCrash("rocket_launcher")
+        device.pressBack()
+    }
+
+    @Test
+    fun catEditorGalleryAndShareSheetWork() {
+        device.clearCrashLog()
+        device.startDeepLink("egg://easter_egg/cat_editor/42")
+
+        assertTrue(
+            "Cat editor did not render share action",
+            device.wait(Until.hasObject(By.desc(DESC_SHARE)), UI_TIMEOUT) ?: false,
+        )
+        assertTrue(
+            "Cat editor did not render gallery action",
+            device.wait(Until.hasObject(By.desc(DESC_CAT_GALLERY)), UI_TIMEOUT) ?: false,
+        )
+
+        device.findObject(By.desc(DESC_SHARE))?.click()
+        assertTrue(
+            "Cat share sheet did not open",
+            device.wait(Until.hasObject(By.text(TEXT_COPY_SHARE_LINK)), UI_TIMEOUT) ?: false,
+        )
+        device.pressBack()
+        device.waitForIdle()
+
+        device.findObject(By.desc(DESC_CAT_GALLERY))?.click()
+        assertTrue(
+            "Cat gallery did not open",
+            device.wait(Until.hasObject(By.text(TEXT_CAT_GALLERY_SEARCH_HINT)), UI_TIMEOUT) ?: false,
+        )
+        device.pressBack()
+        device.waitForIdle()
+
+        assertNoCrash("cat editor, share sheet and gallery")
+    }
+
+    @Test
+    fun openSourceLicensesWork() {
+        device.clearCrashLog()
+        assertTrue("The home screen did not render", device.waitForHome())
+
+        val settingsAction = device.findObject(By.desc(DESC_SETTINGS))
+        if (settingsAction != null) {
+            settingsAction.click()
+            assertTrue(
+                "The settings drawer did not open",
+                device.wait(Until.hasObject(By.text(TEXT_SETTINGS)), UI_TIMEOUT) ?: false,
+            )
+            device.waitForIdle()
+        }
+
+        val aboutGroup = findByScrollingDown(TEXT_ABOUT)
+        assertTrue("About group not found in settings", aboutGroup != null)
+        aboutGroup?.click()
+        device.waitForIdle()
+
+        val licenseEntry = findByScrollingDown(TEXT_OPEN_SOURCE_LICENSE)
+        assertTrue("Open source license entry not found in settings", licenseEntry != null)
+        licenseEntry?.click()
+
+        assertTrue(
+            "Open source licenses list did not load",
+            device.wait(Until.hasObject(By.textContains("Apache")), UI_TIMEOUT) ?: false,
+        )
+        assertNoCrash("open source licenses")
+        device.pressBack()
+    }
+
+    @Test
+    fun invalidDeepLinksDoNotCrash() {
+        device.clearCrashLog()
+        listOf(
+            "egg://easter_egg/cat_editor/not_a_number",
+            "egg://easter_egg/api/999",
+            "egg://easter_egg/id/unknown",
+        ).forEach { uri ->
+            device.startDeepLink(uri)
+            device.waitForIdle()
+        }
+        assertNoCrash("invalid deep links")
+    }
+
+    private fun findByScrollingDown(text: String, maxScrolls: Int = 5) = run {
+        var target = device.findObject(By.text(text))
+        var attempts = 0
+        while (target == null && attempts < maxScrolls) {
+            val list = device.findObject(By.scrollable(true)) ?: break
+            list.setGestureMargin(device.displayWidth / 5)
+            runCatching { list.scroll(Direction.DOWN, 0.8f) }.getOrNull()
+            device.waitForIdle()
+            target = device.findObject(By.text(text))
+            attempts++
+        }
+        target
     }
 
     private fun assertNoCrash(step: String) {
