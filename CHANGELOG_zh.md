@@ -1,6 +1,6 @@
 # 更新日志
 
-### v5.8.3 (2026-12-14)
+### v5.8.3 (2026-12-31)
 
 - 为 Android 10 添加 Material You 配色并修复关闭开关仍跟随系统配色 [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
 - 为 Android 11-13 猫咪控件饮水碗添加点击随机水位 [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)

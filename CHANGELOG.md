@@ -1,6 +1,6 @@
 # Changelog
 
-### v5.8.3 (2026-12-14)
+### v5.8.3 (2026-12-31)
 
 - Add Material You colors to Android 10 and fix system color fallback [#861](https://github.com/hushenghao/AndroidEasterEggs/issues/861)
 - Add tap-to-randomize water level in Android 11-13 Cat Controls [#1066](https://github.com/hushenghao/AndroidEasterEggs/issues/1066)
